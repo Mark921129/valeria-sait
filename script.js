@@ -3,7 +3,7 @@ import {
   initCursorGlow,
   initMagneticButtons,
   initHeroParallax,
-} from './dragon-bg.js?v=dragon-glb';
+} from './dragon-bg.js?v=globe-orbit';
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
@@ -226,7 +226,7 @@ try {
   initCursorGlow();
   initMagneticButtons();
   initHeroParallax();
-  document.body.dataset.dragon = 'procedural';
+  document.body.dataset.bg3d = 'globe-orbit';
 } catch (err) {
   console.warn('Background 3D unavailable:', err);
 }
