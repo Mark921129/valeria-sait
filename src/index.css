@@ -127,6 +127,35 @@
     border-color: rgba(0, 187, 249, 0.65);
     background: rgba(0, 187, 249, 0.15);
   }
+
+  /* Горизонтальная лента вкладок: нативный свайп (Lenis не перехватывает — data-lenis-prevent). */
+  .method-tab-strip {
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 245, 212, 0.45) transparent;
+  }
+  .method-tab-strip::-webkit-scrollbar {
+    height: 5px;
+  }
+  .method-tab-strip::-webkit-scrollbar-thumb {
+    background: rgba(0, 245, 212, 0.45);
+    border-radius: 999px;
+  }
+  .method-tab-strip > * {
+    scroll-snap-align: start;
+  }
+
+  .scroll-bleed-x {
+    width: calc(100% + 0px);
+    max-width: 100vw;
+  }
+  @media (max-width: 767px) {
+    .scroll-bleed-x {
+      width: auto;
+      max-width: none;
+    }
+  }
 }
 
 #webgl-canvas {

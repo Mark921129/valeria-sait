@@ -10,11 +10,16 @@ export function MethodTabs() {
 
   return (
     <div className="mt-12">
-      <div
-        className="flex gap-2 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        role="tablist"
-        aria-label="Подразделы методики"
-      >
+      <p className="mb-2 font-mono text-[0.62rem] uppercase tracking-widest text-mist md:sr-only">
+        Листайте вкладки вбок
+      </p>
+      <div className="-mx-5 scroll-bleed-x px-5 md:mx-0 md:px-0">
+        <div
+          data-lenis-prevent
+          className="method-tab-strip flex flex-nowrap gap-2 overflow-x-auto overscroll-x-contain pb-2 touch-pan-x"
+          role="tablist"
+          aria-label="Подразделы методики"
+        >
         {methodTabs.map((tab) => (
           <button
             key={tab.id}
@@ -31,6 +36,7 @@ export function MethodTabs() {
             {tab.label}
           </button>
         ))}
+        </div>
       </div>
 
       <AnimatePresence mode="wait">
