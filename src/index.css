@@ -3,6 +3,12 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --font-display: "Fraunces", "Noto Sans SC", Georgia, serif;
+    --font-body: "Source Sans 3", "Noto Sans SC", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+
   html.lenis,
   html.lenis body {
     height: auto;
@@ -89,7 +95,8 @@
 }
 
 #webgl-canvas {
-  @apply pointer-events-none fixed inset-0 -z-10 h-full w-full opacity-[0.62];
+  @apply pointer-events-none fixed inset-0 -z-10 h-full w-full opacity-[0.48];
+  filter: saturate(1.08) blur(0.3px);
   contain: strict;
   transform: translateZ(0);
 }

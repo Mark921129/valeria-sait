@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  content: ['./index.html', './index.dev.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
       colors: {
@@ -13,9 +13,9 @@ export default {
         glass: 'rgba(255, 248, 240, 0.06)',
       },
       fontFamily: {
-        display: ['"Space Grotesk"', '"Syne"', 'system-ui', 'sans-serif'],
-        body: ['"Figtree"', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+        display: ['var(--font-display)'],
+        body: ['var(--font-body)'],
+        mono: ['var(--font-mono)'],
       },
       backdropBlur: {
         glass: '18px',

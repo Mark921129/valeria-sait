@@ -13,6 +13,7 @@ import {
   studentWorks,
   upbringingTimeline,
 } from './data/content';
+import { FontThemePicker } from './components/FontThemePicker';
 import { Header } from './components/Header';
 import { MediaGallery } from './components/MediaGallery';
 import { MethodTabs } from './components/MethodTabs';
@@ -376,6 +377,8 @@ export default function App() {
       </footer>
 
       <ProjectModal open={modalOpen} onClose={() => setModalOpen(false)} />
+
+      <FontThemePicker />
     </>
   );
 }
