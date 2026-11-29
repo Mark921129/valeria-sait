@@ -19,23 +19,23 @@ function tier() {
 
 function makeDragonMaterials() {
   const bodyMat = new THREE.MeshPhysicalMaterial({
-    color: 0x3a1a68,
-    metalness: 0.48,
-    roughness: 0.34,
-    emissive: 0x180830,
-    emissiveIntensity: 0.38,
-    clearcoat: 0.92,
-    clearcoatRoughness: 0.15,
+    color: 0x9b5cff,
+    metalness: 0.35,
+    roughness: 0.28,
+    emissive: 0x5a22c8,
+    emissiveIntensity: 0.72,
+    clearcoat: 1,
+    clearcoatRoughness: 0.1,
     sheen: 1,
-    sheenColor: 0x9a7cff,
-    sheenRoughness: 0.35,
+    sheenColor: 0xffd466,
+    sheenRoughness: 0.25,
   });
   const goldMat = new THREE.MeshStandardMaterial({
-    color: 0xf2cc5a,
-    metalness: 0.92,
-    roughness: 0.18,
-    emissive: 0x9a6a18,
-    emissiveIntensity: 0.45,
+    color: 0xffe066,
+    metalness: 0.88,
+    roughness: 0.14,
+    emissive: 0xffb020,
+    emissiveIntensity: 0.78,
   });
   const eyeMat = new THREE.MeshBasicMaterial({ color: 0xfff4cc });
   const pupilMat = new THREE.MeshBasicMaterial({ color: 0x0a0612 });
@@ -58,7 +58,7 @@ function initElegantSPath(count, span) {
     const y =
       Math.cos(u * Math.PI * 1.35 + 0.4) * span * 0.14 * (1 - u * 0.35) -
       u * span * 0.06;
-    const z = -u * span * 1.05;
+    const z = -u * span * 0.62;
     pts.push(new THREE.Vector3(x, y, z));
   }
   return pts;
@@ -81,9 +81,9 @@ function createSerpentDragon(level) {
   const mats = makeDragonMaterials();
   const root = new THREE.Group();
 
-  const count = t === 'phone' ? 40 : t === 'tablet' ? 58 : 76;
-  const linkLen = t === 'phone' ? 0.2 : t === 'tablet' ? 0.22 : 0.24;
-  const span = t === 'phone' ? 8.5 : t === 'tablet' ? 10 : 11.5;
+  const count = t === 'phone' ? 26 : t === 'tablet' ? 32 : 38;
+  const linkLen = t === 'phone' ? 0.24 : t === 'tablet' ? 0.26 : 0.28;
+  const span = t === 'phone' ? 4.2 : t === 'tablet' ? 4.8 : 5.4;
 
   const positions = initElegantSPath(count, span);
 
@@ -96,7 +96,7 @@ function createSerpentDragon(level) {
   const scales = new THREE.InstancedMesh(scaleGeo, mats.goldMat, scaleInstances);
 
   const maneGroup = new THREE.Group();
-  const maneCount = t === 'phone' ? 14 : 24;
+  const maneCount = t === 'phone' ? 9 : 14;
   const maneMeshes = [];
   for (let i = 0; i < maneCount; i++) {
     const cone = new THREE.Mesh(
@@ -156,30 +156,49 @@ function createSerpentDragon(level) {
   root.add(bodyMesh, scales, maneGroup, head);
 
   const legPairs = [
-    { u: 0.34, s: -1 },
-    { u: 0.38, s: 1 },
-    { u: 0.48, s: -1 },
-    { u: 0.52, s: 1 },
+    { u: 0.22, s: -1 },
+    { u: 0.26, s: 1 },
+    { u: 0.42, s: -1 },
+    { u: 0.46, s: 1 },
   ];
   const legs = legPairs.map((pair) => {
     const leg = new THREE.Group();
-    const thigh = new THREE.Mesh(new THREE.CapsuleGeometry(0.045, 0.14, 4, 6), mats.bodyMat);
-    thigh.rotation.z = Math.PI / 2;
-    leg.add(thigh);
-    const claw = new THREE.Mesh(new THREE.ConeGeometry(0.035, 0.1, 4), mats.goldMat);
-    claw.rotation.x = Math.PI;
-    claw.position.y = -0.12;
-    leg.add(claw);
+    const upper = new THREE.Mesh(
+      new THREE.CapsuleGeometry(0.075, 0.2, 6, 10),
+      mats.goldMat
+    );
+    upper.position.y = -0.14;
+    leg.add(upper);
+    const lower = new THREE.Mesh(
+      new THREE.CapsuleGeometry(0.062, 0.16, 5, 8),
+      mats.bodyMat
+    );
+    lower.position.y = -0.36;
+    leg.add(lower);
+    const paw = new THREE.Group();
+    paw.position.y = -0.52;
+    for (let c = -1; c <= 1; c++) {
+      const toe = new THREE.Mesh(new THREE.ConeGeometry(0.045, 0.16, 5), mats.goldMat);
+      toe.position.set(c * 0.075, -0.06, 0.05);
+      toe.rotation.x = Math.PI * 0.88;
+      paw.add(toe);
+    }
+    leg.add(paw);
     root.add(leg);
     return { leg, u: pair.u, s: pair.s };
   });
 
-  const scaleFactor = t === 'phone' ? 0.42 : t === 'tablet' ? 0.5 : 0.56;
+  const scaleFactor = t === 'phone' ? 0.52 : t === 'tablet' ? 0.6 : 0.68;
   root.scale.setScalar(scaleFactor);
 
   function radiusAt(u) {
-    return (0.3 * Math.pow(1 - u, 0.78) + 0.028) * (u < 0.06 ? 1.08 : 1);
+    return (0.34 * Math.pow(1 - u, 0.72) + 0.035) * (u < 0.06 ? 1.12 : 1);
   }
+
+  const _worldUp = new THREE.Vector3(0, 1, 0);
+  const _right = new THREE.Vector3();
+  const _down = new THREE.Vector3();
+  const _tangent = new THREE.Vector3();
 
   function updatePose(time) {
     const n = positions.length;
@@ -252,20 +271,26 @@ function createSerpentDragon(level) {
     }
     head.rotation.z += Math.sin(time * 1.4) * 0.03;
 
-    legs.forEach(({ leg, u, s }, idx) => {
-      const link = Math.min(n - 1, Math.floor(u * (n - 1)));
+    legs.forEach(({ leg, u, s }) => {
+      const link = Math.min(n - 1, Math.max(1, Math.floor(u * (n - 1))));
       const pu = link / (n - 1);
-      leg.position.copy(positions[link]);
       const r = radiusAt(pu);
-      _dir.subVectors(
+      _tangent.subVectors(
         positions[Math.min(link + 1, n - 1)],
         positions[Math.max(link - 1, 0)]
       ).normalize();
-      leg.quaternion.setFromUnitVectors(_up, _dir);
-      leg.rotation.z = s * 0.55;
-      leg.position.x += s * r * 0.85;
-      leg.position.y -= r * 0.55;
-      leg.position.z += s * 0.05;
+      _right.crossVectors(_tangent, _worldUp);
+      if (_right.lengthSq() < 0.01) _right.set(1, 0, 0);
+      _right.normalize();
+      _down.crossVectors(_right, _tangent).normalize();
+
+      leg.position.copy(positions[link]);
+      leg.position.addScaledVector(_right, s * (r * 1.05 + 0.12));
+      leg.position.addScaledVector(_down, -(r * 0.35 + 0.08));
+
+      _quat.setFromUnitVectors(_up, _down.clone().negate());
+      leg.quaternion.copy(_quat);
+      leg.rotation.y += s * 0.15;
     });
   }
 
@@ -297,6 +322,8 @@ export function initWebGL(canvas) {
   renderer.setPixelRatio(Math.min(devicePixelRatio, maxDpr));
   renderer.setSize(innerWidth, innerHeight, false);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.22;
 
   const serpent = createSerpentDragon(t);
   scene.add(serpent.root);
@@ -317,21 +344,24 @@ export function initWebGL(canvas) {
     ),
     new THREE.PointsMaterial({
       color: gold,
-      size: t === 'phone' ? 0.03 : 0.024,
+      size: t === 'phone' ? 0.034 : 0.028,
       transparent: true,
-      opacity: 0.5,
+      opacity: 0.72,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     })
   );
   scene.add(particles);
 
-  scene.add(new THREE.AmbientLight(0xffffff, 0.45));
-  const key = new THREE.DirectionalLight(0xffe3a1, 1.1);
+  scene.add(new THREE.AmbientLight(0xfff5e6, 0.62));
+  const key = new THREE.DirectionalLight(0xffeebb, 1.55);
   key.position.set(4, 6, 8);
   scene.add(key);
-  const rim = new THREE.PointLight(0x7c5cff, 2.4, 32);
-  rim.position.set(-5, -1, 5);
+  const fill = new THREE.PointLight(0xffc040, 1.4, 28);
+  fill.position.set(2, -3, 6);
+  scene.add(fill);
+  const rim = new THREE.PointLight(0xb58cff, 3.2, 36);
+  rim.position.set(-5, 2, 5);
   scene.add(rim);
 
   const target = new THREE.Vector3(0, 0, 0);
