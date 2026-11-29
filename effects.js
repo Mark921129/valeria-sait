@@ -1,30 +1,14 @@
 import * as THREE from 'https://esm.sh/three@0.170.0';
-import { GLTFLoader } from 'https://esm.sh/three@0.170.0/examples/jsm/loaders/GLTFLoader.js';
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const coarsePointer = matchMedia('(pointer: coarse)').matches;
 const lowPower = matchMedia('(prefers-reduced-data: reduce)').matches;
 
-const DRAGON_RIG_GLB = 'assets/models/chinese-dragon-rig.glb';
-const DRAGON_AI_GLB = 'assets/models/chinese-dragon-ai.glb';
-
-function dragonGlbForLevel(level) {
-  if (level === 'phone') return 'assets/models/chinese-dragon.glb';
-  return 'assets/models/chinese-dragon-full.glb';
-}
-
-const _box = new THREE.Box3();
-const _size = new THREE.Vector3();
-const _center = new THREE.Vector3();
-const _vel = new THREE.Vector3();
-const _dir = new THREE.Vector3();
+const _up = new THREE.Vector3(0, 1, 0);
 const _fwd = new THREE.Vector3(0, 0, 1);
+const _dir = new THREE.Vector3();
+const _dummy = new THREE.Object3D();
 const _quat = new THREE.Quaternion();
-const _smooth = new THREE.Vector3();
-const _look = new THREE.Vector3();
-const _boneLocal = new THREE.Vector3();
-const _parentInv = new THREE.Matrix4();
-const _worldPos = new THREE.Vector3();
 
 function tier() {
   const w = innerWidth;
@@ -33,80 +17,48 @@ function tier() {
   return 'desktop';
 }
 
-function segmentCount(level) {
-  if (level === 'phone') return 20;
-  if (level === 'tablet') return 26;
-  return 32;
-}
-
-function desiredDragonSize(level) {
-  if (level === 'phone') return 4;
-  if (level === 'tablet') return 5.2;
-  return 6.4;
-}
-
-function polishDragonMaterials(object) {
-  object.traverse((node) => {
-    if (!node.isMesh) return;
-    node.castShadow = false;
-    node.receiveShadow = false;
-    const mats = Array.isArray(node.material) ? node.material : [node.material];
-    mats.forEach((mat) => {
-      if (!mat) return;
-      if ('metalness' in mat) mat.metalness = Math.min(1, (mat.metalness ?? 0.35) + 0.12);
-      if ('roughness' in mat) mat.roughness = Math.max(0.12, (mat.roughness ?? 0.45) * 0.92);
-      if ('envMapIntensity' in mat) mat.envMapIntensity = 1.1;
-      mat.needsUpdate = true;
-    });
+function makeDragonMaterials() {
+  const bodyMat = new THREE.MeshPhysicalMaterial({
+    color: 0x9b5cff,
+    metalness: 0.35,
+    roughness: 0.28,
+    emissive: 0x5a22c8,
+    emissiveIntensity: 0.72,
+    clearcoat: 1,
+    clearcoatRoughness: 0.1,
+    sheen: 1,
+    sheenColor: 0xffd466,
+    sheenRoughness: 0.25,
   });
+  const goldMat = new THREE.MeshStandardMaterial({
+    color: 0xffe066,
+    metalness: 0.88,
+    roughness: 0.14,
+    emissive: 0xffb020,
+    emissiveIntensity: 0.78,
+  });
+  const eyeMat = new THREE.MeshBasicMaterial({ color: 0xfff4cc });
+  const pupilMat = new THREE.MeshBasicMaterial({ color: 0x0a0612 });
+  const whiskerMat = new THREE.MeshBasicMaterial({
+    color: 0xffe9a8,
+    transparent: true,
+    opacity: 0.85,
+  });
+  return { bodyMat, goldMat, eyeMat, pupilMat, whiskerMat };
 }
 
-function longestAxis(size) {
-  if (size.x >= size.y && size.x >= size.z) return 'x';
-  if (size.y >= size.x && size.y >= size.z) return 'y';
-  return 'z';
-}
-
-function splitGeometryAlongZ(geometry, parts) {
-  const geom = geometry.index ? geometry.toNonIndexed() : geometry.clone();
-  geom.computeBoundingBox();
-  const minZ = geom.boundingBox.min.z;
-  const maxZ = geom.boundingBox.max.z;
-  const span = Math.max(maxZ - minZ, 1e-5);
-  const buckets = Array.from({ length: parts }, () => []);
-  const pos = geom.attributes.position;
-
-  for (let i = 0; i < pos.count; i += 3) {
-    const cz = (pos.getZ(i) + pos.getZ(i + 1) + pos.getZ(i + 2)) / 3;
-    const u = (cz - minZ) / span;
-    const bi = Math.min(parts - 1, Math.max(0, Math.floor(u * parts)));
-    for (let v = 0; v < 3; v++) {
-      const j = i + v;
-      buckets[bi].push(pos.getX(j), pos.getY(j), pos.getZ(j));
-    }
-  }
-
-  return buckets
-    .map((arr) => {
-      if (arr.length < 9) return null;
-      const g = new THREE.BufferGeometry();
-      g.setAttribute('position', new THREE.Float32BufferAttribute(arr, 3));
-      g.computeVertexNormals();
-      return g;
-    })
-    .filter(Boolean);
-}
-
-function initSerpentPath(count, span) {
+function initElegantSPath(count, span) {
   const pts = [];
   for (let i = 0; i < count; i++) {
     const u = i / (count - 1);
+    const eased = u * u * (3 - 2 * u);
     const x =
-      Math.sin(u * Math.PI * 2.1) * span * 0.38 * (0.5 + 0.5 * (1 - u)) +
-      Math.sin(u * Math.PI * 4.2 + 0.7) * span * 0.07;
+      Math.sin(u * Math.PI * 2.15) * span * 0.42 * (0.55 + 0.45 * (1 - u)) +
+      Math.sin(u * Math.PI * 4.3 + 0.9) * span * 0.08;
     const y =
-      Math.cos(u * Math.PI * 1.25 + 0.35) * span * 0.11 * (1 - u * 0.4) - u * span * 0.05;
-    const z = -u * span * 0.55 - 0.35;
+      Math.cos(u * Math.PI * 1.35 + 0.4) * span * 0.14 * (1 - u * 0.35) -
+      u * span * 0.06;
+    const z = -u * span * 0.62;
     pts.push(new THREE.Vector3(x, y, z));
   }
   return pts;
@@ -124,226 +76,230 @@ function constrainChain(positions, linkLen) {
   }
 }
 
-function constrainChainFromTail(positions, linkLen) {
-  for (let i = positions.length - 2; i >= 0; i--) {
-    const b = positions[i + 1];
-    const a = positions[i];
-    _dir.subVectors(a, b);
-    const dist = _dir.length();
-    if (dist < 1e-6) continue;
-    _dir.divideScalar(dist);
-    a.copy(b).addScaledVector(_dir, linkLen);
+function createSerpentDragon(level) {
+  const t = level;
+  const mats = makeDragonMaterials();
+  const root = new THREE.Group();
+
+  const count = t === 'phone' ? 26 : t === 'tablet' ? 32 : 38;
+  const linkLen = t === 'phone' ? 0.24 : t === 'tablet' ? 0.26 : 0.28;
+  const span = t === 'phone' ? 4.2 : t === 'tablet' ? 4.8 : 5.4;
+
+  const positions = initElegantSPath(count, span);
+
+  const bodyGeo = new THREE.SphereGeometry(1, t === 'phone' ? 12 : 16, t === 'phone' ? 10 : 14);
+  const bodyMesh = new THREE.InstancedMesh(bodyGeo, mats.bodyMat, count);
+  bodyMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+
+  const scaleGeo = new THREE.OctahedronGeometry(1, 0);
+  const scaleInstances = Math.floor(count * 1.4);
+  const scales = new THREE.InstancedMesh(scaleGeo, mats.goldMat, scaleInstances);
+
+  const maneGroup = new THREE.Group();
+  const maneCount = t === 'phone' ? 9 : 14;
+  const maneMeshes = [];
+  for (let i = 0; i < maneCount; i++) {
+    const cone = new THREE.Mesh(
+      new THREE.ConeGeometry(0.06, 0.32, 5),
+      mats.goldMat
+    );
+    maneGroup.add(cone);
+    maneMeshes.push(cone);
   }
-}
 
-function hasSkinnedMesh(gltf) {
-  let skinned = false;
-  gltf.scene.traverse((o) => {
-    if (o.isSkinnedMesh) skinned = true;
-  });
-  return skinned;
-}
+  const head = new THREE.Group();
+  const skull = new THREE.Mesh(new THREE.SphereGeometry(0.34, 18, 16), mats.bodyMat);
+  skull.scale.set(0.95, 0.82, 1.35);
+  head.add(skull);
 
-function findSkinnedMesh(root) {
-  let mesh = null;
-  root.traverse((o) => {
-    if (!mesh && o.isSkinnedMesh) mesh = o;
-  });
-  return mesh;
-}
+  const snoutUpper = new THREE.Mesh(new THREE.CapsuleGeometry(0.12, 0.38, 6, 10), mats.bodyMat);
+  snoutUpper.rotation.x = Math.PI / 2;
+  snoutUpper.position.set(0, -0.02, 0.38);
+  head.add(snoutUpper);
 
-function buildSpineBoneChain(root, skeleton) {
-  root.updateMatrixWorld(true);
-  const candidates = skeleton.bones.filter((b) => /^bone\d/i.test(b.name));
-  const list = candidates.length ? candidates : skeleton.bones;
-  const pts = list.map((bone) => {
-    bone.getWorldPosition(_worldPos);
-    return { bone, w: _worldPos.clone() };
-  });
-  const xs = pts.map((p) => p.w.x);
-  const ys = pts.map((p) => p.w.y);
-  const zs = pts.map((p) => p.w.z);
-  const spanX = Math.max(...xs) - Math.min(...xs);
-  const spanY = Math.max(...ys) - Math.min(...ys);
-  const spanZ = Math.max(...zs) - Math.min(...zs);
-  const key = spanZ >= spanX && spanZ >= spanY ? 'z' : spanX >= spanY ? 'x' : 'y';
-  pts.sort((a, b) => a.w[key] - b.w[key]);
-  const step = Math.max(1, Math.floor(pts.length / 28));
-  return pts.filter((_, i) => i % step === 0 || i === pts.length - 1).map((p) => p.bone);
-}
+  const snoutLower = new THREE.Mesh(new THREE.CapsuleGeometry(0.09, 0.28, 5, 8), mats.bodyMat);
+  snoutLower.rotation.x = Math.PI / 2;
+  snoutLower.position.set(0, -0.14, 0.32);
+  head.add(snoutLower);
 
-function applySpineChain(spineBones, positions, root, skeleton) {
-  const n = Math.min(spineBones.length, positions.length);
-  if (!n) return;
+  for (const side of [-1, 1]) {
+    const horn = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.42, 7), mats.goldMat);
+    horn.position.set(side * 0.18, 0.26, -0.02);
+    horn.rotation.z = side * 0.4;
+    head.add(horn);
 
-  for (let i = 0; i < n; i++) {
-    const bone = spineBones[i];
-    bone.parent.updateMatrixWorld();
-    _parentInv.copy(bone.parent.matrixWorld).invert();
-    _boneLocal.copy(positions[i]).applyMatrix4(_parentInv);
-    bone.position.lerp(_boneLocal, 0.38);
+    const eyeWhite = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 8), mats.eyeMat);
+    eyeWhite.position.set(side * 0.2, 0.06, 0.2);
+    head.add(eyeWhite);
+    const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 8), mats.pupilMat);
+    pupil.position.set(side * 0.2, 0.06, 0.27);
+    head.add(pupil);
 
-    if (i < n - 1) {
-      _look.copy(positions[i + 1]);
-      bone.lookAt(_look);
+    for (let w = 0; w < 3; w++) {
+      const whisker = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.004, 0.001, 0.55 + w * 0.12, 4),
+        mats.whiskerMat
+      );
+      whisker.rotation.z = side * (0.85 + w * 0.18);
+      whisker.rotation.x = 0.25 + w * 0.08;
+      whisker.position.set(side * 0.12, -0.04 - w * 0.03, 0.38 + w * 0.05);
+      head.add(whisker);
     }
   }
-  skeleton.update();
-}
 
-async function loadRigDragon(gltf, level) {
-  const root = gltf.scene;
-  polishDragonMaterials(root);
+  for (let i = 0; i < 7; i++) {
+    const crest = new THREE.Mesh(new THREE.ConeGeometry(0.045, 0.22, 5), mats.goldMat);
+    crest.position.set(0, 0.2 + i * 0.04, -0.15 - i * 0.09);
+    head.add(crest);
+  }
 
-  _box.setFromObject(root);
-  _box.getCenter(_center);
-  _box.getSize(_size);
-  root.position.sub(_center);
+  root.add(bodyMesh, scales, maneGroup, head);
 
-  const maxDim = Math.max(_size.x, _size.y, _size.z, 0.001);
-  const scale = (desiredDragonSize(level) * 1.15) / maxDim;
-  root.scale.setScalar(scale);
-  root.rotation.x = -0.05;
-  root.rotation.y = Math.PI * 0.5;
+  const legPairs = [
+    { u: 0.22, s: -1 },
+    { u: 0.26, s: 1 },
+    { u: 0.42, s: -1 },
+    { u: 0.46, s: 1 },
+  ];
+  const legs = legPairs.map((pair) => {
+    const leg = new THREE.Group();
+    const upper = new THREE.Mesh(
+      new THREE.CapsuleGeometry(0.075, 0.2, 6, 10),
+      mats.goldMat
+    );
+    upper.position.y = -0.14;
+    leg.add(upper);
+    const lower = new THREE.Mesh(
+      new THREE.CapsuleGeometry(0.062, 0.16, 5, 8),
+      mats.bodyMat
+    );
+    lower.position.y = -0.36;
+    leg.add(lower);
+    const paw = new THREE.Group();
+    paw.position.y = -0.52;
+    for (let c = -1; c <= 1; c++) {
+      const toe = new THREE.Mesh(new THREE.ConeGeometry(0.045, 0.16, 5), mats.goldMat);
+      toe.position.set(c * 0.075, -0.06, 0.05);
+      toe.rotation.x = Math.PI * 0.88;
+      paw.add(toe);
+    }
+    leg.add(paw);
+    root.add(leg);
+    return { leg, u: pair.u, s: pair.s };
+  });
 
-  const skinned = findSkinnedMesh(root);
-  const skeleton = skinned?.skeleton ?? null;
-  const spineBones = skeleton ? buildSpineBoneChain(root, skeleton) : [];
+  const scaleFactor = t === 'phone' ? 0.52 : t === 'tablet' ? 0.6 : 0.68;
+  root.scale.setScalar(scaleFactor);
 
-  const span = level === 'phone' ? 4.8 : level === 'tablet' ? 5.8 : 6.6;
-  const chainN = Math.max(
-    level === 'phone' ? 22 : level === 'tablet' ? 28 : 32,
-    Math.min(spineBones.length, 36)
-  );
-  const positions = initSerpentPath(chainN, span);
-  const linkLen = (desiredDragonSize(level) * 1.05) / Math.max(chainN - 1, 1);
+  function radiusAt(u) {
+    return (0.34 * Math.pow(1 - u, 0.72) + 0.035) * (u < 0.06 ? 1.12 : 1);
+  }
+
+  const _worldUp = new THREE.Vector3(0, 1, 0);
+  const _right = new THREE.Vector3();
+  const _down = new THREE.Vector3();
+  const _tangent = new THREE.Vector3();
+
+  function updatePose(time) {
+    const n = positions.length;
+
+    for (let i = 0; i < n; i++) {
+      const u = i / (n - 1);
+      const r = radiusAt(u);
+
+      _dummy.position.copy(positions[i]);
+      if (i < n - 1) {
+        _dir.subVectors(positions[i + 1], positions[i]).normalize();
+        _quat.setFromUnitVectors(_fwd, _dir);
+        _dummy.quaternion.copy(_quat);
+      } else if (i > 0) {
+        _dir.subVectors(positions[i], positions[i - 1]).normalize();
+        _quat.setFromUnitVectors(_fwd, _dir);
+        _dummy.quaternion.copy(_quat);
+      }
+      const squash = 1.15 + Math.sin(u * Math.PI) * 0.08;
+      _dummy.scale.set(r * 1.02, r * 0.88, r * squash);
+      _dummy.updateMatrix();
+      bodyMesh.setMatrixAt(i, _dummy.matrix);
+    }
+    bodyMesh.instanceMatrix.needsUpdate = true;
+
+    let si = 0;
+    for (let i = 0; i < n; i += 1) {
+      const u = i / (n - 1);
+      if (u < 0.04) continue;
+      const r = radiusAt(u) * 1.05;
+      _dummy.position.copy(positions[i]);
+      _dummy.position.y += r * 0.55;
+      if (i < n - 1) {
+        _dir.subVectors(positions[i + 1], positions[i]).normalize();
+        _quat.setFromUnitVectors(_up, _dir);
+        _dummy.quaternion.copy(_quat);
+      }
+      const s = r * 0.22;
+      _dummy.scale.set(s, s * 1.3, s);
+      _dummy.rotation.z += (i % 2) * 0.55;
+      _dummy.updateMatrix();
+      if (si < scaleInstances) scales.setMatrixAt(si++, _dummy.matrix);
+    }
+  for (let j = si; j < scaleInstances; j++) {
+      _dummy.scale.setScalar(0);
+      _dummy.updateMatrix();
+      scales.setMatrixAt(j, _dummy.matrix);
+    }
+    scales.instanceMatrix.needsUpdate = true;
+
+    for (let i = 0; i < maneCount; i++) {
+      const idx = 2 + Math.floor((i / maneCount) * (n - 6));
+      const u = idx / (n - 1);
+      const mesh = maneMeshes[i];
+      mesh.position.copy(positions[idx]);
+      mesh.position.y += radiusAt(u) * 0.62;
+      if (idx < n - 1) {
+        _dir.subVectors(positions[idx + 1], positions[idx]).normalize();
+        mesh.quaternion.setFromUnitVectors(_up, _dir);
+      }
+      const wave = Math.sin(time * 2.2 - i * 0.35) * 0.12;
+      mesh.rotation.x += wave;
+      mesh.scale.setScalar(0.85 + (1 - u) * 0.4);
+    }
+
+    head.position.copy(positions[0]);
+    if (n > 2) {
+      _dir.subVectors(positions[0], positions[2]).normalize();
+      head.quaternion.setFromUnitVectors(_fwd, _dir);
+    }
+    head.rotation.z += Math.sin(time * 1.4) * 0.03;
+
+    legs.forEach(({ leg, u, s }) => {
+      const link = Math.min(n - 1, Math.max(1, Math.floor(u * (n - 1))));
+      const pu = link / (n - 1);
+      const r = radiusAt(pu);
+      _tangent.subVectors(
+        positions[Math.min(link + 1, n - 1)],
+        positions[Math.max(link - 1, 0)]
+      ).normalize();
+      _right.crossVectors(_tangent, _worldUp);
+      if (_right.lengthSq() < 0.01) _right.set(1, 0, 0);
+      _right.normalize();
+      _down.crossVectors(_right, _tangent).normalize();
+
+      leg.position.copy(positions[link]);
+      leg.position.addScaledVector(_right, s * (r * 1.05 + 0.12));
+      leg.position.addScaledVector(_down, -(r * 0.35 + 0.08));
+
+      _quat.setFromUnitVectors(_up, _down.clone().negate());
+      leg.quaternion.copy(_quat);
+      leg.rotation.y += s * 0.15;
+    });
+  }
 
   return {
-    mode: 'rig',
     root,
     positions,
     linkLen,
-    spineBones,
-    skeleton,
-    mixer: null,
+    updatePose,
   };
-}
-
-function loadSegmentDragonFromGltf(gltf, level) {
-  const source = gltf.scene;
-
-  polishDragonMaterials(source);
-
-  let srcMesh = null;
-  source.traverse((o) => {
-    if (!srcMesh && o.isMesh) srcMesh = o;
-  });
-  if (!srcMesh?.geometry) throw new Error('Dragon mesh missing');
-
-  const material = Array.isArray(srcMesh.material) ? srcMesh.material[0] : srcMesh.material;
-
-  _box.setFromObject(source);
-  _box.getCenter(_center);
-  _box.getSize(_size);
-
-  const axis = longestAxis(_size);
-
-  let geom = srcMesh.geometry.clone();
-  if (axis === 'x') {
-    geom.applyMatrix4(new THREE.Matrix4().makeRotationY(Math.PI / 2));
-  } else if (axis === 'y') {
-    geom.applyMatrix4(new THREE.Matrix4().makeRotationX(-Math.PI / 2));
-  }
-  srcMesh.updateMatrixWorld(true);
-  geom.applyMatrix4(srcMesh.matrixWorld);
-  const centroid = _center.clone();
-  const pos = geom.attributes.position;
-  for (let i = 0; i < pos.count; i++) {
-    pos.setXYZ(
-      i,
-      pos.getX(i) - centroid.x,
-      pos.getY(i) - centroid.y,
-      pos.getZ(i) - centroid.z
-    );
-  }
-  pos.needsUpdate = true;
-  geom.computeBoundingBox();
-  _box.setFromBufferAttribute(pos);
-  _box.getSize(_size);
-  const maxDim = Math.max(_size.x, _size.y, _size.z, 0.001);
-  const scale = desiredDragonSize(level) / maxDim;
-  geom.scale(scale, scale, scale);
-
-  const parts = segmentCount(level);
-  const pieceGeos = splitGeometryAlongZ(geom, parts);
-
-  const root = new THREE.Group();
-  const meshes = pieceGeos.map((geo) => {
-    const m = new THREE.Mesh(geo, material);
-    m.frustumCulled = false;
-    root.add(m);
-    return m;
-  });
-
-  root.rotation.x = -0.06;
-  root.rotation.y = Math.PI * 0.5;
-
-  _box.setFromObject(root);
-  const bodyLen = Math.max(_box.max.z - _box.min.z, 0.5);
-  const linkLen = (bodyLen / Math.max(meshes.length - 1, 1)) * 0.92;
-
-  const chainN = meshes.length;
-  const span = level === 'phone' ? 4.6 : level === 'tablet' ? 5.4 : 6.2;
-  const positions = initSerpentPath(chainN, span);
-
-  return { mode: 'segments', root, meshes, positions, linkLen };
-}
-
-async function loadFlexDragon(level) {
-  const loader = new GLTFLoader();
-
-  if (level !== 'phone') {
-    try {
-      const aiGltf = await loader.loadAsync(DRAGON_AI_GLB);
-      return loadSegmentDragonFromGltf(aiGltf, level);
-    } catch {
-      /* AI mesh optional — see assets/models/README.md */
-    }
-  }
-
-  try {
-    const rigGltf = await loader.loadAsync(DRAGON_RIG_GLB);
-    if (hasSkinnedMesh(rigGltf)) return loadRigDragon(rigGltf, level);
-  } catch {
-    /* optional rigged file — see assets/models/README.md */
-  }
-
-  const gltf = await loader.loadAsync(dragonGlbForLevel(level));
-  return loadSegmentDragonFromGltf(gltf, level);
-}
-
-function poseFlexDragon(meshes, positions, time) {
-  const n = Math.min(meshes.length, positions.length);
-
-  for (let i = 0; i < n; i++) {
-    const mesh = meshes[i];
-    mesh.position.copy(positions[i]);
-
-    if (i < n - 1) {
-      _dir.subVectors(positions[i + 1], positions[i]).normalize();
-    } else if (i > 0) {
-      _dir.subVectors(positions[i], positions[i - 1]).normalize();
-    }
-
-    if (_dir.lengthSq() > 1e-8) {
-      _quat.setFromUnitVectors(_fwd, _dir);
-      mesh.quaternion.copy(_quat);
-    }
-
-    const u = i / Math.max(n - 1, 1);
-    const sway = Math.sin(time * 2.1 - u * 6.5) * 0.035 * (1 - u * 0.35);
-    mesh.rotation.z += sway;
-  }
 }
 
 export function initWebGL(canvas) {
@@ -355,7 +311,7 @@ export function initWebGL(canvas) {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(48, innerWidth / innerHeight, 0.1, 120);
-  camera.position.set(0, 0.35, 12.5);
+  camera.position.set(0, 0.15, 12.5);
 
   const renderer = new THREE.WebGLRenderer({
     canvas,
@@ -367,22 +323,10 @@ export function initWebGL(canvas) {
   renderer.setSize(innerWidth, innerHeight, false);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.42;
+  renderer.toneMappingExposure = 1.22;
 
-  const dragonHolder = new THREE.Group();
-  scene.add(dragonHolder);
-
-  let flex = null;
-
-  loadFlexDragon(t)
-    .then((rig) => {
-      flex = rig;
-      dragonHolder.add(rig.root);
-      if (rig.mode === 'segments') poseFlexDragon(rig.meshes, rig.positions, 0);
-    })
-    .catch((err) => {
-      console.warn('Chinese dragon model failed to load', err);
-    });
+  const serpent = createSerpentDragon(t);
+  scene.add(serpent.root);
 
   const gold = 0xe8b84a;
   const particles = new THREE.Points(
@@ -409,29 +353,29 @@ export function initWebGL(canvas) {
   );
   scene.add(particles);
 
-  scene.add(new THREE.AmbientLight(0xfff5e6, 0.58));
-  const key = new THREE.DirectionalLight(0xffeebb, 1.65);
-  key.position.set(4, 7, 9);
+  scene.add(new THREE.AmbientLight(0xfff5e6, 0.62));
+  const key = new THREE.DirectionalLight(0xffeebb, 1.55);
+  key.position.set(4, 6, 8);
   scene.add(key);
-  const fill = new THREE.PointLight(0xffc040, 1.55, 30);
-  fill.position.set(2, -2.5, 7);
+  const fill = new THREE.PointLight(0xffc040, 1.4, 28);
+  fill.position.set(2, -3, 6);
   scene.add(fill);
-  const rim = new THREE.PointLight(0xc49bff, 3.4, 38);
-  rim.position.set(-5.5, 2.5, 5);
+  const rim = new THREE.PointLight(0xb58cff, 3.2, 36);
+  rim.position.set(-5, 2, 5);
   scene.add(rim);
 
   const target = new THREE.Vector3(0, 0, 0);
-  const spreadX = t === 'phone' ? 5.4 : t === 'tablet' ? 6.4 : 7.4;
-  const spreadY = t === 'phone' ? 3.6 : t === 'tablet' ? 4.4 : 5;
+  const spreadX = t === 'phone' ? 5.8 : t === 'tablet' ? 6.8 : 7.8;
+  const spreadY = t === 'phone' ? 4 : t === 'tablet' ? 4.8 : 5.4;
 
   const setPointer = (clientX, clientY) => {
     const nx = clientX / innerWidth - 0.5;
     const ny = clientY / innerHeight - 0.5;
-    target.set(nx * spreadX * 2, -ny * spreadY * 2, -0.35);
+    target.set(nx * spreadX * 2, -ny * spreadY * 2, 0);
   };
 
   setPointer(innerWidth / 2, innerHeight / 2);
-  _smooth.copy(target);
+  serpent.positions[0].copy(target);
 
   const onPointer = (e) => setPointer(e.clientX, e.clientY);
   addEventListener('pointermove', onPointer, { passive: true });
@@ -457,64 +401,39 @@ export function initWebGL(canvas) {
   const onVis = () => { running = !document.hidden; };
   document.addEventListener('visibilitychange', onVis);
 
-  const headEase = coarsePointer ? 0.14 : 0.11;
+  const headEase = coarsePointer ? 0.13 : 0.1;
+  const { positions, linkLen } = serpent;
   let raf = 0;
-  let lastT = 0;
 
   const tick = (time) => {
     raf = requestAnimationFrame(tick);
     if (!running) return;
     const tSec = time * 0.001;
-    const dt = lastT ? Math.min(0.05, tSec - lastT) : 0.016;
-    lastT = tSec;
 
-    if (flex) {
-      const { positions, linkLen, mode } = flex;
+    positions[0].lerp(target, headEase);
 
-      _smooth.lerp(target, headEase);
-      positions[0].lerp(_smooth, 0.55);
-
-      for (let i = 1; i < positions.length; i++) {
-        const u = i / (positions.length - 1);
-        const idle =
-          Math.sin(tSec * 1.5 - u * 5.6) * 0.012 * (1 - u) +
-          Math.cos(tSec * 1.15 - u * 4) * 0.008 * (1 - u);
-        positions[i].x += idle;
-        positions[i].y += idle * 0.7;
-      }
-
-      for (let k = 0; k < 2; k++) {
-        constrainChain(positions, linkLen);
-        constrainChainFromTail(positions, linkLen);
-      }
-
-      if (mode === 'rig') {
-        flex.root.position.set(0, 0, 0);
-        flex.root.rotation.set(-0.05, Math.PI * 0.5, 0);
-        if (flex.spineBones?.length && flex.skeleton) {
-          applySpineChain(flex.spineBones, positions, flex.root, flex.skeleton);
-        } else {
-          flex.root.position.copy(positions[0]);
-          _dir.subVectors(positions[1], positions[0]);
-          if (_dir.lengthSq() > 1e-6) {
-            _dir.normalize();
-            _look.copy(positions[0]).add(_dir);
-            flex.root.lookAt(_look);
-            flex.root.rotateY(Math.PI);
-          }
-        }
-      } else {
-        poseFlexDragon(flex.meshes, positions, tSec);
-      }
+    for (let i = 1; i < positions.length; i++) {
+      const u = i / (positions.length - 1);
+      const idle =
+        Math.sin(tSec * 1.45 - u * 5.8) * 0.014 * (1 - u) +
+        Math.cos(tSec * 1.1 - u * 4.2) * 0.01 * (1 - u);
+      positions[i].x += idle;
+      positions[i].y += idle * 0.65;
     }
 
-    const head = flex?.positions?.[0] ?? _smooth;
+    constrainChain(positions, linkLen);
+
+    for (let k = 0; k < 2; k++) constrainChain(positions, linkLen);
+
+    serpent.updatePose(tSec);
+
     particles.rotation.y = tSec * 0.025;
-    particles.position.lerp(head, 0.022);
+    particles.position.lerp(positions[0], 0.018);
 
     renderer.render(scene, camera);
   };
   raf = requestAnimationFrame(tick);
+  serpent.updatePose(0);
 
   return () => {
     cancelAnimationFrame(raf);

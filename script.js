@@ -213,7 +213,7 @@ document.querySelectorAll('a[href="documents/placeholder.html"]').forEach((a) =>
   });
 });
 
-import('./effects.js?v=ai-dragon')
+import('./effects.js?v=simple-dragon')
   .then((fx) => {
     const canvas = document.getElementById('webgl-canvas');
     try {
