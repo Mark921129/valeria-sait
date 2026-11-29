@@ -6,8 +6,8 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="description" content="Личное портфолио Валерии — учитель английского и китайского языков. Проекты, уроки, достижения учеников." />
-  <title>Валерия — учитель английского и китайского</title>
+  <meta name="description" content="Дубровина Валерия Вячеславовна — учитель английского и китайского, МАОУСОШ № 20, Южно-Сахалинск." />
+  <title>Дубровина Валерия — учитель английского и китайского</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="assets/favicon.svg" />
   <meta name="theme-color" content="#07050c" />
@@ -35,19 +35,60 @@
         </span>
       </a>
       <nav class="nav" aria-label="Разделы портфолио">
-        <button type="button" class="nav__toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu">
+        <button type="button" class="nav__backdrop" id="nav-backdrop" aria-label="Закрыть меню" tabindex="-1"></button>
+        <button type="button" class="nav__toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-panel">
           <span class="nav__toggle-bars" aria-hidden="true"></span>
           <span class="visually-hidden">Меню</span>
         </button>
-        <ul id="nav-menu" class="nav__list">
-          <li><a href="#portrait">Обо мне</a></li>
-          <li><a href="#method">Методика</a></li>
-          <li><a href="#projects">Проекты</a></li>
-          <li><a href="#upbringing">Воспитание</a></li>
-          <li><a href="#results">Достижения</a></li>
-          <li><a href="#health">Здоровье</a></li>
-          <li><a href="#docs">Материалы</a></li>
-        </ul>
+        <div class="nav__panel" id="nav-panel">
+          <div class="nav__dock" id="nav-dock">
+            <span class="nav__indicator" id="nav-indicator" aria-hidden="true"></span>
+            <ul id="nav-menu" class="nav__list">
+              <li>
+                <a class="nav__link" href="#portrait" data-nav>
+                  <svg class="nav__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Z"/><path d="M4 20v-.5c0-3.1 2.5-5.5 8-5.5s8 2.4 8 5.5V20"/></svg>
+                  <span class="nav__label">Обо мне</span>
+                </a>
+              </li>
+              <li>
+                <a class="nav__link" href="#method" data-nav>
+                  <svg class="nav__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v3H4V6Zm0 5h10v3H4v-3Zm0 5h14v3H4v-3Z"/></svg>
+                  <span class="nav__label">Методика</span>
+                </a>
+              </li>
+              <li>
+                <a class="nav__link" href="#projects" data-nav>
+                  <svg class="nav__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 6.8H21l-5.5 4 2.1 6.7L12 16.5 6.4 20.5l2.1-6.7L3 9.8h6.8L12 3Z"/></svg>
+                  <span class="nav__label">Проекты</span>
+                </a>
+              </li>
+              <li>
+                <a class="nav__link" href="#upbringing" data-nav>
+                  <svg class="nav__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-7-11a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 6.5-7 11-7 11Z"/></svg>
+                  <span class="nav__label">Воспитание</span>
+                </a>
+              </li>
+              <li>
+                <a class="nav__link" href="#results" data-nav>
+                  <svg class="nav__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h10v14H7V5Zm2 12h2V9H9v8Zm4 0h2V12h-2v5Z"/><path d="M5 3h14v2H5V3Z"/></svg>
+                  <span class="nav__label">Достижения</span>
+                </a>
+              </li>
+              <li>
+                <a class="nav__link" href="#health" data-nav>
+                  <svg class="nav__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s8-4.5 8-10a5 5 0 0 0-9-3 5 5 0 0 0-9 3c0 5.5 8 10 8 10Z"/></svg>
+                  <span class="nav__label">Здоровье</span>
+                </a>
+              </li>
+              <li>
+                <a class="nav__link" href="#docs" data-nav>
+                  <svg class="nav__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h8l4 4v12H6V4Zm8 0v4h4"/><path d="M9 13h6M9 17h4"/></svg>
+                  <span class="nav__label">Материалы</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
       </nav>
     </div>
   </header>
@@ -91,12 +132,12 @@
             <img src="assets/tutor-portrait.jpg" alt="Портрет Валерии" width="800" height="1067" loading="lazy" />
           </div>
           <dl class="fact-list">
+            <div><dt>ФИО</dt><dd>Дубровина Валерия Вячеславовна</dd></div>
             <div><dt>Должность</dt><dd>Учитель иностранного языка</dd></div>
             <div><dt>Предметы</dt><dd>Английский · Китайский (中文)</dd></div>
-            <div><dt>ОУ</dt><dd data-field="school">МБОУ «Школа № …» <em>(указать)</em></dd></div>
-            <div><dt>Стаж</dt><dd data-field="experience">… лет <em>(указать)</em></dd></div>
-            <div><dt>Категория</dt><dd data-field="category">… <em>(указать при желании)</em></dd></div>
-            <div><dt>В профессии</dt><dd data-field="period">с 20… года</dd></div>
+            <div><dt>Школа</dt><dd data-field="school">МАОУСОШ №&nbsp;20, г.&nbsp;Южно-Сахалинск</dd></div>
+            <div><dt>В профессии</dt><dd data-field="period">с&nbsp;2022&nbsp;года</dd></div>
+            <div><dt>Стаж</dt><dd data-field="experience">начало карьеры в&nbsp;МБОУ «СОШ пгт.&nbsp;Южно-Курильск»</dd></div>
           </dl>
         </div>
         <div>
@@ -429,9 +470,8 @@
           <h2>Связаться со мной</h2>
           <p>Для коллег, родителей и тех, кому интересны языки и проекты.</p>
           <ul class="contact-list">
-            <li>Email: <a href="mailto:valeria@example.com">valeria@example.com</a></li>
-            <li>Телефон: <a href="tel:+70000000000">+7 (…) …-..-..</a></li>
-            <li>Школа: МБОУ «Школа № …»</li>
+            <li>Email: <a href="mailto:lerka_gaidysh@list.ru">lerka_gaidysh@list.ru</a></li>
+            <li>Школа: МАОУСОШ №&nbsp;20, г.&nbsp;Южно-Сахалинск</li>
           </ul>
         </div>
         <a class="btn btn--primary btn--lg" href="#portrait">Обо мне</a>
@@ -442,8 +482,8 @@
   <footer class="site-footer">
     <div class="wrap site-footer__inner">
       <div>
-        <strong>Валерия</strong>
-        <p>Учитель английского и китайского языков</p>
+        <strong>Дубровина Валерия Вячеславовна</strong>
+        <p>Учитель английского и китайского · МАОУСОШ №&nbsp;20</p>
       </div>
       <p class="site-footer__copy">© <span id="year"></span> · Валерия</p>
     </div>
