@@ -13,6 +13,7 @@ import {
 } from './data/content';
 import { Header } from './components/Header';
 import { MethodTabs } from './components/MethodTabs';
+import { PublicationsSection } from './components/PublicationsSection';
 import { ProjectModal } from './components/ProjectModal';
 import { Reveal } from './components/Reveal';
 import { StatCounter } from './components/StatCounter';
@@ -34,7 +35,7 @@ export default function App() {
   useMagnetic();
 
   useEffect(() => {
-    const ids = ['top', 'portrait', 'method', 'projects', 'upbringing', 'students', 'results', 'health', 'docs', 'contact'];
+    const ids = ['top', 'portrait', 'method', 'publications', 'projects', 'upbringing', 'students', 'results', 'health', 'docs', 'contact'];
     const sections = ids.map((id) => document.getElementById(id)).filter(Boolean);
     if (!sections.length || !('IntersectionObserver' in window)) return;
 
@@ -183,6 +184,8 @@ export default function App() {
           </div>
         </section>
 
+        <PublicationsSection />
+
         <section id="projects" className="py-20">
           <div className="mx-auto max-w-6xl px-5 md:px-8">
             <Reveal>
@@ -200,7 +203,7 @@ export default function App() {
                         Подробнее
                       </button>
                     ) : (
-                      <a className="doc-chip mt-6 w-fit" href="#docs">
+                      <a className="doc-chip mt-6 w-fit" href={p.href || '#docs'} target={p.href ? '_blank' : undefined} rel={p.href ? 'noopener noreferrer' : undefined}>
                         Материалы →
                       </a>
                     )}
@@ -273,8 +276,8 @@ export default function App() {
         <section id="results" className="border-y border-white/10 py-20">
           <div className="mx-auto max-w-6xl px-5 md:px-8">
             <Reveal>
-              <h2 className="font-display text-3xl font-semibold">Показатели и динамика</h2>
-              <p className="mt-3 text-mist">Мониторинг, олимпиады, положительная динамика класса.</p>
+              <h2 className="font-display text-3xl font-semibold">Цифры портфолио</h2>
+              <p className="mt-3 text-mist">Только подтверждённые материалы: публикации, Инфоурок, работы учеников.</p>
             </Reveal>
             <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {stats.map((s, i) => (

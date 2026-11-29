@@ -1,0 +1,17 @@
+﻿python : 
+строка:1 знак:145
++ ... h","User"); python c:\Cursor\valeria-sait\scripts\extract-pdf.py 2>&1 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[notice] A new release of pip is available: 26.0.1 -> 26.3
+[notice] To update, run: python.exe -m pip install --upgrade pip
+=== doc-1-alt.pdf (1 pages) ===
+
+=== doc-1.pdf (1 pages) ===
+
+=== doc-2-alt.pdf (1 pages) ===
+
+=== doc-2.pdf (1 pages) ===
+

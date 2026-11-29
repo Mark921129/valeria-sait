@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowUpRight } from 'lucide-react';
 import { methodTabs } from '../data/content';
 import { Reveal } from './Reveal';
 
@@ -57,13 +58,29 @@ export function MethodTabs() {
           )}
 
           {panel.cards && (
-            <div className="grid gap-4 md:grid-cols-3">
+            <div className="grid gap-4 md:grid-cols-2">
               {panel.cards.map((card, i) => (
                 <Reveal key={card.title} delay={i * 0.06}>
-                  <article className="bento-cell h-full">
+                  <article className="bento-cell flex h-full flex-col overflow-hidden">
+                    {card.scan && (
+                      <a href={card.scan} target="_blank" rel="noopener noreferrer" className="mb-4 -mx-2 -mt-2 block overflow-hidden rounded-xl border border-white/10">
+                        <img src={card.scan} alt="" className="h-36 w-full object-cover object-top" loading="lazy" />
+                      </a>
+                    )}
                     <p className="eyebrow">{card.meta}</p>
                     <h3 className="mt-2 font-display text-lg">{card.title}</h3>
-                    <p className="mt-3 text-sm text-mist">{card.text}</p>
+                    <p className="mt-3 flex-1 text-sm text-mist">{card.text}</p>
+                    {card.href && (
+                      <a
+                        href={card.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="doc-chip mt-4 inline-flex w-fit gap-2"
+                      >
+                        Открыть на Инфоурок
+                        <ArrowUpRight size={14} />
+                      </a>
+                    )}
                   </article>
                 </Reveal>
               ))}
@@ -74,14 +91,14 @@ export function MethodTabs() {
             <div className="glass-panel p-8">
               <ul className="space-y-3">
                 {panel.list.map((line) => (
-                  <li key={line} className="flex gap-3 text-mist">
+                  <li key={line} className="flex gap-3 text-sm text-mist">
                     <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-jade" aria-hidden />
                     {line}
                   </li>
                 ))}
               </ul>
               <a className="doc-chip mt-6" href="#docs">
-                Материалы в разделе «Документы» →
+                Все файлы в материалах →
               </a>
             </div>
           )}
