@@ -1,3 +1,16 @@
+import {
+  initWebGL,
+  initCursorGlow,
+  initMagneticButtons,
+  initHeroParallax,
+} from './effects.js';
+
+const canvas = document.getElementById('webgl-canvas');
+initWebGL(canvas);
+initCursorGlow();
+initMagneticButtons();
+initHeroParallax();
+
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const progressBar = document.getElementById("progress-bar");
@@ -46,15 +59,17 @@ if ("IntersectionObserver" in window) {
 }
 
 if (!reduceMotion) {
-  document.querySelectorAll("[data-tilt]").forEach((card) => {
-    card.addEventListener("pointermove", (e) => {
+  document.querySelectorAll('[data-tilt]').forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
       const r = card.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width;
       const y = (e.clientY - r.top) / r.height;
-      card.style.transform = `perspective(900px) rotateX(${(0.5 - y) * 10}deg) rotateY(${(x - 0.5) * 10}deg)`;
+      card.style.setProperty('--px', `${x * 100}%`);
+      card.style.setProperty('--py', `${y * 100}%`);
+      card.style.transform = `perspective(900px) rotateX(${(0.5 - y) * 12}deg) rotateY(${(x - 0.5) * 12}deg)`;
     });
-    card.addEventListener("pointerleave", () => {
-      card.style.transform = "";
+    card.addEventListener('pointerleave', () => {
+      card.style.transform = '';
     });
   });
 }
