@@ -12,6 +12,7 @@ import {
   Users,
 } from 'lucide-react';
 import { nav } from '../data/content';
+import { lockPageScroll } from '../lib/scrollLock';
 
 const navIcons = {
   portrait: Home,
@@ -39,6 +40,7 @@ export function Header({ progress, activeSection }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const menuRef = useRef(null);
+  const listRef = useRef(null);
 
   const activeItem =
     nav.find((n) => n.id === activeSection) ||
@@ -52,10 +54,8 @@ export function Header({ progress, activeSection }) {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? 'hidden' : '';
-    return () => {
-      document.body.style.overflow = '';
-    };
+    if (!menuOpen) return undefined;
+    return lockPageScroll();
   }, [menuOpen]);
 
   useEffect(() => {
@@ -63,14 +63,15 @@ export function Header({ progress, activeSection }) {
     const onKey = (e) => {
       if (e.key === 'Escape') setMenuOpen(false);
     };
-    const onClick = (e) => {
-      if (menuRef.current && !menuRef.current.contains(e.target)) setMenuOpen(false);
+    const onPointerDown = (e) => {
+      if (menuRef.current?.contains(e.target)) return;
+      setMenuOpen(false);
     };
     window.addEventListener('keydown', onKey);
-    window.addEventListener('pointerdown', onClick);
+    window.addEventListener('pointerdown', onPointerDown);
     return () => {
       window.removeEventListener('keydown', onKey);
-      window.removeEventListener('pointerdown', onClick);
+      window.removeEventListener('pointerdown', onPointerDown);
     };
   }, [menuOpen]);
 
@@ -120,20 +121,20 @@ export function Header({ progress, activeSection }) {
           <AnimatePresence>
             {menuOpen && (
               <motion.div
+                ref={listRef}
                 initial={{ opacity: 0, y: -6, scaleY: 0.96 }}
                 animate={{ opacity: 1, y: 0, scaleY: 1 }}
                 exit={{ opacity: 0, y: -4, scaleY: 0.98 }}
                 transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                className="absolute left-0 right-0 top-[calc(100%+0.5rem)] z-50 origin-top overflow-hidden rounded-2xl border border-white/15 bg-ink/95 shadow-lift backdrop-blur-xl"
+                className="v-scroll absolute left-0 right-0 top-[calc(100%+0.5rem)] z-50 max-h-[min(70vh,420px)] origin-top overflow-y-auto overscroll-contain rounded-2xl border border-white/15 bg-ink/95 shadow-lift backdrop-blur-xl"
                 role="listbox"
                 aria-label="Разделы сайта"
+                data-lenis-prevent
+                data-lenis-prevent-touch
+                data-v-scroll
+                style={{ WebkitOverflowScrolling: 'touch' }}
               >
-                <ul
-                  className="max-h-[min(70vh,420px)] overflow-y-auto overscroll-contain p-2"
-                  data-lenis-prevent
-                  data-lenis-prevent-touch
-                  style={{ WebkitOverflowScrolling: 'touch' }}
-                >
+                <ul className="p-2">
                   {nav.map((item, i) => {
                     const Icon = navIcons[item.id] || LayoutGrid;
                     const on =

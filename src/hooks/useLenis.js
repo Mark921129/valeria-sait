@@ -17,7 +17,9 @@ export function useLenis(onScroll) {
       anchors: { offset: 0 },
       prevent: (node) => {
         if (!(node instanceof Element)) return false;
-        return Boolean(node.closest('[data-h-scroll], .h-scroll, [data-lenis-prevent]'));
+        return Boolean(
+          node.closest('[data-h-scroll], .h-scroll, [data-v-scroll], .v-scroll, [data-lenis-prevent]')
+        );
       },
     });
 

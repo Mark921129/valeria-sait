@@ -146,6 +146,12 @@
   .h-scroll .snap-start {
     scroll-snap-align: start;
   }
+
+  .v-scroll {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+  }
 }
 
 #webgl-canvas {
