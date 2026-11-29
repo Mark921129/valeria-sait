@@ -632,10 +632,11 @@ h3 {
   display: inline-flex; width: fit-content; padding: 0.28rem 0.65rem;
   border-radius: 999px; font-size: 0.78rem; font-weight: 700;
 }
-.tag--wait {
-  background: color-mix(in srgb, var(--amber) 18%, transparent);
-  color: var(--amber);
-  border: 1px solid color-mix(in srgb, var(--amber) 30%, transparent);
+.tag--wait,
+.tag {
+  background: color-mix(in srgb, var(--violet) 15%, transparent);
+  color: var(--ink-soft);
+  border: 1px solid color-mix(in srgb, var(--violet) 25%, transparent);
 }
 
 .cta__panel {

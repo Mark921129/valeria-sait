@@ -147,6 +147,6 @@ function showToast(msg) {
 
 document.querySelectorAll('a[href="documents/placeholder.html"]').forEach((a) => {
   a.addEventListener("click", () => {
-    showToast("Заглушка документа — загрузите свой PDF/скан");
+    showToast("Материал скоро появится");
   });
 });
