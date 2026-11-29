@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  html {
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    @apply bg-ink text-parchment font-body antialiased overflow-x-clip;
+    background-image:
+      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 72px 72px;
+    animation: grid-pulse 10s ease-in-out infinite;
+  }
+
+  ::selection {
+    @apply bg-vermilion/40 text-parchment;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply rounded-2xl border border-white/10 bg-glass backdrop-blur-glass shadow-glass;
+  }
+
+  .glass-panel-hover {
+    @apply glass-panel transition duration-500 ease-out;
+  }
+  .glass-panel-hover:hover {
+    @apply border-jade/35 bg-white/[0.09] -translate-y-0.5 shadow-lift;
+  }
+
+  .eyebrow {
+    @apply font-mono text-[0.72rem] uppercase tracking-[0.22em] text-mist;
+  }
+
+  .btn-shimmer {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-6 py-3 font-display text-sm font-semibold tracking-wide transition duration-300;
+    transform: translate(var(--mx, 0), var(--my, 0));
+  }
+  .btn-shimmer::after {
+    content: '';
+    @apply pointer-events-none absolute inset-0 opacity-0 transition duration-500;
+    background: linear-gradient(
+      105deg,
+      transparent 40%,
+      rgba(255, 255, 255, 0.22) 50%,
+      transparent 60%
+    );
+    transform: translateX(-120%);
+  }
+  .btn-shimmer:hover::after {
+    @apply opacity-100;
+    transform: translateX(120%);
+  }
+
+  .btn-primary {
+    @apply btn-shimmer border border-gold/50 bg-gradient-to-br from-vermilion/90 to-vermilion/70 text-parchment shadow-lift;
+  }
+  .btn-primary:hover {
+    @apply border-gold brightness-110;
+  }
+
+  .btn-ghost {
+    @apply btn-shimmer border border-white/20 bg-white/5 text-parchment;
+  }
+  .btn-ghost:hover {
+    @apply border-jade/40 bg-white/10;
+  }
+
+  .bento-cell {
+    @apply glass-panel-hover relative min-h-[11rem] p-6 md:p-8;
+  }
+
+  .doc-chip {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 font-mono text-xs text-mist transition hover:border-jade/40 hover:text-parchment;
+  }
+}
+
+#webgl-canvas {
+  @apply pointer-events-none fixed inset-0 -z-10 h-full w-full opacity-[0.62];
+  contain: strict;
+  transform: translateZ(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #webgl-canvas {
+    @apply hidden;
+  }
+  body {
+    animation: none;
+  }
+}
