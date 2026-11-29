@@ -76,35 +76,52 @@ function constrainChain(positions, linkLen) {
   }
 }
 
+const _curvePts = [];
+
+function rebuildBodyTube(bodyMesh, positions, n) {
+  _curvePts.length = 0;
+  const tailFrom = Math.max(2, Math.floor(n * 0.55));
+  const tailAnchor = positions[tailFrom].clone();
+  for (let i = 0; i < n; i++) {
+    const pt = positions[i].clone();
+    if (i >= tailFrom) {
+      const u = (i - tailFrom) / Math.max(n - 1 - tailFrom, 1);
+      pt.lerp(tailAnchor, u * u * 0.55);
+    }
+    _curvePts.push(pt);
+  }
+  const curve = new THREE.CatmullRomCurve3(_curvePts, false, 'catmullrom', 0.42);
+  const geo = new THREE.TubeGeometry(curve, 36, 0.44, 14, false);
+  if (bodyMesh.geometry) bodyMesh.geometry.dispose();
+  bodyMesh.geometry = geo;
+}
+
 function createSerpentDragon(level) {
   const t = level;
   const mats = makeDragonMaterials();
   const root = new THREE.Group();
 
-  const count = t === 'phone' ? 17 : t === 'tablet' ? 20 : 23;
-  const linkLen = t === 'phone' ? 0.3 : t === 'tablet' ? 0.32 : 0.34;
-  const span = t === 'phone' ? 2.75 : t === 'tablet' ? 3.1 : 3.45;
+  const count = t === 'phone' ? 9 : t === 'tablet' ? 10 : 11;
+  const linkLen = t === 'phone' ? 0.36 : t === 'tablet' ? 0.38 : 0.4;
+  const span = t === 'phone' ? 1.65 : t === 'tablet' ? 1.85 : 2.05;
 
   const positions = initElegantSPath(count, span);
 
-  const bodyGeo = new THREE.SphereGeometry(1, t === 'phone' ? 12 : 16, t === 'phone' ? 10 : 14);
-  const bodyMesh = new THREE.InstancedMesh(bodyGeo, mats.bodyMat, count);
-  bodyMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  const bodyMesh = new THREE.Mesh(
+    new THREE.BufferGeometry(),
+    mats.bodyMat
+  );
+  rebuildBodyTube(bodyMesh, positions, count);
 
-  const scaleGeo = new THREE.OctahedronGeometry(1, 0);
-  const scaleInstances = Math.floor(count * 1.4);
-  const scales = new THREE.InstancedMesh(scaleGeo, mats.goldMat, scaleInstances);
-
-  const maneGroup = new THREE.Group();
-  const maneCount = t === 'phone' ? 9 : 14;
-  const maneMeshes = [];
-  for (let i = 0; i < maneCount; i++) {
+  const dorsalSpines = [];
+  const spineCount = t === 'phone' ? 5 : 6;
+  for (let i = 0; i < spineCount; i++) {
     const cone = new THREE.Mesh(
-      new THREE.ConeGeometry(0.06, 0.32, 5),
+      new THREE.ConeGeometry(0.11, 0.38, 6),
       mats.goldMat
     );
-    maneGroup.add(cone);
-    maneMeshes.push(cone);
+    root.add(cone);
+    dorsalSpines.push(cone);
   }
 
   const head = new THREE.Group();
@@ -153,8 +170,8 @@ function createSerpentDragon(level) {
     head.add(crest);
   }
 
-  head.scale.setScalar(1.32);
-  root.add(bodyMesh, scales, maneGroup, head);
+  head.scale.setScalar(t === 'phone' ? 1.45 : 1.65);
+  root.add(bodyMesh, head);
 
   const legPairs = [
     { u: 0.16, s: -1 },
@@ -189,16 +206,10 @@ function createSerpentDragon(level) {
     return { leg, u: pair.u, s: pair.s };
   });
 
-  const scaleFactor = t === 'phone' ? 0.58 : t === 'tablet' ? 0.68 : 0.78;
+  const scaleFactor = t === 'phone' ? 0.72 : t === 'tablet' ? 0.82 : 0.92;
   root.scale.setScalar(scaleFactor);
 
-  function radiusAt(u) {
-    const neck = u < 0.12 ? 1.28 - u * 1.2 : 1;
-    const belly = 0.44 * Math.pow(1 - u, 0.48) + 0.045;
-    const tail = u > 0.72 ? Math.max(0.018, 1 - (u - 0.72) / 0.28) : 1;
-    return belly * neck * tail;
-  }
-
+  const bodyLift = 0.52;
   const _worldUp = new THREE.Vector3(0, 1, 0);
   const _right = new THREE.Vector3();
   const _down = new THREE.Vector3();
@@ -206,67 +217,7 @@ function createSerpentDragon(level) {
 
   function updatePose(time) {
     const n = positions.length;
-
-    for (let i = 0; i < n; i++) {
-      const u = i / (n - 1);
-      const r = radiusAt(u);
-
-      _dummy.position.copy(positions[i]);
-      if (i < n - 1) {
-        _dir.subVectors(positions[i + 1], positions[i]).normalize();
-        _quat.setFromUnitVectors(_fwd, _dir);
-        _dummy.quaternion.copy(_quat);
-      } else if (i > 0) {
-        _dir.subVectors(positions[i], positions[i - 1]).normalize();
-        _quat.setFromUnitVectors(_fwd, _dir);
-        _dummy.quaternion.copy(_quat);
-      }
-      const squash = 1.15 + Math.sin(u * Math.PI) * 0.08;
-      _dummy.scale.set(r * 1.02, r * 0.88, r * squash);
-      _dummy.updateMatrix();
-      bodyMesh.setMatrixAt(i, _dummy.matrix);
-    }
-    bodyMesh.instanceMatrix.needsUpdate = true;
-
-    let si = 0;
-    for (let i = 0; i < n; i += 1) {
-      const u = i / (n - 1);
-      if (u < 0.04) continue;
-      const r = radiusAt(u) * 1.05;
-      _dummy.position.copy(positions[i]);
-      _dummy.position.y += r * 0.55;
-      if (i < n - 1) {
-        _dir.subVectors(positions[i + 1], positions[i]).normalize();
-        _quat.setFromUnitVectors(_up, _dir);
-        _dummy.quaternion.copy(_quat);
-      }
-      const s = r * 0.22;
-      _dummy.scale.set(s, s * 1.3, s);
-      _dummy.rotation.z += (i % 2) * 0.55;
-      _dummy.updateMatrix();
-      if (si < scaleInstances) scales.setMatrixAt(si++, _dummy.matrix);
-    }
-  for (let j = si; j < scaleInstances; j++) {
-      _dummy.scale.setScalar(0);
-      _dummy.updateMatrix();
-      scales.setMatrixAt(j, _dummy.matrix);
-    }
-    scales.instanceMatrix.needsUpdate = true;
-
-    for (let i = 0; i < maneCount; i++) {
-      const idx = 2 + Math.floor((i / maneCount) * (n - 6));
-      const u = idx / (n - 1);
-      const mesh = maneMeshes[i];
-      mesh.position.copy(positions[idx]);
-      mesh.position.y += radiusAt(u) * 0.62;
-      if (idx < n - 1) {
-        _dir.subVectors(positions[idx + 1], positions[idx]).normalize();
-        mesh.quaternion.setFromUnitVectors(_up, _dir);
-      }
-      const wave = Math.sin(time * 2.2 - i * 0.35) * 0.12;
-      mesh.rotation.x += wave;
-      mesh.scale.setScalar(0.85 + (1 - u) * 0.4);
-    }
+    rebuildBodyTube(bodyMesh, positions, n);
 
     head.position.copy(positions[0]);
     if (n > 2) {
@@ -275,10 +226,21 @@ function createSerpentDragon(level) {
     }
     head.rotation.z += Math.sin(time * 1.4) * 0.03;
 
+    dorsalSpines.forEach((spine, i) => {
+      const idx = 1 + Math.floor(((i + 1) / (dorsalSpines.length + 1)) * (n - 2));
+      const u = idx / (n - 1);
+      spine.position.copy(positions[idx]);
+      if (idx < n - 1) {
+        _dir.subVectors(positions[idx + 1], positions[idx]).normalize();
+        spine.quaternion.setFromUnitVectors(_up, _dir);
+      }
+      spine.position.y += bodyLift * (1 - u * 0.35);
+      spine.rotation.x += Math.sin(time * 2.1 - i * 0.4) * 0.08;
+      spine.scale.setScalar(0.7 + (1 - u) * 0.55);
+    });
+
     legs.forEach(({ leg, u, s }) => {
       const link = Math.min(n - 1, Math.max(1, Math.floor(u * (n - 1))));
-      const pu = link / (n - 1);
-      const r = radiusAt(pu);
       _tangent.subVectors(
         positions[Math.min(link + 1, n - 1)],
         positions[Math.max(link - 1, 0)]
@@ -289,8 +251,8 @@ function createSerpentDragon(level) {
       _down.crossVectors(_right, _tangent).normalize();
 
       leg.position.copy(positions[link]);
-      leg.position.addScaledVector(_right, s * (r * 1.05 + 0.12));
-      leg.position.addScaledVector(_down, -(r * 0.35 + 0.08));
+      leg.position.addScaledVector(_right, s * 0.62);
+      leg.position.addScaledVector(_down, -0.52);
 
       _quat.setFromUnitVectors(_up, _down.clone().negate());
       leg.quaternion.copy(_quat);
