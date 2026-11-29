@@ -1,22 +1,35 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const isMobile = matchMedia('(max-width: 820px)').matches;
+const coarsePointer = matchMedia('(pointer: coarse)').matches;
+const lowPower = matchMedia('(prefers-reduced-data: reduce)').matches;
+
+function tier() {
+  const w = innerWidth;
+  if (w < 480) return 'phone';
+  if (w < 900) return 'tablet';
+  return 'desktop';
+}
 
 export function initWebGL(canvas) {
-  if (!canvas || reduceMotion || isMobile) return () => {};
+  if (!canvas || reduceMotion) return () => {};
+
+  const t = tier();
+  const particleCount = t === 'phone' ? 140 : t === 'tablet' ? 260 : 420;
+  const maxDpr = t === 'phone' ? 1.25 : t === 'tablet' ? 1.5 : 2;
+  const orbitSpeed = t === 'phone' ? 0.09 : 0.12;
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(58, innerWidth / innerHeight, 0.1, 100);
-  camera.position.z = 5.2;
+  camera.position.z = t === 'phone' ? 6 : 5.2;
 
   const renderer = new THREE.WebGLRenderer({
     canvas,
     alpha: true,
-    antialias: true,
-    powerPreference: 'high-performance',
+    antialias: t !== 'phone',
+    powerPreference: lowPower ? 'low-power' : 'high-performance',
   });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, maxDpr));
   renderer.setSize(innerWidth, innerHeight, false);
 
   const group = new THREE.Group();
@@ -24,9 +37,10 @@ export function initWebGL(canvas) {
 
   const gold = 0xe8b84a;
   const purple = 0x7c5cff;
+  const scale = t === 'phone' ? 0.82 : 1;
 
   const core = new THREE.Mesh(
-    new THREE.IcosahedronGeometry(1.15, 1),
+    new THREE.IcosahedronGeometry(1.15 * scale, t === 'phone' ? 0 : 1),
     new THREE.MeshStandardMaterial({
       color: purple,
       wireframe: true,
@@ -39,7 +53,7 @@ export function initWebGL(canvas) {
   group.add(core);
 
   const ring = new THREE.Mesh(
-    new THREE.TorusGeometry(1.85, 0.018, 8, 120),
+    new THREE.TorusGeometry(1.85 * scale, 0.018, 6, t === 'phone' ? 72 : 120),
     new THREE.MeshBasicMaterial({ color: gold, transparent: true, opacity: 0.85 })
   );
   ring.rotation.x = Math.PI * 0.38;
@@ -53,20 +67,20 @@ export function initWebGL(canvas) {
 
   const particles = new THREE.Points(
     new THREE.BufferGeometry().setFromPoints(
-      Array.from({ length: 420 }, () => {
+      Array.from({ length: particleCount }, () => {
         const r = 2.4 + Math.random() * 3;
-        const t = Math.random() * Math.PI * 2;
+        const ang = Math.random() * Math.PI * 2;
         const p = Math.acos(2 * Math.random() - 1);
         return new THREE.Vector3(
-          r * Math.sin(p) * Math.cos(t),
-          r * Math.sin(p) * Math.sin(t),
+          r * Math.sin(p) * Math.cos(ang),
+          r * Math.sin(p) * Math.sin(ang),
           r * Math.cos(p)
         );
       })
     ),
     new THREE.PointsMaterial({
       color: gold,
-      size: 0.022,
+      size: t === 'phone' ? 0.028 : 0.022,
       transparent: true,
       opacity: 0.65,
       blending: THREE.AdditiveBlending,
@@ -75,45 +89,62 @@ export function initWebGL(canvas) {
   );
   scene.add(particles);
 
-  const amb = new THREE.AmbientLight(0xffffff, 0.35);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.35));
   const dir = new THREE.DirectionalLight(0xffe3a1, 1.1);
   dir.position.set(2, 2, 3);
-  scene.add(amb, dir);
+  scene.add(dir);
 
-  let mx = 0;
-  let my = 0;
   let targetRx = 0;
   let targetRy = 0;
   let rx = 0;
   let ry = 0;
+  let running = true;
 
-  const onPointer = (e) => {
-    mx = (e.clientX / innerWidth - 0.5) * 2;
-    my = (e.clientY / innerHeight - 0.5) * 2;
-    targetRx = my * 0.35;
-    targetRy = mx * 0.45;
+  const setPointer = (clientX, clientY) => {
+    targetRx = (clientY / innerHeight - 0.5) * 0.5;
+    targetRy = (clientX / innerWidth - 0.5) * 0.55;
   };
+
+  const onPointer = (e) => setPointer(e.clientX, e.clientY);
   addEventListener('pointermove', onPointer, { passive: true });
+  addEventListener('touchmove', (e) => {
+    const touch = e.touches[0];
+    if (touch) setPointer(touch.clientX, touch.clientY);
+  }, { passive: true });
+
+  if (coarsePointer && 'DeviceOrientationEvent' in window) {
+    const onOrient = (e) => {
+      if (e.gamma == null || e.beta == null) return;
+      targetRy = Math.max(-0.45, Math.min(0.45, e.gamma * 0.012));
+      targetRx = Math.max(-0.35, Math.min(0.35, (e.beta - 45) * 0.01));
+    };
+    window.addEventListener('deviceorientation', onOrient, { passive: true });
+  }
 
   const resize = () => {
     camera.aspect = innerWidth / innerHeight;
     camera.updateProjectionMatrix();
+    renderer.setPixelRatio(Math.min(devicePixelRatio, maxDpr));
     renderer.setSize(innerWidth, innerHeight, false);
   };
   addEventListener('resize', resize, { passive: true });
 
+  const onVis = () => { running = !document.hidden; };
+  document.addEventListener('visibilitychange', onVis);
+
   let raf = 0;
-  const tick = (t) => {
+  const tick = (time) => {
     raf = requestAnimationFrame(tick);
-    const time = t * 0.001;
-    rx += (targetRx - rx) * 0.06;
-    ry += (targetRy - ry) * 0.06;
-    group.rotation.x = rx + time * 0.12;
-    group.rotation.y = ry + time * 0.16;
-    particles.rotation.y = time * 0.04;
-    particles.rotation.x = time * 0.025;
-    ring.rotation.z = time * 0.3;
-    ring2.rotation.z = -time * 0.22;
+    if (!running) return;
+    const tSec = time * 0.001;
+    rx += (targetRx - rx) * (coarsePointer ? 0.08 : 0.06);
+    ry += (targetRy - ry) * (coarsePointer ? 0.08 : 0.06);
+    group.rotation.x = rx + tSec * orbitSpeed;
+    group.rotation.y = ry + tSec * (orbitSpeed + 0.04);
+    particles.rotation.y = tSec * 0.04;
+    particles.rotation.x = tSec * 0.025;
+    ring.rotation.z = tSec * 0.3;
+    ring2.rotation.z = -tSec * 0.22;
     renderer.render(scene, camera);
   };
   raf = requestAnimationFrame(tick);
@@ -122,12 +153,13 @@ export function initWebGL(canvas) {
     cancelAnimationFrame(raf);
     removeEventListener('pointermove', onPointer);
     removeEventListener('resize', resize);
+    document.removeEventListener('visibilitychange', onVis);
     renderer.dispose();
   };
 }
 
 export function initCursorGlow() {
-  if (reduceMotion || isMobile || !matchMedia('(pointer: fine)').matches) return;
+  if (reduceMotion) return;
 
   const glow = document.createElement('div');
   glow.className = 'cursor-glow';
@@ -135,40 +167,73 @@ export function initCursorGlow() {
   document.body.append(glow);
 
   let x = innerWidth / 2;
-  let y = innerHeight / 2;
+  let y = innerHeight / 3;
   let cx = x;
   let cy = y;
+  let active = false;
 
-  const move = (e) => {
-    x = e.clientX;
-    y = e.clientY;
+  const move = (clientX, clientY) => {
+    x = clientX;
+    y = clientY;
+    active = true;
+    glow.classList.add('is-active');
   };
-  addEventListener('pointermove', move, { passive: true });
+
+  addEventListener('pointermove', (e) => move(e.clientX, e.clientY), { passive: true });
+  addEventListener('touchstart', (e) => {
+    const t = e.touches[0];
+    if (t) move(t.clientX, t.clientY);
+  }, { passive: true });
+  addEventListener('touchmove', (e) => {
+    const t = e.touches[0];
+    if (t) move(t.clientX, t.clientY);
+  }, { passive: true });
+  addEventListener('touchend', () => {
+    active = false;
+    glow.classList.remove('is-active');
+  }, { passive: true });
 
   const loop = () => {
-    cx += (x - cx) * 0.14;
-    cy += (y - cy) * 0.14;
-    glow.style.transform = `translate(${cx}px, ${cy}px)`;
+    const ease = coarsePointer ? 0.22 : 0.14;
+    cx += (x - cx) * ease;
+    cy += (y - cy) * ease;
+    const scale = active ? 1 : coarsePointer ? 0.85 : 0.6;
+    const size = coarsePointer ? 220 : 280;
+    glow.style.width = `${size}px`;
+    glow.style.height = `${size}px`;
+    glow.style.margin = `${-size / 2}px 0 0 ${-size / 2}px`;
+    glow.style.transform = `translate(${cx}px, ${cy}px) scale(${scale})`;
     requestAnimationFrame(loop);
   };
   loop();
 }
 
 export function initMagneticButtons() {
-  if (reduceMotion || isMobile) return;
+  if (reduceMotion) return;
+
+  const strength = coarsePointer ? 0.05 : 0.08;
 
   document.querySelectorAll('.btn, .stat, .card[data-tilt]').forEach((el) => {
-    el.addEventListener('pointermove', (e) => {
+    const setOffset = (clientX, clientY) => {
       const r = el.getBoundingClientRect();
-      const dx = e.clientX - (r.left + r.width / 2);
-      const dy = e.clientY - (r.top + r.height / 2);
-      el.style.setProperty('--mx', `${dx * 0.08}px`);
-      el.style.setProperty('--my', `${dy * 0.08}px`);
-    });
-    el.addEventListener('pointerleave', () => {
+      const dx = clientX - (r.left + r.width / 2);
+      const dy = clientY - (r.top + r.height / 2);
+      if (Math.abs(dx) < r.width * 0.8 && Math.abs(dy) < r.height * 0.8) {
+        el.style.setProperty('--mx', `${dx * strength}px`);
+        el.style.setProperty('--my', `${dy * strength}px`);
+      }
+    };
+    el.addEventListener('pointermove', (e) => setOffset(e.clientX, e.clientY));
+    el.addEventListener('touchmove', (e) => {
+      const t = e.touches[0];
+      if (t) setOffset(t.clientX, t.clientY);
+    }, { passive: true });
+    el.addEventListener('pointerleave', reset);
+    el.addEventListener('touchend', reset);
+    function reset() {
       el.style.setProperty('--mx', '0px');
       el.style.setProperty('--my', '0px');
-    });
+    }
   });
 }
 
@@ -178,11 +243,15 @@ export function initHeroParallax() {
   const img = document.querySelector('.hero__image');
   if (!hero && !img) return;
 
+  const factor = coarsePointer ? 0.1 : 0.18;
+
   const onScroll = () => {
-    const y = scrollY * 0.18;
+    const y = scrollY * factor;
     if (hero) hero.style.transform = `translateY(${y * 0.35}px)`;
-    if (img) img.style.transform = `scale(1.08) translateY(${y * 0.12}px)`;
+    if (img) img.style.transform = `scale(${coarsePointer ? 1.05 : 1.08}) translateY(${y * 0.12}px)`;
   };
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 }
+
+export { coarsePointer, reduceMotion };

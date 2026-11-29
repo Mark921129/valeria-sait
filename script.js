@@ -3,6 +3,7 @@ import {
   initCursorGlow,
   initMagneticButtons,
   initHeroParallax,
+  coarsePointer,
 } from './effects.js';
 
 const canvas = document.getElementById('webgl-canvas');
@@ -59,20 +60,32 @@ if ("IntersectionObserver" in window) {
 }
 
 if (!reduceMotion) {
+  const tiltMax = coarsePointer ? 7 : 12;
   document.querySelectorAll('[data-tilt]').forEach((card) => {
-    card.addEventListener('pointermove', (e) => {
+    const applyTilt = (clientX, clientY) => {
       const r = card.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width;
-      const y = (e.clientY - r.top) / r.height;
+      const x = (clientX - r.left) / r.width;
+      const y = (clientY - r.top) / r.height;
       card.style.setProperty('--px', `${x * 100}%`);
       card.style.setProperty('--py', `${y * 100}%`);
-      card.style.transform = `perspective(900px) rotateX(${(0.5 - y) * 12}deg) rotateY(${(x - 0.5) * 12}deg)`;
-    });
-    card.addEventListener('pointerleave', () => {
-      card.style.transform = '';
-    });
+      card.style.transform = `perspective(900px) rotateX(${(0.5 - y) * tiltMax}deg) rotateY(${(x - 0.5) * tiltMax}deg)`;
+    };
+    card.addEventListener('pointermove', (e) => applyTilt(e.clientX, e.clientY));
+    card.addEventListener('touchmove', (e) => {
+      const t = e.touches[0];
+      if (t) applyTilt(t.clientX, t.clientY);
+    }, { passive: true });
+    const reset = () => { card.style.transform = ''; };
+    card.addEventListener('pointerleave', reset);
+    card.addEventListener('touchend', reset);
   });
 }
+
+document.querySelectorAll('.tabs__btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  });
+});
 
 document.querySelectorAll("[data-tabs]").forEach((root) => {
   const tabs = [...root.querySelectorAll("[data-tab]")];
