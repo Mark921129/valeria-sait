@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Три палитры — выбор цвета портфолио</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@500&family=Outfit:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: Outfit, system-ui, sans-serif;
+        background: #0c0a10;
+        color: #faf5ec;
+        padding: 20px 16px 48px;
+      }
+      .top {
+        max-width: 1280px;
+        margin: 0 auto 28px;
+        text-align: center;
+      }
+      .top h1 {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: clamp(1.75rem, 4vw, 2.5rem);
+        font-weight: 700;
+        margin: 0 0 10px;
+        background: linear-gradient(90deg, #ffd166, #ff6bcb, #4cc9f0);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .top p {
+        margin: 0;
+        font-size: 15px;
+        color: #d5cec4;
+        max-width: 40rem;
+        margin-inline: auto;
+        line-height: 1.55;
+      }
+      .top .hint {
+        margin-top: 14px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #ffe566;
+      }
+      .top a {
+        color: #4cc9f0;
+      }
+      .grid {
+        display: grid;
+        gap: 20px;
+        max-width: 1280px;
+        margin: 0 auto;
+      }
+      @media (min-width: 960px) {
+        .grid {
+          grid-template-columns: repeat(3, 1fr);
+          align-items: start;
+        }
+      }
+      .theme-card {
+        border-radius: 24px;
+        overflow: hidden;
+        border: 2px solid transparent;
+        transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+      }
+      .theme-card:hover {
+        transform: translateY(-4px);
+      }
+      .theme-card.is-pick {
+        border-color: #ffe566;
+        box-shadow: 0 0 0 1px #ffe566, 0 24px 48px rgba(0, 0, 0, 0.45);
+      }
+      .theme-inner {
+        padding: 20px 18px 22px;
+        min-height: 100%;
+      }
+      .theme-label {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        margin: 0 0 6px;
+      }
+      .theme-name {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: 1.65rem;
+        font-weight: 700;
+        margin: 0 0 4px;
+      }
+      .theme-mood {
+        font-size: 13px;
+        opacity: 0.88;
+        margin: 0 0 16px;
+        line-height: 1.45;
+      }
+      .mock {
+        border-radius: 18px;
+        padding: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        position: relative;
+        overflow: hidden;
+      }
+      .mock::before {
+        content: '';
+        position: absolute;
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        filter: blur(2px);
+        opacity: 0.55;
+        top: -30px;
+        right: -20px;
+        pointer-events: none;
+      }
+      .orb {
+        position: absolute;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        right: 12px;
+        top: 12px;
+        opacity: 0.85;
+        background: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.9), transparent 45%),
+          var(--orb);
+        box-shadow: 0 0 24px var(--orb-glow);
+      }
+      .eyebrow {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 10px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+      }
+      .hero {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: 1.35rem;
+        line-height: 1.1;
+        margin: 0 0 10px;
+        max-width: 78%;
+      }
+      .hero span {
+        display: block;
+        background: var(--title-grad);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .body-sm {
+        font-size: 12px;
+        line-height: 1.5;
+        opacity: 0.9;
+        margin-bottom: 12px;
+      }
+      .row-btns {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+      .btn-p,
+      .btn-g {
+        font-size: 11px;
+        font-weight: 600;
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 1px solid;
+      }
+      .btn-p {
+        background: var(--btn-p);
+        border-color: var(--btn-p-border);
+        color: #fff;
+      }
+      .btn-g {
+        background: var(--btn-g);
+        border-color: var(--btn-g-border);
+        color: var(--parchment);
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+      .chip {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 9px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 5px 8px;
+        border-radius: 999px;
+        border: 1px solid;
+      }
+      .bento {
+        border-radius: 14px;
+        padding: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: var(--bento);
+      }
+      .bento h3 {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: 1rem;
+        margin: 0 0 4px;
+      }
+      .bento p {
+        font-size: 11px;
+        margin: 0;
+        opacity: 0.85;
+        line-height: 1.45;
+      }
+      .swatches {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 14px;
+      }
+      .swatch {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+      }
+      .pick-btn {
+        display: block;
+        width: 100%;
+        margin-top: 14px;
+        padding: 12px;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.06);
+        color: inherit;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s, border-color 0.2s;
+      }
+      .pick-btn:hover {
+        background: rgba(255, 255, 255, 0.12);
+      }
+      .chosen-bar {
+        position: sticky;
+        bottom: 12px;
+        max-width: 420px;
+        margin: 24px auto 0;
+        padding: 14px 18px;
+        border-radius: 16px;
+        background: rgba(20, 18, 28, 0.92);
+        border: 1px solid rgba(255, 230, 102, 0.45);
+        text-align: center;
+        font-size: 14px;
+        backdrop-filter: blur(12px);
+        display: none;
+      }
+      .chosen-bar strong {
+        color: #ffe566;
+      }
+
+      /* —— Вариант 1: Aurora —— */
+      .t1 {
+        --orb: linear-gradient(135deg, #00f5d4, #7b2ff7);
+        --orb-glow: rgba(0, 245, 212, 0.55);
+        --title-grad: linear-gradient(90deg, #00f5d4, #00bbf9, #ff2d8a);
+        --btn-p: linear-gradient(135deg, #ff2d8a, #7b2ff7);
+        --btn-p-border: #ffb3e0;
+        --btn-g: rgba(0, 187, 249, 0.22);
+        --btn-g-border: rgba(0, 245, 212, 0.55);
+        --bento: linear-gradient(145deg, rgba(0, 245, 212, 0.14), rgba(123, 47, 247, 0.12));
+      }
+      .t1 .theme-inner {
+        background: #0a0618;
+        background-image: radial-gradient(ellipse 90% 60% at 0% 0%, rgba(0, 245, 212, 0.35), transparent 50%),
+          radial-gradient(ellipse 70% 50% at 100% 10%, rgba(255, 45, 138, 0.32), transparent 45%),
+          radial-gradient(ellipse 60% 40% at 50% 100%, rgba(123, 47, 247, 0.28), transparent 50%);
+      }
+      .t1 .theme-label {
+        color: #00f5d4;
+      }
+      .t1 .mock::before {
+        background: #7b2ff7;
+      }
+      .t1 .eyebrow {
+        color: #ffe566;
+      }
+
+      /* —— Вариант 2: Solstice —— */
+      .t2 {
+        --orb: linear-gradient(135deg, #b8ff3c, #ff4d00);
+        --orb-glow: rgba(255, 77, 0, 0.5);
+        --title-grad: linear-gradient(90deg, #ff4d00, #ffd000, #b8ff3c);
+        --btn-p: linear-gradient(135deg, #ff4d00, #ff8c00);
+        --btn-p-border: #ffd000;
+        --btn-g: rgba(184, 255, 60, 0.18);
+        --btn-g-border: rgba(255, 208, 0, 0.6);
+        --bento: linear-gradient(145deg, rgba(255, 77, 0, 0.16), rgba(184, 255, 60, 0.1));
+      }
+      .t2 .theme-inner {
+        background: #180810;
+        background-image: radial-gradient(ellipse 85% 55% at 100% 0%, rgba(255, 77, 0, 0.38), transparent 48%),
+          radial-gradient(ellipse 70% 45% at 0% 30%, rgba(184, 255, 60, 0.28), transparent 45%),
+          radial-gradient(ellipse 55% 40% at 60% 100%, rgba(255, 208, 0, 0.22), transparent 50%);
+      }
+      .t2 .theme-label {
+        color: #ffd000;
+      }
+      .t2 .mock::before {
+        background: #ff4d00;
+      }
+      .t2 .eyebrow {
+        color: #b8ff3c;
+      }
+
+      /* —— Вариант 3: Imperial —— */
+      .t3 {
+        --orb: linear-gradient(135deg, #06d6a0, #ff3344);
+        --orb-glow: rgba(255, 51, 68, 0.45);
+        --title-grad: linear-gradient(90deg, #ff3344, #ffb703, #06d6a0);
+        --btn-p: linear-gradient(135deg, #e63946, #ff6b35);
+        --btn-p-border: #ffb703;
+        --btn-g: rgba(6, 214, 160, 0.2);
+        --btn-g-border: rgba(6, 214, 160, 0.65);
+        --bento: linear-gradient(145deg, rgba(230, 57, 70, 0.14), rgba(6, 214, 160, 0.12));
+      }
+      .t3 .theme-inner {
+        background: #051118;
+        background-image: radial-gradient(ellipse 90% 55% at 10% 0%, rgba(255, 51, 68, 0.34), transparent 50%),
+          radial-gradient(ellipse 65% 45% at 95% 25%, rgba(6, 214, 160, 0.32), transparent 48%),
+          radial-gradient(ellipse 50% 35% at 40% 100%, rgba(255, 183, 3, 0.26), transparent 55%);
+      }
+      .t3 .theme-label {
+        color: #ffb703;
+      }
+      .t3 .mock::before {
+        background: #e63946;
+      }
+      .t3 .eyebrow {
+        color: #06d6a0;
+      }
+
+      .t1 .chip:nth-child(1) {
+        border-color: #ffe566;
+        background: rgba(255, 229, 102, 0.2);
+        color: #fff8e7;
+      }
+      .t1 .chip:nth-child(2) {
+        border-color: #ff6b9d;
+        background: rgba(255, 45, 138, 0.2);
+      }
+      .t1 .chip:nth-child(3) {
+        border-color: #00bbf9;
+        background: rgba(0, 187, 249, 0.2);
+      }
+      .t2 .chip:nth-child(1) {
+        border-color: #ffd000;
+        background: rgba(255, 208, 0, 0.22);
+      }
+      .t2 .chip:nth-child(2) {
+        border-color: #ff4d9a;
+        background: rgba(255, 77, 154, 0.2);
+      }
+      .t2 .chip:nth-child(3) {
+        border-color: #b8ff3c;
+        background: rgba(184, 255, 60, 0.18);
+      }
+      .t3 .chip:nth-child(1) {
+        border-color: #ffb703;
+        background: rgba(255, 183, 3, 0.22);
+      }
+      .t3 .chip:nth-child(2) {
+        border-color: #ff3344;
+        background: rgba(255, 51, 68, 0.2);
+      }
+      .t3 .chip:nth-child(3) {
+        border-color: #06d6a0;
+        background: rgba(6, 214, 160, 0.2);
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <h1>Выбор палитры портфолио</h1>
+      <p>
+        Три <strong>насыщенных</strong> варианта — как будет выглядеть фон, кнопки, акценты и карточки на реальном сайте. Нажмите
+        «Выбираю этот» под понравившимся блоком и напишите в чате: <strong>«Палитра 1»</strong>, <strong>«2»</strong> или
+        <strong>«3»</strong> (или название: Aurora / Solstice / Imperial).
+      </p>
+      <p class="hint">
+        <a href="./">← Вернуться на сайт</a>
+      </p>
+    </header>
+
+    <div class="grid">
+      <article class="theme-card t1" data-theme="1" data-name="Aurora · Северное сияние">
+        <div class="theme-inner">
+          <p class="theme-label">Вариант 1</p>
+          <h2 class="theme-name">Aurora</h2>
+          <p class="theme-mood">Неон: бирюза, фуксия, фиолет — самый «цифровой» и праздничный.</p>
+          <div class="mock">
+            <div class="orb" aria-hidden="true"></div>
+            <p class="eyebrow">Личное портфолио</p>
+            <h3 class="hero">Учитель <span>английского</span> и китайского</h3>
+            <p class="body-sm">МАОУ СОШ № 20 · Южно-Сахалинск</p>
+            <div class="row-btns">
+              <span class="btn-p">Обо мне</span>
+              <span class="btn-g">Ученики</span>
+            </div>
+            <div class="chips">
+              <span class="chip">ФГОС</span>
+              <span class="chip">Инфоурок</span>
+              <span class="chip">Spotlight</span>
+            </div>
+            <div class="bento">
+              <h3>Два языка — одна сцена</h3>
+              <p>Коммуникативный подход, проекты EN + 中文.</p>
+            </div>
+          </div>
+          <div class="swatches" aria-hidden="true">
+            <span class="swatch" style="background: #00f5d4" title="mint"></span>
+            <span class="swatch" style="background: #ff2d8a" title="pink"></span>
+            <span class="swatch" style="background: #7b2ff7" title="violet"></span>
+            <span class="swatch" style="background: #00bbf9" title="blue"></span>
+            <span class="swatch" style="background: #ffe566" title="gold"></span>
+          </div>
+          <button type="button" class="pick-btn" data-pick="1">Выбираю вариант 1 — Aurora</button>
+        </div>
+      </article>
+
+      <article class="theme-card t2" data-theme="2" data-name="Solstice · Полдень">
+        <div class="theme-inner">
+          <p class="theme-label">Вариант 2</p>
+          <h2 class="theme-name">Solstice</h2>
+          <p class="theme-mood">Тёплая энергия: мандарин, лайм, солнце — живо и по-южному.</p>
+          <div class="mock">
+            <div class="orb" aria-hidden="true"></div>
+            <p class="eyebrow">Личное портфолио</p>
+            <h3 class="hero">Учитель <span>английского</span> и китайского</h3>
+            <p class="body-sm">МАОУ СОШ № 20 · Южно-Сахалинск</p>
+            <div class="row-btns">
+              <span class="btn-p">Обо мне</span>
+              <span class="btn-g">Ученики</span>
+            </div>
+            <div class="chips">
+              <span class="chip">ФГОС</span>
+              <span class="chip">Цифровые ресурсы</span>
+              <span class="chip">Spotlight</span>
+            </div>
+            <div class="bento">
+              <h3>Два языка — одна сцена</h3>
+              <p>Коммуникативный подход, проекты EN + 中文.</p>
+            </div>
+          </div>
+          <div class="swatches" aria-hidden="true">
+            <span class="swatch" style="background: #ff4d00"></span>
+            <span class="swatch" style="background: #ffd000"></span>
+            <span class="swatch" style="background: #b8ff3c"></span>
+            <span class="swatch" style="background: #ff4d9a"></span>
+            <span class="swatch" style="background: #00e5ff"></span>
+          </div>
+          <button type="button" class="pick-btn" data-pick="2">Выбираю вариант 2 — Solstice</button>
+        </div>
+      </article>
+
+      <article class="theme-card t3" data-theme="3" data-name="Imperial · Имперский праздник">
+        <div class="theme-inner">
+          <p class="theme-label">Вариант 3</p>
+          <h2 class="theme-name">Imperial</h2>
+          <p class="theme-mood">Классика EN+中文: красный, золото, изумруд — празднично и по-предметному.</p>
+          <div class="mock">
+            <div class="orb" aria-hidden="true"></div>
+            <p class="eyebrow">Личное портфолио</p>
+            <h3 class="hero">Учитель <span>английского</span> и китайского</h3>
+            <p class="body-sm">МАОУ СОШ № 20 · Южно-Сахалинск</p>
+            <div class="row-btns">
+              <span class="btn-p">Обо мне</span>
+              <span class="btn-g">Ученики</span>
+            </div>
+            <div class="chips">
+              <span class="chip">ФГОС</span>
+              <span class="chip">Коммуникативный</span>
+              <span class="chip">Инфоурок</span>
+            </div>
+            <div class="bento">
+              <h3>Два языка — одна сцена</h3>
+              <p>Коммуникативный подход, проекты EN + 中文.</p>
+            </div>
+          </div>
+          <div class="swatches" aria-hidden="true">
+            <span class="swatch" style="background: #ff3344"></span>
+            <span class="swatch" style="background: #ffb703"></span>
+            <span class="swatch" style="background: #06d6a0"></span>
+            <span class="swatch" style="background: #118ab2"></span>
+            <span class="swatch" style="background: #9b5de5"></span>
+          </div>
+          <button type="button" class="pick-btn" data-pick="3">Выбираю вариант 3 — Imperial</button>
+        </div>
+      </article>
+    </div>
+
+    <div class="chosen-bar" id="chosen" role="status">
+      Выбрано: <strong id="chosen-label">—</strong>. Напишите в чате с тем же номером или названием.
+    </div>
+
+    <script>
+      const cards = document.querySelectorAll('.theme-card');
+      const bar = document.getElementById('chosen');
+      const label = document.getElementById('chosen-label');
+      document.querySelectorAll('.pick-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const n = btn.dataset.pick;
+          const card = document.querySelector(`.theme-card[data-theme="${n}"]`);
+          cards.forEach((c) => c.classList.remove('is-pick'));
+          card.classList.add('is-pick');
+          label.textContent = card.dataset.name;
+          bar.style.display = 'block';
+          localStorage.setItem('valeria-palette-pick', n);
+        });
+      });
+      const saved = localStorage.getItem('valeria-palette-pick');
+      if (saved) {
+        document.querySelector(`.pick-btn[data-pick="${saved}"]`)?.click();
+      }
+    </script>
+  </body>
+</html>

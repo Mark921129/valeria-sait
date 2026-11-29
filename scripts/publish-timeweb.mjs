@@ -28,7 +28,7 @@ cpSync(join(dist, 'assets'), join(root, 'assets'), { recursive: true });
 
 writeFileSync(join(root, '.timeweb-static'), 'Prebuilt static; root index.html is production.\n');
 
-for (const extra of ['font-comparison.html']) {
+for (const extra of ['font-comparison.html', 'color-comparison.html']) {
   const from = join(dist, extra);
   if (existsSync(from)) cpSync(from, join(root, extra));
 }
