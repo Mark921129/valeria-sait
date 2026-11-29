@@ -6,6 +6,7 @@ const coarsePointer = matchMedia('(pointer: coarse)').matches;
 const lowPower = matchMedia('(prefers-reduced-data: reduce)').matches;
 
 const DRAGON_RIG_GLB = 'assets/models/chinese-dragon-rig.glb';
+const DRAGON_AI_GLB = 'assets/models/chinese-dragon-ai.glb';
 
 function dragonGlbForLevel(level) {
   if (level === 'phone') return 'assets/models/chinese-dragon.glb';
@@ -228,17 +229,7 @@ async function loadRigDragon(gltf, level) {
   };
 }
 
-async function loadFlexDragon(level) {
-  const loader = new GLTFLoader();
-
-  try {
-    const rigGltf = await loader.loadAsync(DRAGON_RIG_GLB);
-    if (hasSkinnedMesh(rigGltf)) return loadRigDragon(rigGltf, level);
-  } catch {
-    /* optional rigged file — see assets/models/README.md */
-  }
-
-  const gltf = await loader.loadAsync(dragonGlbForLevel(level));
+function loadSegmentDragonFromGltf(gltf, level) {
   const source = gltf.scene;
 
   polishDragonMaterials(source);
@@ -306,6 +297,29 @@ async function loadFlexDragon(level) {
   const positions = initSerpentPath(chainN, span);
 
   return { mode: 'segments', root, meshes, positions, linkLen };
+}
+
+async function loadFlexDragon(level) {
+  const loader = new GLTFLoader();
+
+  if (level !== 'phone') {
+    try {
+      const aiGltf = await loader.loadAsync(DRAGON_AI_GLB);
+      return loadSegmentDragonFromGltf(aiGltf, level);
+    } catch {
+      /* AI mesh optional — see assets/models/README.md */
+    }
+  }
+
+  try {
+    const rigGltf = await loader.loadAsync(DRAGON_RIG_GLB);
+    if (hasSkinnedMesh(rigGltf)) return loadRigDragon(rigGltf, level);
+  } catch {
+    /* optional rigged file — see assets/models/README.md */
+  }
+
+  const gltf = await loader.loadAsync(dragonGlbForLevel(level));
+  return loadSegmentDragonFromGltf(gltf, level);
 }
 
 function poseFlexDragon(meshes, positions, time) {
