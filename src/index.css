@@ -7,6 +7,11 @@
     --font-display: "Cormorant Garamond", "Noto Sans SC", Georgia, serif;
     --font-body: "Outfit", "Noto Sans SC", system-ui, sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    --aurora-mint: #00f5d4;
+    --aurora-pink: #ff2d8a;
+    --aurora-violet: #7b2ff7;
+    --aurora-blue: #00bbf9;
+    --aurora-gold: #ffe566;
   }
 
   html.lenis,
@@ -23,16 +28,14 @@
 
   body {
     @apply bg-ink text-parchment font-body antialiased overflow-x-clip;
-    background-color: #12111a;
+    background-color: #0a0618;
     background-image:
-      radial-gradient(ellipse 90% 55% at 8% -5%, rgba(63, 191, 154, 0.22), transparent 55%),
-      radial-gradient(ellipse 70% 45% at 98% 8%, rgba(238, 107, 77, 0.2), transparent 50%),
-      radial-gradient(ellipse 55% 40% at 50% 105%, rgba(238, 191, 58, 0.14), transparent 55%),
-      radial-gradient(ellipse 40% 30% at 75% 45%, rgba(94, 200, 232, 0.1), transparent 50%),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      radial-gradient(ellipse 90% 60% at 0% 0%, rgba(0, 245, 212, 0.35), transparent 50%),
+      radial-gradient(ellipse 70% 50% at 100% 10%, rgba(255, 45, 138, 0.32), transparent 45%),
+      radial-gradient(ellipse 60% 40% at 50% 100%, rgba(123, 47, 247, 0.28), transparent 50%),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
     background-size:
-      auto,
       auto,
       auto,
       auto,
@@ -42,7 +45,8 @@
   }
 
   ::selection {
-    @apply bg-coral/45 text-parchment;
+    background: rgba(255, 45, 138, 0.45);
+    @apply text-parchment;
   }
 }
 
@@ -50,23 +54,23 @@
   .glass-panel {
     @apply rounded-2xl border border-white/10 bg-glass backdrop-blur-glass shadow-glass;
     box-shadow:
-      0 8px 32px rgba(0, 0, 0, 0.35),
-      inset 0 1px 0 rgba(255, 255, 255, 0.1),
-      inset 0 0 0 1px rgba(63, 191, 154, 0.06);
+      0 8px 32px rgba(0, 0, 0, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      inset 0 0 0 1px rgba(0, 245, 212, 0.08);
   }
 
   .glass-panel-hover {
     @apply glass-panel transition duration-500 ease-out;
   }
   .glass-panel-hover:hover {
-    @apply border-jade/45 bg-white/[0.1] -translate-y-0.5;
+    @apply border-jade/55 bg-white/[0.11] -translate-y-0.5;
     box-shadow:
-      0 20px 40px rgba(0, 0, 0, 0.4),
-      0 0 0 1px rgba(63, 191, 154, 0.15);
+      0 20px 48px rgba(123, 47, 247, 0.25),
+      0 0 0 1px rgba(0, 245, 212, 0.2);
   }
 
   .eyebrow {
-    @apply font-mono text-[0.72rem] uppercase tracking-[0.22em] text-gold/90;
+    @apply font-mono text-[0.72rem] uppercase tracking-[0.22em] text-gold;
   }
 
   .btn-shimmer {
@@ -79,7 +83,7 @@
     background: linear-gradient(
       105deg,
       transparent 40%,
-      rgba(255, 255, 255, 0.28) 50%,
+      rgba(255, 255, 255, 0.32) 50%,
       transparent 60%
     );
     transform: translateX(-120%);
@@ -90,34 +94,44 @@
   }
 
   .btn-primary {
-    @apply btn-shimmer border border-gold/60 text-parchment shadow-lift;
-    background: linear-gradient(135deg, rgba(238, 107, 77, 0.95) 0%, rgba(238, 191, 58, 0.75) 100%);
+    @apply btn-shimmer border text-white shadow-lift;
+    border-color: rgba(255, 179, 224, 0.85);
+    background: linear-gradient(135deg, #ff2d8a 0%, #7b2ff7 100%);
   }
   .btn-primary:hover {
     @apply border-gold brightness-110;
-    filter: saturate(1.15);
+    filter: saturate(1.2);
+    box-shadow: 0 0 28px rgba(255, 45, 138, 0.35);
   }
 
   .btn-ghost {
-    @apply btn-shimmer border border-sky/35 bg-sky/10 text-parchment;
+    @apply btn-shimmer border text-parchment;
+    border-color: rgba(0, 245, 212, 0.55);
+    background: rgba(0, 187, 249, 0.22);
   }
   .btn-ghost:hover {
-    @apply border-jade/50 bg-jade/15;
+    @apply border-jade bg-jade/20;
+    box-shadow: 0 0 20px rgba(0, 245, 212, 0.2);
   }
 
   .bento-cell {
     @apply glass-panel-hover relative min-h-[11rem] p-6 md:p-8;
-    background: linear-gradient(145deg, rgba(63, 191, 154, 0.08) 0%, rgba(255, 255, 255, 0.03) 45%, rgba(184, 137, 232, 0.06) 100%);
+    background: linear-gradient(145deg, rgba(0, 245, 212, 0.14) 0%, rgba(255, 255, 255, 0.04) 40%, rgba(123, 47, 247, 0.12) 100%);
   }
 
   .doc-chip {
-    @apply inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.08] px-4 py-2 font-mono text-xs text-mist transition hover:border-sky/50 hover:text-parchment hover:bg-sky/10;
+    @apply inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.1] px-4 py-2 font-mono text-xs text-mist transition;
+  }
+  .doc-chip:hover {
+    @apply text-parchment;
+    border-color: rgba(0, 187, 249, 0.65);
+    background: rgba(0, 187, 249, 0.15);
   }
 }
 
 #webgl-canvas {
-  @apply pointer-events-none fixed inset-0 -z-10 h-full w-full opacity-[0.58];
-  filter: saturate(1.35) blur(0.2px);
+  @apply pointer-events-none fixed inset-0 -z-10 h-full w-full opacity-[0.62];
+  filter: saturate(1.5) blur(0.15px);
   contain: strict;
   transform: translateZ(0);
 }

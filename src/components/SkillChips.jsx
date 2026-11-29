@@ -38,7 +38,7 @@ export function SkillChips() {
 
   return (
     <div className="relative z-10 mt-6">
-      <p className="mb-2 font-mono text-[0.62rem] uppercase tracking-widest text-sky/90">Нажмите на метку — откроется описание</p>
+      <p className="mb-2 font-mono text-[0.62rem] uppercase tracking-widest text-jade">Нажмите на метку — откроется описание</p>
       <div className="flex flex-wrap gap-2" role="list">
         {skillTopics.map((topic) => {
           const isOpen = activeId === topic.id;

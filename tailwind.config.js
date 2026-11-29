@@ -4,16 +4,17 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: '#12111a',
-        parchment: '#faf5ec',
-        mist: '#d5cec4',
-        jade: '#3fbf9a',
-        vermilion: '#ee6b4d',
-        gold: '#eebf3a',
-        coral: '#ff8f7a',
-        sky: '#5ec8e8',
-        plum: '#b889e8',
-        glass: 'rgba(255, 248, 240, 0.08)',
+        /* Aurora */
+        ink: '#0a0618',
+        parchment: '#fff8f5',
+        mist: '#c8bdd8',
+        jade: '#00f5d4',
+        vermilion: '#ff2d8a',
+        gold: '#ffe566',
+        coral: '#ff6b9d',
+        sky: '#00bbf9',
+        plum: '#7b2ff7',
+        glass: 'rgba(140, 120, 255, 0.1)',
       },
       fontFamily: {
         display: ['var(--font-display)'],

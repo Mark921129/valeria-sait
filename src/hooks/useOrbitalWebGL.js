@@ -85,10 +85,10 @@ export function useOrbitalWebGL(canvasRef) {
     const group = new THREE.Group();
     scene.add(group);
 
-    const pearl = 0xfff5e8;
-    const jade = 0x5fd4b0;
-    const teal = 0x3a9bc8;
-    const champagne = 0xffc857;
+    const pearl = 0xe8ffff;
+    const jade = 0x00f5d4;
+    const teal = 0x7b2ff7;
+    const champagne = 0xff2d8a;
 
     const core = new THREE.Mesh(
       new THREE.SphereGeometry(0.72 * scale, perf.globeSeg, perf.globeSeg),
@@ -175,10 +175,10 @@ export function useOrbitalWebGL(canvasRef) {
     );
     scene.add(particles);
 
-    const light = new THREE.PointLight(0xffeed8, 1.45, 22);
+    const light = new THREE.PointLight(0x00f5d4, 1.55, 24);
     light.position.set(2, 1.5, 3);
     scene.add(light);
-    scene.add(new THREE.AmbientLight(0x1a2420, 0.9));
+    scene.add(new THREE.AmbientLight(0x2a1048, 0.85));
 
     let targetRx = 0;
     let targetRy = 0;
