@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { resolve } from 'node:path';
 
-// Относительные пути — сайт одинаково работает на GitHub Pages и на домене Timeweb (корень).
 const base = process.env.VITE_BASE_PATH ?? './';
 
 export default defineConfig({
@@ -11,6 +11,7 @@ export default defineConfig({
     outDir: 'dist',
     sourcemap: false,
     rollupOptions: {
+      input: resolve(__dirname, 'index.dev.html'),
       output: {
         manualChunks: {
           three: ['three'],

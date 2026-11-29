@@ -5,6 +5,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:timeweb": "vite build",
+    "publish:timeweb": "node scripts/publish-timeweb.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
