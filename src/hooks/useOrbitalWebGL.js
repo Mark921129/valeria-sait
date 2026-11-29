@@ -1,32 +1,27 @@
 import { useEffect } from 'react';
 import * as THREE from 'three';
 
-function perfProfile(level) {
-  const coarsePointer = matchMedia('(pointer: coarse)').matches;
+/** Один визуальный профиль для всех устройств; на узком экране только лимит FPS и DPR. */
+function perfProfile() {
   const lowPower = matchMedia('(prefers-reduced-data: reduce)').matches;
   const cores = navigator.hardwareConcurrency || 4;
   const mem = navigator.deviceMemory || 8;
   const lowEnd = cores <= 4 || mem < 4 || lowPower;
-  const phone = level === 'phone';
+  const narrow = innerWidth < 768;
 
   return {
     lowEnd,
-    particles: phone ? (lowEnd ? 55 : 90) : level === 'tablet' ? (lowEnd ? 120 : 180) : lowEnd ? 220 : 300,
-    maxDpr: phone ? 1 : level === 'tablet' ? 1.35 : 1.75,
-    minFrameMs: phone ? 1000 / 30 : lowEnd ? 1000 / 45 : 1000 / 60,
-    orbitSpeed: phone ? 0.04 : 0.06,
-    globeSeg: phone ? 32 : 48,
-    ringSeg: phone ? 64 : 128,
-    antialias: !phone && !lowEnd,
-    powerPreference: lowPower || phone ? 'low-power' : 'default',
+    particles: lowEnd ? 240 : 300,
+    maxDpr: Math.min(devicePixelRatio, narrow ? 1.5 : 1.75),
+    minFrameMs: narrow ? 1000 / 30 : 1000 / 60,
+    orbitSpeed: 0.06,
+    globeSeg: 48,
+    ringSeg: 128,
+    antialias: !lowEnd,
+    powerPreference: lowPower ? 'low-power' : 'default',
+    scale: 1,
+    cameraZ: 5.4,
   };
-}
-
-function tier() {
-  const w = innerWidth;
-  if (w < 480) return 'phone';
-  if (w < 900) return 'tablet';
-  return 'desktop';
 }
 
 function makeMeridianLines(radius, segments, color, opacity) {
@@ -67,14 +62,12 @@ export function useOrbitalWebGL(canvasRef) {
     const canvas = canvasRef.current;
     if (!canvas || matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
 
-    const level = tier();
-    const perf = perfProfile(level);
-    const coarsePointer = matchMedia('(pointer: coarse)').matches;
-    const scale = level === 'phone' ? 0.78 : 1;
+    const perf = perfProfile();
+    const scale = perf.scale;
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.1, 100);
-    camera.position.z = level === 'phone' ? 6.2 : 5.4;
+    camera.position.z = perf.cameraZ;
 
     const renderer = new THREE.WebGLRenderer({
       canvas,
@@ -172,7 +165,7 @@ export function useOrbitalWebGL(canvasRef) {
       ),
       new THREE.PointsMaterial({
         color: pearl,
-        size: level === 'phone' ? 0.02 : 0.015,
+        size: 0.015,
         transparent: true,
         opacity: 0.45,
         blending: THREE.AdditiveBlending,
@@ -198,8 +191,16 @@ export function useOrbitalWebGL(canvasRef) {
       targetRx = (clientY / innerHeight - 0.5) * 0.28;
       targetRy = (clientX / innerWidth - 0.5) * 0.32;
     };
+
     const onPointer = (e) => setPointer(e.clientX, e.clientY);
     addEventListener('pointermove', onPointer, { passive: true });
+
+    const onTouch = (e) => {
+      const t = e.touches[0];
+      if (t) setPointer(t.clientX, t.clientY);
+    };
+    addEventListener('touchmove', onTouch, { passive: true });
+    addEventListener('touchstart', onTouch, { passive: true });
 
     let resizeTimer = 0;
     const applyResize = () => {
@@ -238,9 +239,8 @@ export function useOrbitalWebGL(canvasRef) {
       lastFrame = time;
 
       const tSec = time * 0.001;
-      const follow = coarsePointer ? 0.1 : 0.06;
-      rx += (targetRx - rx) * follow;
-      ry += (targetRy - ry) * follow;
+      rx += (targetRx - rx) * 0.07;
+      ry += (targetRy - ry) * 0.07;
       const breathe = 1 + Math.sin(tSec * 0.55) * 0.012;
       core.scale.setScalar(breathe);
 
@@ -254,18 +254,13 @@ export function useOrbitalWebGL(canvasRef) {
       renderer.render(scene, camera);
     });
 
-    const disposables = [
-      core,
-      halo,
-      ringA,
-      ringB,
-      particles,
-      ...meridians.children,
-    ];
+    const disposables = [core, halo, ringA, ringB, particles, ...meridians.children];
 
     return () => {
       renderer.setAnimationLoop(null);
       removeEventListener('pointermove', onPointer);
+      removeEventListener('touchmove', onTouch);
+      removeEventListener('touchstart', onTouch);
       removeEventListener('resize', onResize);
       document.removeEventListener('visibilitychange', onVis);
       canvas.removeEventListener('webglcontextlost', onCtxLost);

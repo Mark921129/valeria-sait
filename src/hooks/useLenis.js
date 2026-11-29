@@ -9,7 +9,7 @@ export function useLenis(onScroll) {
       duration: 1.05,
       easing: (t) => 1 - (1 - t) ** 3,
       smoothWheel: true,
-      touchMultiplier: 1.15,
+      touchMultiplier: 1,
     });
 
     lenis.on('scroll', ({ scroll, limit }) => {

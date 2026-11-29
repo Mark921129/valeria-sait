@@ -19,7 +19,7 @@ export function MediaGallery() {
           </p>
         </Reveal>
 
-        <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-3">
           {galleryItems.map((item, i) => (
             <Reveal key={item.title} delay={i * 0.04}>
               <button

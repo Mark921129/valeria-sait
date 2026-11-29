@@ -67,16 +67,16 @@ export default function App() {
       <Header progress={progress} activeSection={activeSection} />
 
       <main id="main" className="relative">
-        <section id="top" className="relative min-h-[92vh] pt-28 md:pt-32">
-          <div className="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-12 md:px-8 md:gap-6">
-            <Reveal className="md:col-span-7 md:pt-12">
+        <section id="top" className="relative min-h-[92vh] pt-32">
+          <div className="mx-auto grid max-w-6xl grid-cols-12 gap-6 px-5 md:px-8">
+            <Reveal className="col-span-12 pt-4 lg:col-span-7 lg:pt-12">
               <p className="eyebrow mb-4">Личное портфолио · языки и культура</p>
-              <h1 className="font-display text-4xl font-semibold leading-[1.05] tracking-tight md:text-6xl lg:text-[4.25rem]">
+              <h1 className="font-display text-5xl font-semibold leading-[1.05] tracking-tight lg:text-[4.25rem]">
                 Учитель
                 <span className="block text-jade">английского</span>
                 и китайского
               </h1>
-              <p className="mt-6 max-w-xl text-lg text-mist md:text-xl">
+              <p className="mt-6 max-w-xl text-xl text-mist">
                 МАОУ СОШ №&nbsp;20, г.&nbsp;Южно-Сахалинск. Учитель английского и китайского языков. В&nbsp;профессии с&nbsp;{careerSince}&nbsp;г.
               </p>
               <div className="mt-10 flex flex-wrap gap-4">
@@ -89,7 +89,7 @@ export default function App() {
               </div>
             </Reveal>
 
-            <Reveal className="md:col-span-5" delay={0.08}>
+            <Reveal className="col-span-12 lg:col-span-5" delay={0.08}>
               <div className="glass-panel overflow-hidden p-2">
                 <motion.img
                   src={asset('assets/tutor-hero-sm.jpg')}
@@ -108,8 +108,8 @@ export default function App() {
         </section>
 
         <section className="mx-auto max-w-6xl px-5 py-20 md:px-8" aria-label="Ключевые факты">
-          <div className="grid gap-4 md:grid-cols-4 md:grid-rows-2">
-            <Reveal className="bento-cell md:col-span-2 md:row-span-2">
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:grid-rows-2">
+            <Reveal className="bento-cell col-span-2 row-span-2">
               <Languages className="mb-4 text-jade" size={28} strokeWidth={1.5} />
               <h2 className="font-display text-2xl font-semibold">Два языка — одна сцена</h2>
               <p className="mt-3 text-mist">Коммуникативный подход, проекты EN + 中文, межкультурные праздники и Speaking Club.</p>
@@ -123,7 +123,7 @@ export default function App() {
               <GraduationCap className="text-vermilion" size={24} />
               <p className="mt-3 font-display text-lg">МАОУ СОШ № 20</p>
             </Reveal>
-            <Reveal className="bento-cell md:col-span-2" delay={0.12}>
+            <Reveal className="bento-cell col-span-2" delay={0.12}>
               <Sparkles className="text-gold" size={22} />
               <p className="mt-3 font-mono text-xs uppercase tracking-widest text-mist">Фокус</p>
               <p className="font-display text-xl">Олимпиады · мониторинг · мотивация к речи</p>
@@ -132,7 +132,7 @@ export default function App() {
         </section>
 
         <section id="portrait" className="border-t border-white/10 py-20">
-          <div className="mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-2 md:px-8">
+          <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12 px-5 md:grid-cols-2 md:px-8">
             <Reveal>
               <div className="glass-panel overflow-hidden">
                 <img src={asset('assets/tutor-portrait.jpg')} alt="Портрет" className="w-full object-cover" loading="lazy" width={800} height={1067} />
@@ -201,7 +201,7 @@ export default function App() {
               <p className="eyebrow">Проекты</p>
               <h2 className="mt-2 font-display text-4xl font-semibold">Проектная деятельность</h2>
             </Reveal>
-            <div className="mt-12 grid gap-4 md:grid-cols-3">
+            <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {projects.map((p, i) => (
                 <Reveal key={p.title} delay={i * 0.06}>
                   <article className={`bento-cell flex h-full flex-col ${p.featured ? 'border-jade/30 bg-jade/5' : ''}`}>
@@ -262,7 +262,7 @@ export default function App() {
               <h2 className="mt-2 max-w-2xl font-display text-4xl font-semibold">Галерея достижений учеников</h2>
               <p className="mt-4 max-w-xl text-mist">Реальные работы и оценки из папки портфолио.</p>
             </Reveal>
-            <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4">
               {studentWorks.map((s, i) => (
                 <Reveal key={s.name} delay={i * 0.06}>
                   <motion.article className="glass-panel-hover group overflow-hidden" whileHover={{ scale: 1.02 }}>
@@ -290,7 +290,7 @@ export default function App() {
               <h2 className="font-display text-3xl font-semibold">Цифры портфолио</h2>
               <p className="mt-3 text-mist">Только подтверждённые материалы: публикации, Инфоурок, работы учеников.</p>
             </Reveal>
-            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
               {stats.map((s, i) => (
                 <Reveal key={s.label} delay={i * 0.05}>
                   <StatCounter value={s.value} suffix={s.suffix} label={s.label} />
@@ -306,7 +306,7 @@ export default function App() {
               <p className="eyebrow">Здоровье</p>
               <h2 className="mt-2 font-display text-3xl font-semibold">Здоровьесберегающие технологии</h2>
             </Reveal>
-            <div className="mt-10 grid gap-4 md:grid-cols-3">
+            <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {healthCards.map((card, i) => (
                 <Reveal key={card.title} delay={i * 0.06}>
                   <article className="bento-cell">
