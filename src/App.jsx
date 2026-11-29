@@ -71,7 +71,7 @@ export default function App() {
       <Header progress={progress} activeSection={activeSection} />
       <ScrollControls progress={progress} />
 
-      <main id="main" className="relative">
+      <main id="main" className="relative min-w-0 max-w-full">
         <section id="top" className="relative min-h-[92vh] pt-32">
           <div className="mx-auto grid max-w-6xl grid-cols-12 gap-6 px-5 md:px-8">
             <Reveal className="col-span-12 pt-4 lg:col-span-7 lg:pt-12">
@@ -180,7 +180,7 @@ export default function App() {
         </section>
 
         <section id="method" className="border-t border-white/10 bg-white/[0.02] py-20">
-          <div className="mx-auto max-w-6xl px-5 md:px-8">
+          <div className="mx-auto min-w-0 max-w-6xl px-5 md:px-8">
             <Reveal>
               <p className="eyebrow">Методика</p>
               <h2 className="mt-2 font-display text-4xl font-semibold">Как я работаю и делюсь опытом</h2>
@@ -347,7 +347,7 @@ export default function App() {
                       rel="noopener noreferrer"
                       className="group flex flex-col gap-2 px-5 py-5 transition hover:bg-white/[0.04] md:flex-row md:items-center md:justify-between md:px-8"
                     >
-                      <span className="font-display text-lg group-hover:text-jade">{doc.title}</span>
+                      <span className="min-w-0 break-words font-display text-lg group-hover:text-jade">{doc.title}</span>
                       <span className="flex items-center gap-4 font-mono text-xs text-mist">
                         <span>{doc.topic}</span>
                         <span className="rounded-full border border-white/15 px-2 py-0.5">{doc.format}</span>

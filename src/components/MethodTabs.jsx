@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { methodTabs } from '../data/content';
+import { HorizontalScroll } from './HorizontalScroll';
 import { Reveal } from './Reveal';
 
 export function MethodTabs() {
@@ -9,35 +10,27 @@ export function MethodTabs() {
   const panel = methodTabs.find((t) => t.id === active);
 
   return (
-    <div className="mt-12">
-      <p className="mb-2 font-mono text-[0.62rem] uppercase tracking-widest text-mist md:sr-only">
-        Листайте вкладки вбок
-      </p>
-      <div className="-mx-5 scroll-bleed-x px-5 md:mx-0 md:px-0">
-        <div
-          data-lenis-prevent
-          className="method-tab-strip flex flex-nowrap gap-2 overflow-x-auto overscroll-x-contain pb-2 touch-pan-x"
-          role="tablist"
-          aria-label="Подразделы методики"
-        >
-        {methodTabs.map((tab) => (
-          <button
-            key={tab.id}
-            type="button"
-            role="tab"
-            aria-selected={active === tab.id}
-            onClick={() => setActive(tab.id)}
-            className={`shrink-0 rounded-full border px-4 py-2 font-mono text-[0.68rem] uppercase tracking-wider transition ${
-              active === tab.id
-                ? 'border-jade/50 bg-jade/15 text-parchment'
-                : 'border-white/15 bg-white/5 text-mist hover:border-white/25'
-            }`}
-          >
-            {tab.label}
-          </button>
-        ))}
+    <div className="mt-12 min-w-0">
+      <HorizontalScroll hint="Листайте вкладки вбок ↔" ariaLabel="Подразделы методики">
+        <div className="flex flex-nowrap gap-2 pr-4" role="tablist" aria-label="Подразделы методики">
+          {methodTabs.map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={active === tab.id}
+              onClick={() => setActive(tab.id)}
+              className={`shrink-0 snap-start rounded-full border px-4 py-2 font-mono text-[0.68rem] uppercase tracking-wider transition ${
+                active === tab.id
+                  ? 'border-jade/50 bg-jade/15 text-parchment'
+                  : 'border-white/15 bg-white/5 text-mist hover:border-white/25'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
         </div>
-      </div>
+      </HorizontalScroll>
 
       <AnimatePresence mode="wait">
         <motion.div
@@ -47,14 +40,14 @@ export function MethodTabs() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-8"
+          className="mt-8 min-w-0"
         >
           {panel.items && (
             <ul className="space-y-6">
               {panel.items.map((item) => (
                 <li key={item.title} className="glass-panel grid gap-4 p-6 md:grid-cols-[7rem_1fr]">
                   <time className="font-mono text-xs uppercase tracking-widest text-gold">{item.time}</time>
-                  <div>
+                  <div className="min-w-0">
                     <h3 className="font-display text-xl">{item.title}</h3>
                     <p className="mt-2 text-mist">{item.text}</p>
                   </div>
@@ -69,7 +62,12 @@ export function MethodTabs() {
                 <Reveal key={card.title} delay={i * 0.06}>
                   <article className="bento-cell flex h-full flex-col overflow-hidden">
                     {card.scan && (
-                      <a href={card.scan} target="_blank" rel="noopener noreferrer" className="mb-4 -mx-2 -mt-2 block overflow-hidden rounded-xl border border-white/10">
+                      <a
+                        href={card.scan}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mb-4 -mx-2 -mt-2 block overflow-hidden rounded-xl border border-white/10"
+                      >
                         <img src={card.scan} alt="" className="h-36 w-full object-cover object-top" loading="lazy" />
                       </a>
                     )}
@@ -81,7 +79,7 @@ export function MethodTabs() {
                         href={card.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="doc-chip mt-4 inline-flex w-fit gap-2"
+                        className="doc-chip mt-4 inline-flex w-fit max-w-full gap-2"
                       >
                         Открыть на Инфоурок
                         <ArrowUpRight size={14} />
@@ -94,12 +92,12 @@ export function MethodTabs() {
           )}
 
           {panel.list && (
-            <div className="glass-panel p-8">
+            <div className="glass-panel min-w-0 p-8">
               <ul className="space-y-3">
                 {panel.list.map((line) => (
                   <li key={line} className="flex gap-3 text-sm text-mist">
                     <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-jade" aria-hidden />
-                    {line}
+                    <span className="min-w-0 break-words">{line}</span>
                   </li>
                 ))}
               </ul>

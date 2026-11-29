@@ -4,13 +4,21 @@ import { scrollApi } from '../lib/scrollApi';
 
 export function useLenis(onScroll) {
   useEffect(() => {
+    const coarse = matchMedia('(pointer: coarse)').matches;
+
     const lenis = new Lenis({
       duration: 1.05,
       easing: (t) => 1 - (1 - t) ** 3,
       smoothWheel: true,
       touchMultiplier: 1,
-      syncTouch: true,
+      /* На телефоне — нативная вертикальная прокрутка; горизонтальные ленты через allowNestedScroll. */
+      syncTouch: !coarse,
+      allowNestedScroll: 'smooth',
       anchors: { offset: 0 },
+      prevent: (node) => {
+        if (!(node instanceof Element)) return false;
+        return Boolean(node.closest('[data-h-scroll], .h-scroll, [data-lenis-prevent]'));
+      },
     });
 
     lenis.on('scroll', ({ scroll, limit }) => {

@@ -74,7 +74,10 @@ export function MediaGallery() {
             <X size={20} />
           </button>
           <motion.div
-            className="max-h-[90vh] max-w-5xl overflow-auto rounded-2xl border border-white/15 bg-ink shadow-lift"
+            className="max-h-[90vh] max-w-5xl overflow-auto overscroll-contain rounded-2xl border border-white/15 bg-ink shadow-lift"
+            data-lenis-prevent
+            data-lenis-prevent-touch
+            style={{ WebkitOverflowScrolling: 'touch' }}
             initial={{ scale: 0.96, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.96, opacity: 0 }}

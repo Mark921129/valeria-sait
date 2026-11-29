@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { skillTopics } from '../data/content';
 import { scrollApi } from '../lib/scrollApi';
+import { HorizontalScroll } from './HorizontalScroll';
 
 const chipStyles = {
   fgos: 'border-gold/40 bg-gold/10 hover:border-gold/70 hover:bg-gold/20',
@@ -37,28 +38,32 @@ export function SkillChips() {
   };
 
   return (
-    <div className="relative z-10 mt-6">
-      <p className="mb-2 font-mono text-[0.62rem] uppercase tracking-widest text-jade">Нажмите на метку — откроется описание</p>
-      <div className="flex flex-wrap gap-2" role="list">
-        {skillTopics.map((topic) => {
-          const isOpen = activeId === topic.id;
-          return (
-            <button
-              key={topic.id}
-              type="button"
-              role="listitem"
-              aria-expanded={isOpen}
-              aria-controls={`skill-panel-${topic.id}`}
-              onClick={() => toggle(topic.id)}
-              className={`touch-manipulation cursor-pointer rounded-full border px-3 py-2 font-mono text-[0.65rem] uppercase tracking-wider transition active:scale-[0.98] ${
-                isOpen ? activeStyles[topic.id] : chipStyles[topic.id]
-              }`}
-            >
-              {topic.label}
-            </button>
-          );
-        })}
-      </div>
+    <div className="relative z-10 mt-6 min-w-0">
+      <p className="mb-2 font-mono text-[0.62rem] uppercase tracking-widest text-jade">
+        Нажмите на метку · на узком экране листайте вбок
+      </p>
+      <HorizontalScroll ariaLabel="Компетенции и методика">
+        <div className="flex flex-nowrap gap-2 pr-6" role="list">
+          {skillTopics.map((topic) => {
+            const isOpen = activeId === topic.id;
+            return (
+              <button
+                key={topic.id}
+                type="button"
+                role="listitem"
+                aria-expanded={isOpen}
+                aria-controls={`skill-panel-${topic.id}`}
+                onClick={() => toggle(topic.id)}
+                className={`snap-start shrink-0 touch-manipulation cursor-pointer rounded-full border px-3 py-2 font-mono text-[0.65rem] uppercase tracking-wider transition active:scale-[0.98] ${
+                  isOpen ? activeStyles[topic.id] : chipStyles[topic.id]
+                }`}
+              >
+                {topic.label}
+              </button>
+            );
+          })}
+        </div>
+      </HorizontalScroll>
 
       <AnimatePresence mode="wait">
         {active && (
@@ -86,21 +91,23 @@ export function SkillChips() {
                 </ul>
               )}
               {active.links?.length > 0 && (
-                <div className="mt-5 flex flex-wrap gap-3">
+                <HorizontalScroll className="mt-5" ariaLabel="Ссылки по теме">
+                  <div className="flex flex-nowrap gap-3 pr-6">
                   {active.links.map((link) => (
                     <a
                       key={link.href + link.label}
                       href={link.href}
                       target={link.external ? '_blank' : undefined}
                       rel={link.external ? 'noopener noreferrer' : undefined}
-                      className="doc-chip gap-2"
+                      className="doc-chip shrink-0 snap-start gap-2"
                       onClick={(e) => onLinkClick(e, link.href, link.external)}
                     >
                       {link.label}
                       {link.external && <ArrowUpRight size={14} />}
                     </a>
                   ))}
-                </div>
+                  </div>
+                </HorizontalScroll>
               )}
             </div>
           </motion.div>

@@ -38,7 +38,10 @@ export function ContentModal({ open, onClose, content }) {
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
-        className="overflow-y-auto p-8 pt-12"
+        className="overflow-y-auto overscroll-contain p-8 pt-12"
+        data-lenis-prevent
+        data-lenis-prevent-touch
+        style={{ WebkitOverflowScrolling: 'touch' }}
       >
         <p className="eyebrow">{content.eyebrow || 'Подробнее'}</p>
         <h2 className="mt-2 font-display text-3xl font-semibold">{content.title}</h2>

@@ -128,7 +128,12 @@ export function Header({ progress, activeSection }) {
                 role="listbox"
                 aria-label="Разделы сайта"
               >
-                <ul className="max-h-[min(70vh,420px)] overflow-y-auto p-2">
+                <ul
+                  className="max-h-[min(70vh,420px)] overflow-y-auto overscroll-contain p-2"
+                  data-lenis-prevent
+                  data-lenis-prevent-touch
+                  style={{ WebkitOverflowScrolling: 'touch' }}
+                >
                   {nav.map((item, i) => {
                     const Icon = navIcons[item.id] || LayoutGrid;
                     const on =
