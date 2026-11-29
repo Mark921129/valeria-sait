@@ -1,3 +1,10 @@
+import {
+  initWebGL,
+  initCursorGlow,
+  initMagneticButtons,
+  initHeroParallax,
+} from './dragon-bg.js?v=95aaed1';
+
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
 
@@ -213,18 +220,13 @@ document.querySelectorAll('a[href="documents/placeholder.html"]').forEach((a) =>
   });
 });
 
-import('./effects.js?v=simple-dragon')
-  .then((fx) => {
-    const canvas = document.getElementById('webgl-canvas');
-    try {
-      fx.initWebGL(canvas);
-      fx.initCursorGlow();
-      fx.initMagneticButtons();
-      fx.initHeroParallax();
-    } catch (err) {
-      console.warn('Background 3D unavailable:', err);
-    }
-  })
-  .catch((err) => {
-    console.warn('Effects module failed to load:', err);
-  });
+const webglCanvas = document.getElementById('webgl-canvas');
+try {
+  initWebGL(webglCanvas);
+  initCursorGlow();
+  initMagneticButtons();
+  initHeroParallax();
+  document.body.dataset.dragon = 'procedural';
+} catch (err) {
+  console.warn('Background 3D unavailable:', err);
+}
