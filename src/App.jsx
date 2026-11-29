@@ -1,10 +1,23 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, GraduationCap, Languages, Sparkles } from 'lucide-react';
-import { documents, nav, studentWorks } from './data/content';
+import { ArrowUpRight, GraduationCap, Heart, Languages, Sparkles } from 'lucide-react';
+import {
+  documents,
+  healthCards,
+  methodTheme,
+  projects,
+  skillChips,
+  stats,
+  studentWorks,
+  upbringingTimeline,
+} from './data/content';
 import { Header } from './components/Header';
+import { MethodTabs } from './components/MethodTabs';
+import { ProjectModal } from './components/ProjectModal';
 import { Reveal } from './components/Reveal';
+import { StatCounter } from './components/StatCounter';
 import { useLenis } from './hooks/useLenis';
+import { useMagnetic } from './hooks/useMagnetic';
 import { useOrbitalWebGL } from './hooks/useOrbitalWebGL';
 
 const asset = (path) => `${import.meta.env.BASE_URL}${path}`;
@@ -12,29 +25,42 @@ const asset = (path) => `${import.meta.env.BASE_URL}${path}`;
 export default function App() {
   const canvasRef = useRef(null);
   const [progress, setProgress] = useState(0);
-  useLenis();
+  const [modalOpen, setModalOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('top');
+
+  const onScrollProgress = useCallback((p) => setProgress(p), []);
+  useLenis(onScrollProgress);
   useOrbitalWebGL(canvasRef);
+  useMagnetic();
 
   useEffect(() => {
-    document.documentElement.classList.add('lenis');
-    const onScroll = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(max > 0 ? window.scrollY / max : 0);
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    const ids = ['top', 'portrait', 'method', 'projects', 'upbringing', 'students', 'results', 'health', 'docs', 'contact'];
+    const sections = ids.map((id) => document.getElementById(id)).filter(Boolean);
+    if (!sections.length || !('IntersectionObserver' in window)) return;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target.id) setActiveSection(visible[0].target.id);
+      },
+      { rootMargin: '-45% 0px -45% 0px', threshold: [0, 0.25, 0.5] }
+    );
+    sections.forEach((s) => io.observe(s));
+    return () => io.disconnect();
   }, []);
 
   return (
     <>
       <canvas id="webgl-canvas" ref={canvasRef} aria-hidden />
 
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-parchment focus:px-4 focus:py-2 focus:text-ink">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-parchment focus:px-4 focus:py-2 focus:text-ink"
+      >
         К содержанию
       </a>
 
-      <Header progress={progress} />
+      <Header progress={progress} activeSection={activeSection} />
 
       <main id="main" className="relative">
         <section id="top" className="relative min-h-[92vh] pt-28 md:pt-32">
@@ -65,18 +91,19 @@ export default function App() {
                   src={asset('assets/tutor-hero-sm.jpg')}
                   alt="Валерия — учитель иностранных языков"
                   className="aspect-[4/5] w-full rounded-xl object-cover"
-                  initial={{ scale: 1.06 }}
                   whileHover={{ scale: 1.03 }}
                   transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                   loading="eager"
                   fetchPriority="high"
+                  width={1280}
+                  height={960}
                 />
               </div>
             </Reveal>
           </div>
         </section>
 
-        <section className="mx-auto max-w-6xl px-5 py-20 md:px-8">
+        <section className="mx-auto max-w-6xl px-5 py-20 md:px-8" aria-label="Ключевые факты">
           <div className="grid gap-4 md:grid-cols-4 md:grid-rows-2">
             <Reveal className="bento-cell md:col-span-2 md:row-span-2">
               <Languages className="mb-4 text-jade" size={28} strokeWidth={1.5} />
@@ -104,7 +131,7 @@ export default function App() {
           <div className="mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-2 md:px-8">
             <Reveal>
               <div className="glass-panel overflow-hidden">
-                <img src={asset('assets/tutor-portrait.jpg')} alt="Портрет" className="w-full object-cover" loading="lazy" />
+                <img src={asset('assets/tutor-portrait.jpg')} alt="Портрет" className="w-full object-cover" loading="lazy" width={800} height={1067} />
               </div>
             </Reveal>
             <Reveal delay={0.08}>
@@ -121,75 +148,165 @@ export default function App() {
                 </div>
                 <div className="flex justify-between gap-4">
                   <dt>Стаж</dt>
-                  <dd className="text-right text-parchment">с 2022 · опыт Южно-Курильск</dd>
+                  <dd className="text-right text-parchment">с 2022 · МБОУ «СОШ пгт. Южно-Курильск»</dd>
                 </div>
               </dl>
-              <p className="mt-8 text-mist leading-relaxed">
-                Верю в урок как диалог культур: чёткая структура, тёплая атмосфера и микро-победы, которые видит класс на стене и в портфолио.
+              <div className="glass-panel mt-8 p-6">
+                <h3 className="font-display text-lg">Методическая тема</h3>
+                <p className="mt-3 text-sm leading-relaxed text-mist">{methodTheme}</p>
+              </div>
+              <p className="mt-6 text-mist leading-relaxed">
+                Системно-деятельный и коммуникативный подход: живое общение, цифровые тренажёры и проекты. Сильным — олимпиадный трек,
+                тем, кому сложнее — пошаговые опоры и игровые форматы.
               </p>
+              <div className="mt-6 flex flex-wrap gap-2">
+                {skillChips.map((chip) => (
+                  <span key={chip} className="rounded-full border border-white/15 px-3 py-1 font-mono text-[0.65rem] uppercase tracking-wider text-mist">
+                    {chip}
+                  </span>
+                ))}
+              </div>
             </Reveal>
           </div>
         </section>
 
-        <section id="method" className="py-20">
-          <motion.div
-            id="students"
-            className="mx-auto max-w-6xl px-5 md:px-8"
-            initial={false}
-          >
+        <section id="method" className="border-t border-white/10 bg-white/[0.02] py-20">
+          <div className="mx-auto max-w-6xl px-5 md:px-8">
+            <Reveal>
+              <p className="eyebrow">Методика</p>
+              <h2 className="mt-2 font-display text-4xl font-semibold">Как я работаю и делюсь опытом</h2>
+              <p className="mt-4 max-w-2xl text-mist">
+                Объединения коллег, открытые уроки, выступления, публикации, участие в конкурсах.
+              </p>
+            </Reveal>
+            <MethodTabs />
+          </div>
+        </section>
+
+        <section id="projects" className="py-20">
+          <div className="mx-auto max-w-6xl px-5 md:px-8">
+            <Reveal>
+              <p className="eyebrow">Проекты</p>
+              <h2 className="mt-2 font-display text-4xl font-semibold">Проектная деятельность</h2>
+            </Reveal>
+            <div className="mt-12 grid gap-4 md:grid-cols-3">
+              {projects.map((p, i) => (
+                <Reveal key={p.title} delay={i * 0.06}>
+                  <article className={`bento-cell flex h-full flex-col ${p.featured ? 'border-jade/30 bg-jade/5' : ''}`}>
+                    <h3 className="font-display text-xl">{p.title}</h3>
+                    <p className="mt-3 flex-1 text-sm text-mist">{p.text}</p>
+                    {p.featured ? (
+                      <button type="button" className="btn-ghost mt-6 w-fit text-sm !py-2 !px-4" onClick={() => setModalOpen(true)}>
+                        Подробнее
+                      </button>
+                    ) : (
+                      <a className="doc-chip mt-6 w-fit" href="#docs">
+                        Материалы →
+                      </a>
+                    )}
+                  </article>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="upbringing" className="border-y border-white/10 bg-white/[0.02] py-20">
+          <div className="mx-auto max-w-6xl px-5 md:px-8">
+            <Reveal>
+              <p className="eyebrow">Воспитание</p>
+              <h2 className="mt-2 font-display text-3xl font-semibold">Воспитательная работа</h2>
+            </Reveal>
+            <div className="mt-12 grid gap-8 lg:grid-cols-3">
+              <ul className="space-y-4 lg:col-span-2">
+                {upbringingTimeline.map((item) => (
+                  <li key={item.title} className="glass-panel grid gap-3 p-6 md:grid-cols-[6rem_1fr]">
+                    <span className="font-mono text-xs uppercase tracking-widest text-gold">{item.time}</span>
+                    <div>
+                      <h3 className="font-display text-lg">{item.title}</h3>
+                      <p className="mt-2 text-sm text-mist">{item.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <aside className="glass-panel h-fit p-8">
+                <h3 className="font-display text-xl">Работа с родителями</h3>
+                <ul className="mt-4 space-y-2 text-sm text-mist">
+                  <li>· Родительские собрания</li>
+                  <li>· Индивидуальные консультации</li>
+                  <li>· Чат / дневник успеваемости</li>
+                </ul>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <section id="students" className="py-20">
+          <div className="mx-auto max-w-6xl px-5 md:px-8">
             <Reveal>
               <p className="eyebrow">Результаты</p>
               <h2 className="mt-2 max-w-2xl font-display text-4xl font-semibold">Галерея достижений учеников</h2>
-              <p className="mt-4 max-w-xl text-mist">Загружены реальные материалы с диска «Сайт Леры» — дипломные работы и оценки.</p>
+              <p className="mt-4 max-w-xl text-mist">Реальные работы и оценки из папки портфолио.</p>
             </Reveal>
-
             <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {studentWorks.map((s, i) => (
                 <Reveal key={s.name} delay={i * 0.06}>
-                  <motion.article
-                    className="glass-panel-hover group overflow-hidden"
-                    whileHover={{ scale: 1.02 }}
-                  >
-                    <div className="relative aspect-[3/4] overflow-hidden">
-                      <img src={s.src} alt={s.name} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy" />
-                      <span className="absolute right-3 top-3 rounded-full bg-ink/80 px-3 py-1 font-mono text-xs text-gold backdrop-blur">
-                        {s.score} б.
-                      </span>
-                    </div>
-                    <div className="p-4">
-                      <p className="font-display text-sm leading-snug">{s.name}</p>
-                    </div>
+                  <motion.article className="glass-panel-hover group overflow-hidden" whileHover={{ scale: 1.02 }}>
+                    <motion.a href={s.src} target="_blank" rel="noopener noreferrer" className="block">
+                      <div className="relative aspect-[3/4] overflow-hidden">
+                        <img src={s.src} alt={s.name} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy" />
+                        <span className="absolute right-3 top-3 rounded-full bg-ink/80 px-3 py-1 font-mono text-xs text-gold backdrop-blur">
+                          {s.score} б.
+                        </span>
+                      </div>
+                      <div className="p-4">
+                        <p className="font-display text-sm leading-snug">{s.name}</p>
+                      </div>
+                    </motion.a>
                   </motion.article>
                 </Reveal>
               ))}
             </div>
-          </motion.div>
+          </div>
         </section>
 
-        <section id="results" className="border-y border-white/10 bg-white/[0.02] py-20">
+        <section id="results" className="border-y border-white/10 py-20">
           <div className="mx-auto max-w-6xl px-5 md:px-8">
             <Reveal>
               <h2 className="font-display text-3xl font-semibold">Показатели и динамика</h2>
+              <p className="mt-3 text-mist">Мониторинг, олимпиады, положительная динамика класса.</p>
             </Reveal>
             <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {[
-                ['92%', 'качество обученности'],
-                ['100%', 'успеваемость'],
-                ['18', 'призёров олимпиад'],
-                ['4', 'года роста'],
-              ].map(([n, label], i) => (
-                <Reveal key={label} delay={i * 0.05}>
-                  <div className="bento-cell text-center">
-                    <p className="font-display text-4xl font-bold text-vermilion">{n}</p>
-                    <p className="mt-2 text-sm text-mist">{label}</p>
-                  </div>
+              {stats.map((s, i) => (
+                <Reveal key={s.label} delay={i * 0.05}>
+                  <StatCounter value={s.value} suffix={s.suffix} label={s.label} />
                 </Reveal>
               ))}
             </div>
           </div>
         </section>
 
-        <section id="docs" className="py-20">
+        <section id="health" className="py-20">
+          <div className="mx-auto max-w-6xl px-5 md:px-8">
+            <Reveal>
+              <p className="eyebrow">Здоровье</p>
+              <h2 className="mt-2 font-display text-3xl font-semibold">Здоровьесберегающие технологии</h2>
+            </Reveal>
+            <div className="mt-10 grid gap-4 md:grid-cols-3">
+              {healthCards.map((card, i) => (
+                <Reveal key={card.title} delay={i * 0.06}>
+                  <article className="bento-cell">
+                    <Heart className="mb-3 text-jade" size={20} />
+                    <h3 className="font-display text-lg">{card.title}</h3>
+                    <p className="mt-3 text-sm text-mist">{card.text}</p>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="docs" className="border-t border-white/10 bg-white/[0.02] py-20">
           <div className="mx-auto max-w-6xl px-5 md:px-8">
             <Reveal>
               <p className="eyebrow">Материалы</p>
@@ -239,10 +356,12 @@ export default function App() {
 
       <footer className="border-t border-white/10 py-10">
         <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 text-sm text-mist md:flex-row md:justify-between md:px-8">
-          <p>Дубровина Валерия Вячеславовна · Учитель EN · 中文</p>
+          <p>Дубровина Валерия Вячеславовна · Учитель EN · 中文 · МАОУ СОШ № 20</p>
           <p className="font-mono text-xs">© {new Date().getFullYear()}</p>
         </div>
       </footer>
+
+      <ProjectModal open={modalOpen} onClose={() => setModalOpen(false)} />
     </>
   );
 }

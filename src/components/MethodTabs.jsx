@@ -1,0 +1,92 @@
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { methodTabs } from '../data/content';
+import { Reveal } from './Reveal';
+
+export function MethodTabs() {
+  const [active, setActive] = useState(methodTabs[0].id);
+  const panel = methodTabs.find((t) => t.id === active);
+
+  return (
+    <div className="mt-12">
+      <div
+        className="flex gap-2 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        role="tablist"
+        aria-label="Подразделы методики"
+      >
+        {methodTabs.map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            role="tab"
+            aria-selected={active === tab.id}
+            onClick={() => setActive(tab.id)}
+            className={`shrink-0 rounded-full border px-4 py-2 font-mono text-[0.68rem] uppercase tracking-wider transition ${
+              active === tab.id
+                ? 'border-jade/50 bg-jade/15 text-parchment'
+                : 'border-white/15 bg-white/5 text-mist hover:border-white/25'
+            }`}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={active}
+          role="tabpanel"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -8 }}
+          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-8"
+        >
+          {panel.items && (
+            <ul className="space-y-6">
+              {panel.items.map((item) => (
+                <li key={item.title} className="glass-panel grid gap-4 p-6 md:grid-cols-[7rem_1fr]">
+                  <time className="font-mono text-xs uppercase tracking-widest text-gold">{item.time}</time>
+                  <div>
+                    <h3 className="font-display text-xl">{item.title}</h3>
+                    <p className="mt-2 text-mist">{item.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {panel.cards && (
+            <div className="grid gap-4 md:grid-cols-3">
+              {panel.cards.map((card, i) => (
+                <Reveal key={card.title} delay={i * 0.06}>
+                  <article className="bento-cell h-full">
+                    <p className="eyebrow">{card.meta}</p>
+                    <h3 className="mt-2 font-display text-lg">{card.title}</h3>
+                    <p className="mt-3 text-sm text-mist">{card.text}</p>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
+          )}
+
+          {panel.list && (
+            <div className="glass-panel p-8">
+              <ul className="space-y-3">
+                {panel.list.map((line) => (
+                  <li key={line} className="flex gap-3 text-mist">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-jade" aria-hidden />
+                    {line}
+                  </li>
+                ))}
+              </ul>
+              <a className="doc-chip mt-6" href="#docs">
+                Материалы в разделе «Документы» →
+              </a>
+            </div>
+          )}
+        </motion.div>
+      </AnimatePresence>
+    </div>
+  );
+}

@@ -1,26 +1,39 @@
-# Электронное портфолио — Валерия
+# Портфолио — Дубровина Валерия
 
-Личное портфолио учителя английского и китайского языков.
+Личное портфолио учителя английского и китайского (EN · 中文).
 
-## Структура
+**Сайт:** https://mark921129.github.io/valeria-sait/
 
+## Стек
+
+- **Vite + React** — сборка и компоненты
+- **Tailwind CSS** — glassmorphism, Swiss-сетка, типографика
+- **Framer Motion** — reveal и табы методики
+- **Lenis** — плавный скролл
+- **Three.js** — орбитальный WebGL-фон (лёгкий, без тяжёлых GLB)
+- **lucide-react** — иконки
+
+## Локальная разработка
+
+```bash
+npm ci
+npm run dev
 ```
-index.html          — главная страница
-styles.css          — стили
-script.js           — интерактивность
-assets/             — изображения
-documents/          — PDF и сканы (загрузите свои файлы)
+
+Продакшен-сборка:
+
+```bash
+npm run build
 ```
 
-## Постоянный адрес
+Артефакт в `dist/` — его публикует GitHub Actions на Pages.
 
-**Сайт работает:** https://mark921129.github.io/valeria-sait/
+## Материалы
 
-Репозиторий: https://github.com/Mark921129/valeria-sait
+- Фото учеников и PDF: `public/assets/uploads/`
+- Референсы дизайна: `DESIGN.md`
+- Старая статическая версия (архив): `index.legacy.html`
 
-## Деплой на Timeweb Cloud (по желанию)
+## Репозиторий
 
-1. [Создать приложение](https://timeweb.cloud/my/apps/create) → тип **HTML/CSS/JS**
-2. Подключить GitHub → `Mark921129/valeria-sait`, ветка `main`
-3. Путь до директории проекта — оставить пустым
-4. Включить «Сборка по последнему коммиту»
+https://github.com/Mark921129/valeria-sait
