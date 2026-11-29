@@ -23,32 +23,50 @@
 
   body {
     @apply bg-ink text-parchment font-body antialiased overflow-x-clip;
+    background-color: #12111a;
     background-image:
-      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-    background-size: 72px 72px;
+      radial-gradient(ellipse 90% 55% at 8% -5%, rgba(63, 191, 154, 0.22), transparent 55%),
+      radial-gradient(ellipse 70% 45% at 98% 8%, rgba(238, 107, 77, 0.2), transparent 50%),
+      radial-gradient(ellipse 55% 40% at 50% 105%, rgba(238, 191, 58, 0.14), transparent 55%),
+      radial-gradient(ellipse 40% 30% at 75% 45%, rgba(94, 200, 232, 0.1), transparent 50%),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size:
+      auto,
+      auto,
+      auto,
+      auto,
+      72px 72px,
+      72px 72px;
     animation: grid-pulse 10s ease-in-out infinite;
   }
 
   ::selection {
-    @apply bg-vermilion/40 text-parchment;
+    @apply bg-coral/45 text-parchment;
   }
 }
 
 @layer components {
   .glass-panel {
     @apply rounded-2xl border border-white/10 bg-glass backdrop-blur-glass shadow-glass;
+    box-shadow:
+      0 8px 32px rgba(0, 0, 0, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1),
+      inset 0 0 0 1px rgba(63, 191, 154, 0.06);
   }
 
   .glass-panel-hover {
     @apply glass-panel transition duration-500 ease-out;
   }
   .glass-panel-hover:hover {
-    @apply border-jade/35 bg-white/[0.09] -translate-y-0.5 shadow-lift;
+    @apply border-jade/45 bg-white/[0.1] -translate-y-0.5;
+    box-shadow:
+      0 20px 40px rgba(0, 0, 0, 0.4),
+      0 0 0 1px rgba(63, 191, 154, 0.15);
   }
 
   .eyebrow {
-    @apply font-mono text-[0.72rem] uppercase tracking-[0.22em] text-mist;
+    @apply font-mono text-[0.72rem] uppercase tracking-[0.22em] text-gold/90;
   }
 
   .btn-shimmer {
@@ -61,7 +79,7 @@
     background: linear-gradient(
       105deg,
       transparent 40%,
-      rgba(255, 255, 255, 0.22) 50%,
+      rgba(255, 255, 255, 0.28) 50%,
       transparent 60%
     );
     transform: translateX(-120%);
@@ -72,31 +90,34 @@
   }
 
   .btn-primary {
-    @apply btn-shimmer border border-gold/50 bg-gradient-to-br from-vermilion/90 to-vermilion/70 text-parchment shadow-lift;
+    @apply btn-shimmer border border-gold/60 text-parchment shadow-lift;
+    background: linear-gradient(135deg, rgba(238, 107, 77, 0.95) 0%, rgba(238, 191, 58, 0.75) 100%);
   }
   .btn-primary:hover {
     @apply border-gold brightness-110;
+    filter: saturate(1.15);
   }
 
   .btn-ghost {
-    @apply btn-shimmer border border-white/20 bg-white/5 text-parchment;
+    @apply btn-shimmer border border-sky/35 bg-sky/10 text-parchment;
   }
   .btn-ghost:hover {
-    @apply border-jade/40 bg-white/10;
+    @apply border-jade/50 bg-jade/15;
   }
 
   .bento-cell {
     @apply glass-panel-hover relative min-h-[11rem] p-6 md:p-8;
+    background: linear-gradient(145deg, rgba(63, 191, 154, 0.08) 0%, rgba(255, 255, 255, 0.03) 45%, rgba(184, 137, 232, 0.06) 100%);
   }
 
   .doc-chip {
-    @apply inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 font-mono text-xs text-mist transition hover:border-jade/40 hover:text-parchment;
+    @apply inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.08] px-4 py-2 font-mono text-xs text-mist transition hover:border-sky/50 hover:text-parchment hover:bg-sky/10;
   }
 }
 
 #webgl-canvas {
-  @apply pointer-events-none fixed inset-0 -z-10 h-full w-full opacity-[0.48];
-  filter: saturate(1.08) blur(0.3px);
+  @apply pointer-events-none fixed inset-0 -z-10 h-full w-full opacity-[0.58];
+  filter: saturate(1.35) blur(0.2px);
   contain: strict;
   transform: translateZ(0);
 }

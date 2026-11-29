@@ -1,14 +1,44 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { skillTopics } from '../data/content';
+import { scrollApi } from '../lib/scrollApi';
+
+const chipStyles = {
+  fgos: 'border-gold/40 bg-gold/10 hover:border-gold/70 hover:bg-gold/20',
+  communicative: 'border-coral/40 bg-coral/10 hover:border-coral/70 hover:bg-coral/20',
+  digital: 'border-sky/40 bg-sky/10 hover:border-sky/70 hover:bg-sky/20',
+  infourok: 'border-jade/40 bg-jade/10 hover:border-jade/70 hover:bg-jade/20',
+  spotlight: 'border-plum/40 bg-plum/10 hover:border-plum/70 hover:bg-plum/20',
+};
+
+const activeStyles = {
+  fgos: 'border-gold bg-gold/25 text-parchment ring-2 ring-gold/35',
+  communicative: 'border-coral bg-coral/25 text-parchment ring-2 ring-coral/35',
+  digital: 'border-sky bg-sky/25 text-parchment ring-2 ring-sky/35',
+  infourok: 'border-jade bg-jade/25 text-parchment ring-2 ring-jade/35',
+  spotlight: 'border-plum bg-plum/25 text-parchment ring-2 ring-plum/35',
+};
 
 export function SkillChips() {
   const [activeId, setActiveId] = useState(null);
   const active = skillTopics.find((t) => t.id === activeId);
 
+  const toggle = useCallback((id) => {
+    setActiveId((prev) => (prev === id ? null : id));
+  }, []);
+
+  const onLinkClick = (e, href, external) => {
+    if (external || !href.startsWith('#')) return;
+    e.preventDefault();
+    const el = document.getElementById(href.slice(1));
+    if (!el) return;
+    scrollApi.scrollTo(el);
+  };
+
   return (
-    <div className="mt-6">
+    <div className="relative z-10 mt-6">
+      <p className="mb-2 font-mono text-[0.62rem] uppercase tracking-widest text-sky/90">Нажмите на метку — откроется описание</p>
       <div className="flex flex-wrap gap-2" role="list">
         {skillTopics.map((topic) => {
           const isOpen = activeId === topic.id;
@@ -18,12 +48,10 @@ export function SkillChips() {
               type="button"
               role="listitem"
               aria-expanded={isOpen}
-              aria-controls={isOpen ? `skill-panel-${topic.id}` : undefined}
-              onClick={() => setActiveId(isOpen ? null : topic.id)}
-              className={`rounded-full border px-3 py-1.5 font-mono text-[0.65rem] uppercase tracking-wider transition ${
-                isOpen
-                  ? 'border-jade/50 bg-jade/15 text-parchment'
-                  : 'border-white/15 text-mist hover:border-jade/35 hover:text-parchment'
+              aria-controls={`skill-panel-${topic.id}`}
+              onClick={() => toggle(topic.id)}
+              className={`touch-manipulation cursor-pointer rounded-full border px-3 py-2 font-mono text-[0.65rem] uppercase tracking-wider transition active:scale-[0.98] ${
+                isOpen ? activeStyles[topic.id] : chipStyles[topic.id]
               }`}
             >
               {topic.label}
@@ -39,14 +67,13 @@ export function SkillChips() {
             id={`skill-panel-${active.id}`}
             role="region"
             aria-label={active.label}
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 6 }}
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="glass-panel mt-4 p-6">
-              <h3 className="font-display text-xl">{active.title}</h3>
+            <div className={`glass-panel mt-4 border-l-4 p-6 ${active.borderClass || 'border-l-jade'}`}>
+              <h3 className="font-display text-xl text-parchment">{active.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-mist">{active.body}</p>
               {active.bullets?.length > 0 && (
                 <ul className="mt-4 space-y-2">
@@ -67,6 +94,7 @@ export function SkillChips() {
                       target={link.external ? '_blank' : undefined}
                       rel={link.external ? 'noopener noreferrer' : undefined}
                       className="doc-chip gap-2"
+                      onClick={(e) => onLinkClick(e, link.href, link.external)}
                     >
                       {link.label}
                       {link.external && <ArrowUpRight size={14} />}

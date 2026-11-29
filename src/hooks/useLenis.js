@@ -4,13 +4,13 @@ import { scrollApi } from '../lib/scrollApi';
 
 export function useLenis(onScroll) {
   useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-
     const lenis = new Lenis({
       duration: 1.05,
       easing: (t) => 1 - (1 - t) ** 3,
       smoothWheel: true,
       touchMultiplier: 1,
+      syncTouch: true,
+      anchors: { offset: 0 },
     });
 
     lenis.on('scroll', ({ scroll, limit }) => {

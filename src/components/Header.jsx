@@ -81,13 +81,13 @@ export function Header({ progress, activeSection }) {
       }`}
     >
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-jade/60 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-coral/70 via-gold to-sky/70"
         style={{ transform: `scaleX(${progress})`, transformOrigin: 'left' }}
         aria-hidden
       />
       <div className="mx-auto flex h-[4.75rem] max-w-6xl items-center justify-between gap-3 px-5 md:px-8">
         <a href="#top" className="group flex shrink-0 items-center gap-3">
-          <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/15 bg-white/5 font-display text-lg text-gold transition group-hover:border-jade/50">
+          <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-gold/35 bg-gradient-to-br from-jade/25 to-plum/20 font-display text-lg text-gold transition group-hover:border-sky/50">
             瓦
           </span>
           <span className="min-w-0">

@@ -78,7 +78,7 @@ export default function App() {
               <p className="eyebrow mb-4">Личное портфолио · языки и культура</p>
               <h1 className="font-display text-5xl font-semibold leading-[1.05] tracking-tight lg:text-[4.25rem]">
                 Учитель
-                <span className="block text-jade">английского</span>
+                <span className="bg-gradient-to-r from-jade via-sky to-plum bg-clip-text text-transparent">английского</span>
                 и китайского
               </h1>
               <p className="mt-6 max-w-xl text-xl text-mist">

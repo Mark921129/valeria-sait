@@ -114,6 +114,7 @@ export const nav = [
 export const skillTopics = [
   {
     id: 'fgos',
+    borderClass: 'border-l-gold',
     label: 'ФГОС',
     title: 'Соответствие ФГОС по иностранному языку',
     body:
@@ -127,6 +128,7 @@ export const skillTopics = [
   },
   {
     id: 'communicative',
+    borderClass: 'border-l-coral',
     label: 'Коммуникативный подход',
     title: 'Коммуникативная методика на уроке',
     body:
@@ -143,6 +145,7 @@ export const skillTopics = [
   },
   {
     id: 'digital',
+    borderClass: 'border-l-sky',
     label: 'Цифровые ресурсы',
     title: 'Цифровые образовательные ресурсы',
     body:
@@ -159,6 +162,7 @@ export const skillTopics = [
   },
   {
     id: 'infourok',
+    borderClass: 'border-l-jade',
     label: 'Инфоурок',
     title: 'Разработки на платформе Инфоурок',
     body:
@@ -175,6 +179,7 @@ export const skillTopics = [
   },
   {
     id: 'spotlight',
+    borderClass: 'border-l-plum',
     label: 'Spotlight',
     title: 'Учебно-методический комплекс Spotlight',
     body:
