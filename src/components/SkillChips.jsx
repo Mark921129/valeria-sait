@@ -39,9 +39,6 @@ export function SkillChips() {
 
   return (
     <div className="relative z-10 mt-6 min-w-0">
-      <p className="mb-2 font-mono text-[0.62rem] uppercase tracking-widest text-jade">
-        Нажмите на метку · на узком экране листайте вбок
-      </p>
       <HorizontalScroll ariaLabel="Компетенции и методика">
         <div className="flex flex-nowrap gap-2 pr-6" role="list">
           {skillTopics.map((topic) => {

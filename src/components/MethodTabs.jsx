@@ -11,7 +11,7 @@ export function MethodTabs() {
 
   return (
     <div className="mt-12 min-w-0">
-      <HorizontalScroll hint="Листайте вкладки вбок ↔" ariaLabel="Подразделы методики">
+      <HorizontalScroll ariaLabel="Подразделы методики">
         <div className="flex flex-nowrap gap-2 pr-4" role="tablist" aria-label="Подразделы методики">
           {methodTabs.map((tab) => (
             <button

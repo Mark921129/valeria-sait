@@ -77,8 +77,10 @@ export default function App() {
             <Reveal className="col-span-12 pt-4 lg:col-span-7 lg:pt-12">
               <p className="eyebrow mb-4">Личное портфолио · языки и культура</p>
               <h1 className="font-display text-5xl font-semibold leading-[1.05] tracking-tight lg:text-[4.25rem]">
-                Учитель
-                <span className="bg-gradient-to-r from-jade via-sky to-vermilion bg-clip-text text-transparent">английского</span>
+                Учитель{' '}
+                <span className="bg-gradient-to-r from-jade via-sky to-vermilion bg-clip-text text-transparent">
+                  английского
+                </span>{' '}
                 и китайского
               </h1>
               <p className="mt-6 max-w-xl text-xl text-mist">
