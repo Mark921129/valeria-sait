@@ -7,8 +7,8 @@ import {
   documents,
   healthCards,
   methodTheme,
+  projectModals,
   projects,
-  skillChips,
   stats,
   studentWorks,
   upbringingTimeline,
@@ -17,9 +17,12 @@ import { Header } from './components/Header';
 import { MediaGallery } from './components/MediaGallery';
 import { MethodTabs } from './components/MethodTabs';
 import { PublicationsSection } from './components/PublicationsSection';
-import { ProjectModal } from './components/ProjectModal';
+import { ContentModal } from './components/ContentModal';
 import { Reveal } from './components/Reveal';
+import { ScrollControls } from './components/ScrollControls';
+import { SkillChips } from './components/SkillChips';
 import { StatCounter } from './components/StatCounter';
+import { useAnchorScroll } from './hooks/useAnchorScroll';
 import { useLenis } from './hooks/useLenis';
 import { useMagnetic } from './hooks/useMagnetic';
 import { useOrbitalWebGL } from './hooks/useOrbitalWebGL';
@@ -29,11 +32,12 @@ const asset = (path) => `${import.meta.env.BASE_URL}${path}`;
 export default function App() {
   const canvasRef = useRef(null);
   const [progress, setProgress] = useState(0);
-  const [modalOpen, setModalOpen] = useState(false);
+  const [projectModalId, setProjectModalId] = useState(null);
   const [activeSection, setActiveSection] = useState('top');
 
   const onScrollProgress = useCallback((p) => setProgress(p), []);
   useLenis(onScrollProgress);
+  useAnchorScroll();
   useOrbitalWebGL(canvasRef);
   useMagnetic();
 
@@ -65,6 +69,7 @@ export default function App() {
       </a>
 
       <Header progress={progress} activeSection={activeSection} />
+      <ScrollControls progress={progress} />
 
       <main id="main" className="relative">
         <section id="top" className="relative min-h-[92vh] pt-32">
@@ -169,13 +174,7 @@ export default function App() {
                 Системно-деятельный и коммуникативный подход: устная речь, цифровые ресурсы, презентации и интерактив на уроке, проектная
                 работа. Дифференциация: олимпиадный трек и пошаговые опоры в одном классе.
               </p>
-              <div className="mt-6 flex flex-wrap gap-2">
-                {skillChips.map((chip) => (
-                  <span key={chip} className="rounded-full border border-white/15 px-3 py-1 font-mono text-[0.65rem] uppercase tracking-wider text-mist">
-                    {chip}
-                  </span>
-                ))}
-              </div>
+              <SkillChips />
             </Reveal>
           </div>
         </section>
@@ -204,18 +203,30 @@ export default function App() {
             <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {projects.map((p, i) => (
                 <Reveal key={p.title} delay={i * 0.06}>
-                  <article className={`bento-cell flex h-full flex-col ${p.featured ? 'border-jade/30 bg-jade/5' : ''}`}>
+                  <article className={`bento-cell flex h-full flex-col ${p.id === 'language-bridge' ? 'border-jade/30 bg-jade/5' : ''}`}>
                     <h3 className="font-display text-xl">{p.title}</h3>
                     <p className="mt-3 flex-1 text-sm text-mist">{p.text}</p>
-                    {p.featured ? (
-                      <button type="button" className="btn-ghost mt-6 w-fit text-sm !py-2 !px-4" onClick={() => setModalOpen(true)}>
-                        Подробнее
-                      </button>
-                    ) : (
-                      <a className="doc-chip mt-6 w-fit" href={p.href || '#docs'} target={p.href ? '_blank' : undefined} rel={p.href ? 'noopener noreferrer' : undefined}>
-                        Материалы →
-                      </a>
-                    )}
+                    <div className="mt-6 flex flex-wrap gap-2">
+                      {p.modalId && (
+                        <button
+                          type="button"
+                          className="btn-ghost text-sm !py-2 !px-4"
+                          onClick={() => setProjectModalId(p.modalId)}
+                        >
+                          Подробнее
+                        </button>
+                      )}
+                      {p.href && (
+                        <a
+                          className="doc-chip"
+                          href={p.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          PDF →
+                        </a>
+                      )}
+                    </div>
                   </article>
                 </Reveal>
               ))}
@@ -375,7 +386,11 @@ export default function App() {
         </div>
       </footer>
 
-      <ProjectModal open={modalOpen} onClose={() => setModalOpen(false)} />
+      <ContentModal
+        open={Boolean(projectModalId)}
+        onClose={() => setProjectModalId(null)}
+        content={projectModalId ? projectModals[projectModalId] : null}
+      />
     </>
   );
 }

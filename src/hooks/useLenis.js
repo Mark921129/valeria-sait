@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import Lenis from 'lenis';
+import { scrollApi } from '../lib/scrollApi';
 
 export function useLenis(onScroll) {
   useEffect(() => {
@@ -23,10 +24,12 @@ export function useLenis(onScroll) {
     };
     frame = requestAnimationFrame(raf);
     document.documentElement.classList.add('lenis');
+    scrollApi.lenis = lenis;
 
     return () => {
       cancelAnimationFrame(frame);
       lenis.destroy();
+      scrollApi.lenis = null;
       document.documentElement.classList.remove('lenis');
     };
   }, [onScroll]);
