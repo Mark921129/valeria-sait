@@ -1,5 +1,8 @@
 const base = import.meta.env.BASE_URL;
 
+export const careerSince = 2022;
+export const careerYears = new Date().getFullYear() - careerSince;
+
 export const studentWorks = [
   { src: `${base}assets/uploads/student-an-valeria-85.jpg`, name: 'Ан Валерия', score: 85 },
   { src: `${base}assets/uploads/student-kondrashin-84.jpg`, name: 'Кондрашин Михаил Андреевич', score: 84 },
@@ -43,7 +46,46 @@ export const infourokMaterials = [
   },
 ];
 
+export const galleryItems = [
+  {
+    title: 'Игропрактика «Pro-функциональность: перезагрузка» (сертификат, 2025)',
+    tag: 'Депобразования',
+    href: `${base}assets/uploads/dubrovina-portfolio.pdf`,
+    thumb: `${base}assets/uploads/dubrovina-cert-thumb.jpg`,
+  },
+  {
+    title: 'Урок с интерактивной панелью и презентацией',
+    tag: 'Практика',
+    href: `${base}assets/uploads/photo-lesson-presentation.jpg`,
+    thumb: `${base}assets/uploads/photo-lesson-presentation.jpg`,
+  },
+  {
+    title: 'Рабочее место учителя · Spotlight 5 · 6А',
+    tag: 'Школа № 20',
+    href: `${base}assets/uploads/photo-classroom-desk.jpg`,
+    thumb: `${base}assets/uploads/photo-classroom-desk.jpg`,
+  },
+  {
+    title: 'Портрет наставника метафорами',
+    tag: 'Наставничество',
+    href: `${base}assets/uploads/infographic-mentor-metaphors.jpg`,
+    thumb: `${base}assets/uploads/infographic-mentor-metaphors.jpg`,
+  },
+  {
+    title: 'Портрет наставляемого метафорами',
+    tag: 'Наставничество',
+    href: `${base}assets/uploads/infographic-mentee-metaphors.jpg`,
+    thumb: `${base}assets/uploads/infographic-mentee-metaphors.jpg`,
+  },
+];
+
 export const documents = [
+  {
+    title: 'Сертификат — игропрактика «Pro-функциональность» (Дубровина В.В.)',
+    topic: 'ПК · 2025',
+    href: `${base}assets/uploads/dubrovina-portfolio.pdf`,
+    format: 'PDF',
+  },
   { title: 'Справка о публикации — взаимодействие органов власти и школ', topic: 'Вестник науки', href: `${base}assets/uploads/doc-1.pdf`, format: 'PDF' },
   { title: 'Сертификат о публикации — взаимодействие органов власти и школ', topic: 'Вестник науки', href: `${base}assets/uploads/doc-2.pdf`, format: 'PDF' },
   { title: 'Справка о публикации — управление госслужбой', topic: 'Вестник науки', href: `${base}assets/uploads/doc-1-alt.pdf`, format: 'PDF' },
@@ -63,6 +105,7 @@ export const nav = [
   { id: 'method', label: 'Методика' },
   { id: 'publications', label: 'Публикации' },
   { id: 'projects', label: 'Проекты' },
+  { id: 'gallery', label: 'Фото' },
   { id: 'students', label: 'Ученики' },
   { id: 'docs', label: 'Материалы' },
   { id: 'contact', label: 'Контакты' },
@@ -79,9 +122,14 @@ export const methodTabs = [
     label: 'МО и объединения',
     items: [
       {
+        time: '2025',
+        title: 'Игропрактика «Pro-функциональность: перезагрузка»',
+        text: 'Обмен опытом, компетенции педагога — сертификат Департамента образования (г. Южно-Сахалинск).',
+      },
+      {
         time: '2024–2025',
         title: 'Школьное МО учителей иностранных языков',
-        text: 'Участие в заседаниях, обмен практиками по оцениванию устной речи (МАОУ СОШ № 20).',
+        text: 'Заседания, обмен практиками по оцениванию устной речи (МАОУ СОШ № 20).',
       },
       {
         time: '2023–2024',
@@ -110,6 +158,7 @@ export const methodTabs = [
     id: 'expert',
     label: 'Конкурсы и кураторство',
     list: [
+      'Сертификат игропрактики «Pro-функциональность» — 2025 г.',
       'Сертификат куратора проекта (СТиЭМ) — Дубровина В.В.',
       'Дипломы и сертификаты учеников — см. разделы «Ученики» и «Материалы».',
       'Благодарственные письма — в материалах портфолио.',

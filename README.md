@@ -28,6 +28,11 @@ npm run build
 
 Артефакт в `dist/` — его публикует GitHub Actions на Pages.
 
+### Официальный хостинг (Timeweb)
+
+В корне репозитория — `timeweb.json`: команда сборки и `VITE_BASE_PATH=/` для корня домена.  
+В Actions также есть workflow **Build for Timeweb** — готовая папка `dist` как артефакт.
+
 ## Материалы
 
 - Фото учеников и PDF: `public/assets/uploads/`

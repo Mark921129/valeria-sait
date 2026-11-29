@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, GraduationCap, Heart, Languages, Sparkles } from 'lucide-react';
 import {
+  careerSince,
+  careerYears,
   documents,
   healthCards,
   methodTheme,
@@ -12,6 +14,7 @@ import {
   upbringingTimeline,
 } from './data/content';
 import { Header } from './components/Header';
+import { MediaGallery } from './components/MediaGallery';
 import { MethodTabs } from './components/MethodTabs';
 import { PublicationsSection } from './components/PublicationsSection';
 import { ProjectModal } from './components/ProjectModal';
@@ -35,7 +38,7 @@ export default function App() {
   useMagnetic();
 
   useEffect(() => {
-    const ids = ['top', 'portrait', 'method', 'publications', 'projects', 'upbringing', 'students', 'results', 'health', 'docs', 'contact'];
+    const ids = ['top', 'portrait', 'method', 'publications', 'projects', 'gallery', 'upbringing', 'students', 'results', 'health', 'docs', 'contact'];
     const sections = ids.map((id) => document.getElementById(id)).filter(Boolean);
     if (!sections.length || !('IntersectionObserver' in window)) return;
 
@@ -74,7 +77,7 @@ export default function App() {
                 и китайского
               </h1>
               <p className="mt-6 max-w-xl text-lg text-mist md:text-xl">
-                МАОУ СОШ № 20 · Южно-Сахалинск. Уроки с воздухом, живой речью и проектами — без шаблонных презентаций.
+                МАОУ СОШ №&nbsp;20, г.&nbsp;Южно-Сахалинск. Учитель английского и китайского языков. В&nbsp;профессии с&nbsp;{careerSince}&nbsp;г.
               </p>
               <div className="mt-10 flex flex-wrap gap-4">
                 <a className="btn-primary" href="#portrait">
@@ -112,9 +115,9 @@ export default function App() {
               <p className="mt-3 text-mist">Коммуникативный подход, проекты EN + 中文, межкультурные праздники и Speaking Club.</p>
             </Reveal>
             <Reveal className="bento-cell" delay={0.05}>
-              <p className="eyebrow">С 2022</p>
-              <p className="mt-2 font-display text-3xl font-bold text-gold">3+</p>
-              <p className="text-sm text-mist">года в профессии</p>
+              <p className="eyebrow">С {careerSince} г.</p>
+              <p className="mt-2 font-display text-3xl font-bold text-gold">{careerYears}</p>
+              <p className="text-sm text-mist">{careerYears === 1 ? 'год' : careerYears < 5 ? 'года' : 'лет'} в профессии</p>
             </Reveal>
             <Reveal className="bento-cell" delay={0.1}>
               <GraduationCap className="text-vermilion" size={24} />
@@ -147,9 +150,15 @@ export default function App() {
                   <dt>Школа</dt>
                   <dd className="text-right text-parchment">МАОУ СОШ № 20, Южно-Сахалинск</dd>
                 </div>
-                <div className="flex justify-between gap-4">
+                <div className="flex justify-between gap-4 border-b border-white/10 pb-3">
                   <dt>Стаж</dt>
-                  <dd className="text-right text-parchment">с 2022 · МБОУ «СОШ пгт. Южно-Курильск»</dd>
+                  <dd className="text-right text-parchment">
+                    с {careerSince} г. ({careerYears} {careerYears < 5 ? 'года' : 'лет'})
+                  </dd>
+                </div>
+                <div className="flex justify-between gap-4">
+                  <dt>Начало карьеры</dt>
+                  <dd className="text-right text-parchment">МБОУ «СОШ пгт. Южно-Курильск»</dd>
                 </div>
               </dl>
               <div className="glass-panel mt-8 p-6">
@@ -157,8 +166,8 @@ export default function App() {
                 <p className="mt-3 text-sm leading-relaxed text-mist">{methodTheme}</p>
               </div>
               <p className="mt-6 text-mist leading-relaxed">
-                Системно-деятельный и коммуникативный подход: живое общение, цифровые тренажёры и проекты. Сильным — олимпиадный трек,
-                тем, кому сложнее — пошаговые опоры и игровые форматы.
+                Системно-деятельный и коммуникативный подход: устная речь, цифровые ресурсы, презентации и интерактив на уроке, проектная
+                работа. Дифференциация: олимпиадный трек и пошаговые опоры в одном классе.
               </p>
               <div className="mt-6 flex flex-wrap gap-2">
                 {skillChips.map((chip) => (
@@ -213,6 +222,8 @@ export default function App() {
             </div>
           </div>
         </section>
+
+        <MediaGallery />
 
         <section id="upbringing" className="border-y border-white/10 bg-white/[0.02] py-20">
           <div className="mx-auto max-w-6xl px-5 md:px-8">
