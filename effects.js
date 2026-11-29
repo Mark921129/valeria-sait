@@ -21,6 +21,9 @@ const _fwd = new THREE.Vector3(0, 0, 1);
 const _quat = new THREE.Quaternion();
 const _smooth = new THREE.Vector3();
 const _look = new THREE.Vector3();
+const _boneLocal = new THREE.Vector3();
+const _parentInv = new THREE.Matrix4();
+const _worldPos = new THREE.Vector3();
 
 function tier() {
   const w = innerWidth;
@@ -140,6 +143,53 @@ function hasSkinnedMesh(gltf) {
   return skinned;
 }
 
+function findSkinnedMesh(root) {
+  let mesh = null;
+  root.traverse((o) => {
+    if (!mesh && o.isSkinnedMesh) mesh = o;
+  });
+  return mesh;
+}
+
+function buildSpineBoneChain(root, skeleton) {
+  root.updateMatrixWorld(true);
+  const candidates = skeleton.bones.filter((b) => /^bone\d/i.test(b.name));
+  const list = candidates.length ? candidates : skeleton.bones;
+  const pts = list.map((bone) => {
+    bone.getWorldPosition(_worldPos);
+    return { bone, w: _worldPos.clone() };
+  });
+  const xs = pts.map((p) => p.w.x);
+  const ys = pts.map((p) => p.w.y);
+  const zs = pts.map((p) => p.w.z);
+  const spanX = Math.max(...xs) - Math.min(...xs);
+  const spanY = Math.max(...ys) - Math.min(...ys);
+  const spanZ = Math.max(...zs) - Math.min(...zs);
+  const key = spanZ >= spanX && spanZ >= spanY ? 'z' : spanX >= spanY ? 'x' : 'y';
+  pts.sort((a, b) => a.w[key] - b.w[key]);
+  const step = Math.max(1, Math.floor(pts.length / 28));
+  return pts.filter((_, i) => i % step === 0 || i === pts.length - 1).map((p) => p.bone);
+}
+
+function applySpineChain(spineBones, positions, root, skeleton) {
+  const n = Math.min(spineBones.length, positions.length);
+  if (!n) return;
+
+  for (let i = 0; i < n; i++) {
+    const bone = spineBones[i];
+    bone.parent.updateMatrixWorld();
+    _parentInv.copy(bone.parent.matrixWorld).invert();
+    _boneLocal.copy(positions[i]).applyMatrix4(_parentInv);
+    bone.position.lerp(_boneLocal, 0.38);
+
+    if (i < n - 1) {
+      _look.copy(positions[i + 1]);
+      bone.lookAt(_look);
+    }
+  }
+  skeleton.update();
+}
+
 async function loadRigDragon(gltf, level) {
   const root = gltf.scene;
   polishDragonMaterials(root);
@@ -150,25 +200,32 @@ async function loadRigDragon(gltf, level) {
   root.position.sub(_center);
 
   const maxDim = Math.max(_size.x, _size.y, _size.z, 0.001);
-  const scale = desiredDragonSize(level) / maxDim;
+  const scale = (desiredDragonSize(level) * 1.15) / maxDim;
   root.scale.setScalar(scale);
-  root.rotation.x = -0.06;
+  root.rotation.x = -0.05;
   root.rotation.y = Math.PI * 0.5;
 
-  let mixer = null;
-  if (gltf.animations?.length) {
-    mixer = new THREE.AnimationMixer(root);
-    const idle =
-      gltf.animations.find((c) => /idle|swim|fly|move/i.test(c.name)) || gltf.animations[0];
-    mixer.clipAction(idle).play();
-  }
+  const skinned = findSkinnedMesh(root);
+  const skeleton = skinned?.skeleton ?? null;
+  const spineBones = skeleton ? buildSpineBoneChain(root, skeleton) : [];
 
-  const span = level === 'phone' ? 4.6 : level === 'tablet' ? 5.4 : 6.2;
-  const chainN = level === 'phone' ? 24 : level === 'tablet' ? 28 : 32;
+  const span = level === 'phone' ? 4.8 : level === 'tablet' ? 5.8 : 6.6;
+  const chainN = Math.max(
+    level === 'phone' ? 22 : level === 'tablet' ? 28 : 32,
+    Math.min(spineBones.length, 36)
+  );
   const positions = initSerpentPath(chainN, span);
-  const linkLen = (desiredDragonSize(level) * 0.92) / Math.max(chainN - 1, 1);
+  const linkLen = (desiredDragonSize(level) * 1.05) / Math.max(chainN - 1, 1);
 
-  return { mode: 'rig', root, positions, linkLen, mixer };
+  return {
+    mode: 'rig',
+    root,
+    positions,
+    linkLen,
+    spineBones,
+    skeleton,
+    mixer: null,
+  };
 }
 
 async function loadFlexDragon(level) {
@@ -418,17 +475,20 @@ export function initWebGL(canvas) {
       }
 
       if (mode === 'rig') {
-        flex.root.position.copy(positions[0]);
-        const n = Math.min(positions.length, 4);
-        _dir.subVectors(positions[1], positions[0]);
-        if (_dir.lengthSq() > 1e-6) {
-          _dir.normalize();
-          _look.copy(positions[0]).add(_dir);
-          flex.root.lookAt(_look);
-          flex.root.rotateY(Math.PI);
+        flex.root.position.set(0, 0, 0);
+        flex.root.rotation.set(-0.05, Math.PI * 0.5, 0);
+        if (flex.spineBones?.length && flex.skeleton) {
+          applySpineChain(flex.spineBones, positions, flex.root, flex.skeleton);
+        } else {
+          flex.root.position.copy(positions[0]);
+          _dir.subVectors(positions[1], positions[0]);
+          if (_dir.lengthSq() > 1e-6) {
+            _dir.normalize();
+            _look.copy(positions[0]).add(_dir);
+            flex.root.lookAt(_look);
+            flex.root.rotateY(Math.PI);
+          }
         }
-        flex.root.rotation.z += Math.sin(tSec * 1.1) * 0.02;
-        if (flex.mixer) flex.mixer.update(dt);
       } else {
         poseFlexDragon(flex.meshes, positions, tSec);
       }
