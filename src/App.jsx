@@ -71,7 +71,7 @@ export default function App() {
           <div className="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-12 md:px-8 md:gap-6">
             <Reveal className="md:col-span-7 md:pt-12">
               <p className="eyebrow mb-4">Личное портфолио · языки и культура</p>
-              <h1 className="font-display text-4xl font-semibold leading-[1.05] tracking-tight md:text-6xl lg:text-7xl">
+              <h1 className="font-display text-4xl font-semibold leading-[1.05] tracking-tight md:text-6xl lg:text-[4.25rem]">
                 Учитель
                 <span className="block text-jade">английского</span>
                 и китайского

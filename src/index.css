@@ -4,8 +4,8 @@
 
 @layer base {
   :root {
-    --font-display: "Fraunces", "Noto Sans SC", Georgia, serif;
-    --font-body: "Source Sans 3", "Noto Sans SC", system-ui, sans-serif;
+    --font-display: "Cormorant Garamond", "Noto Sans SC", Georgia, serif;
+    --font-body: "Outfit", "Noto Sans SC", system-ui, sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, monospace;
   }
 
