@@ -53,12 +53,12 @@ function initElegantSPath(count, span) {
     const u = i / (count - 1);
     const eased = u * u * (3 - 2 * u);
     const x =
-      Math.sin(u * Math.PI * 2.15) * span * 0.42 * (0.55 + 0.45 * (1 - u)) +
-      Math.sin(u * Math.PI * 4.3 + 0.9) * span * 0.08;
+      Math.sin(u * Math.PI * 1.65) * span * 0.32 * (0.7 + 0.3 * (1 - u)) +
+      Math.sin(u * Math.PI * 3.2 + 0.6) * span * 0.05;
     const y =
-      Math.cos(u * Math.PI * 1.35 + 0.4) * span * 0.14 * (1 - u * 0.35) -
-      u * span * 0.06;
-    const z = -u * span * 0.62;
+      Math.cos(u * Math.PI * 1.1 + 0.35) * span * 0.1 * (1 - u * 0.5) -
+      u * span * 0.04;
+    const z = -u * span * 0.46;
     pts.push(new THREE.Vector3(x, y, z));
   }
   return pts;
@@ -81,9 +81,9 @@ function createSerpentDragon(level) {
   const mats = makeDragonMaterials();
   const root = new THREE.Group();
 
-  const count = t === 'phone' ? 26 : t === 'tablet' ? 32 : 38;
-  const linkLen = t === 'phone' ? 0.24 : t === 'tablet' ? 0.26 : 0.28;
-  const span = t === 'phone' ? 4.2 : t === 'tablet' ? 4.8 : 5.4;
+  const count = t === 'phone' ? 17 : t === 'tablet' ? 20 : 23;
+  const linkLen = t === 'phone' ? 0.3 : t === 'tablet' ? 0.32 : 0.34;
+  const span = t === 'phone' ? 2.75 : t === 'tablet' ? 3.1 : 3.45;
 
   const positions = initElegantSPath(count, span);
 
@@ -108,8 +108,8 @@ function createSerpentDragon(level) {
   }
 
   const head = new THREE.Group();
-  const skull = new THREE.Mesh(new THREE.SphereGeometry(0.34, 18, 16), mats.bodyMat);
-  skull.scale.set(0.95, 0.82, 1.35);
+  const skull = new THREE.Mesh(new THREE.SphereGeometry(0.38, 18, 16), mats.bodyMat);
+  skull.scale.set(1.05, 0.9, 1.45);
   head.add(skull);
 
   const snoutUpper = new THREE.Mesh(new THREE.CapsuleGeometry(0.12, 0.38, 6, 10), mats.bodyMat);
@@ -153,13 +153,14 @@ function createSerpentDragon(level) {
     head.add(crest);
   }
 
+  head.scale.setScalar(1.32);
   root.add(bodyMesh, scales, maneGroup, head);
 
   const legPairs = [
-    { u: 0.22, s: -1 },
-    { u: 0.26, s: 1 },
-    { u: 0.42, s: -1 },
-    { u: 0.46, s: 1 },
+    { u: 0.16, s: -1 },
+    { u: 0.2, s: 1 },
+    { u: 0.34, s: -1 },
+    { u: 0.38, s: 1 },
   ];
   const legs = legPairs.map((pair) => {
     const leg = new THREE.Group();
@@ -192,7 +193,10 @@ function createSerpentDragon(level) {
   root.scale.setScalar(scaleFactor);
 
   function radiusAt(u) {
-    return (0.34 * Math.pow(1 - u, 0.72) + 0.035) * (u < 0.06 ? 1.12 : 1);
+    const neck = u < 0.12 ? 1.28 - u * 1.2 : 1;
+    const belly = 0.44 * Math.pow(1 - u, 0.48) + 0.045;
+    const tail = u > 0.72 ? Math.max(0.018, 1 - (u - 0.72) / 0.28) : 1;
+    return belly * neck * tail;
   }
 
   const _worldUp = new THREE.Vector3(0, 1, 0);

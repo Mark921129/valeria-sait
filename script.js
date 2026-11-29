@@ -3,7 +3,7 @@ import {
   initCursorGlow,
   initMagneticButtons,
   initHeroParallax,
-} from './dragon-bg.js?v=95aaed1';
+} from './dragon-bg.js?v=dragon-short';
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
