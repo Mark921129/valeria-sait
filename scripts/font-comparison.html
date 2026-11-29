@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Варианты шрифтов — превью</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@500;600&family=Outfit:wght@500;600&family=Source+Sans+3:wght@400;500&family=Syne:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 24px;
+        background: #0f0e0c;
+        color: #f6f1e8;
+        font-family: system-ui, sans-serif;
+      }
+      h1 {
+        text-align: center;
+        font-size: 14px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: #c4bcb0;
+        margin-bottom: 24px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+      .card {
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 20px;
+        padding: 28px 24px;
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+        min-height: 320px;
+      }
+      .tag {
+        font-size: 11px;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: #c9a227;
+        margin-bottom: 12px;
+      }
+      .title {
+        font-size: 2rem;
+        line-height: 1.08;
+        margin: 0 0 8px;
+      }
+      .accent { color: #2f6f5e; }
+      .body {
+        font-size: 15px;
+        line-height: 1.55;
+        color: #c4bcb0;
+        margin: 16px 0 0;
+      }
+      .meta {
+        margin-top: 20px;
+        padding-top: 16px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: 12px;
+        color: #8a8078;
+      }
+      .v1 .title { font-family: "Fraunces", serif; font-weight: 700; }
+      .v1 .body { font-family: "Source Sans 3", sans-serif; }
+      .v2 .title { font-family: "Syne", sans-serif; font-weight: 700; }
+      .v2 .body { font-family: "Manrope", sans-serif; }
+      .v3 .title { font-family: "Cormorant Garamond", serif; font-weight: 700; font-size: 2.25rem; }
+      .v3 .body { font-family: "Outfit", sans-serif; }
+    </style>
+  </head>
+  <body>
+    <h1>Три варианта — выберите номер в чате</h1>
+    <div class="grid">
+      <article class="card v1">
+        <p class="tag">Вариант 1 · Editorial</p>
+        <h2 class="title">Учитель <span class="accent">английского</span> и китайского</h2>
+        <p class="body">МАОУ СОШ № 20, г. Южно-Сахалинск. Fraunces + Source Sans — спокойно, по-взрослому, как портфолио в методичке.</p>
+        <p class="meta">Заголовки: Fraunces · Текст: Source Sans 3</p>
+      </article>
+      <article class="card v2">
+        <p class="tag">Вариант 2 · Swiss Tech</p>
+        <h2 class="title">Учитель <span class="accent">английского</span> и китайского</h2>
+        <p class="body">МАОУ СОШ № 20, г. Южно-Сахалинск. Syne + Manrope — чётко, современно, хорошо с сеткой и меню.</p>
+        <p class="meta">Заголовки: Syne · Текст: Manrope</p>
+      </article>
+      <article class="card v3">
+        <p class="tag">Вариант 3 · Warm Luxe</p>
+        <h2 class="title">Учитель <span class="accent">английского</span> и китайского</h2>
+        <p class="body">МАОУ СОШ № 20, г. Южно-Сахалинск. Cormorant + Outfit — мягче и «человечнее», ближе к педагогическому портрету.</p>
+        <p class="meta">Заголовки: Cormorant Garamond · Текст: Outfit</p>
+      </article>
+    </div>
+  </body>
+</html>
