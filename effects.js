@@ -1,13 +1,11 @@
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
-import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js';
+import * as THREE from 'https://esm.sh/three@0.170.0';
+import { GLTFLoader } from 'https://esm.sh/three@0.170.0/examples/jsm/loaders/GLTFLoader.js';
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const coarsePointer = matchMedia('(pointer: coarse)').matches;
 const lowPower = matchMedia('(prefers-reduced-data: reduce)').matches;
 
-const DRAGON_GLB = new URL('assets/models/chinese-dragon.glb', import.meta.url).href;
-const DRAGON_CDN =
-  'https://grab3d.com/dl/chinese-dragon/chinese-dragon-light.glb';
+const DRAGON_GLB = 'assets/models/chinese-dragon.glb';
 
 const _box = new THREE.Box3();
 const _size = new THREE.Vector3();

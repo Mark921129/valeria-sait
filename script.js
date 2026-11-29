@@ -1,18 +1,5 @@
-import {
-  initWebGL,
-  initCursorGlow,
-  initMagneticButtons,
-  initHeroParallax,
-  coarsePointer,
-} from './effects.js?v=dragon-glb-2';
-
-const canvas = document.getElementById('webgl-canvas');
-initWebGL(canvas);
-initCursorGlow();
-initMagneticButtons();
-initHeroParallax();
-
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
 
 const progressBar = document.getElementById("progress-bar");
 const header = document.getElementById("site-header");
@@ -225,3 +212,19 @@ document.querySelectorAll('a[href="documents/placeholder.html"]').forEach((a) =>
     showToast("Материал скоро появится");
   });
 });
+
+import('./effects.js?v=fix-site')
+  .then((fx) => {
+    const canvas = document.getElementById('webgl-canvas');
+    try {
+      fx.initWebGL(canvas);
+      fx.initCursorGlow();
+      fx.initMagneticButtons();
+      fx.initHeroParallax();
+    } catch (err) {
+      console.warn('Background 3D unavailable:', err);
+    }
+  })
+  .catch((err) => {
+    console.warn('Effects module failed to load:', err);
+  });
