@@ -5,7 +5,12 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const coarsePointer = matchMedia('(pointer: coarse)').matches;
 const lowPower = matchMedia('(prefers-reduced-data: reduce)').matches;
 
-const DRAGON_GLB = 'assets/models/chinese-dragon.glb';
+const DRAGON_RIG_GLB = 'assets/models/chinese-dragon-rig.glb';
+
+function dragonGlbForLevel(level) {
+  if (level === 'phone') return 'assets/models/chinese-dragon.glb';
+  return 'assets/models/chinese-dragon-full.glb';
+}
 
 const _box = new THREE.Box3();
 const _size = new THREE.Vector3();
@@ -15,6 +20,7 @@ const _dir = new THREE.Vector3();
 const _fwd = new THREE.Vector3(0, 0, 1);
 const _quat = new THREE.Quaternion();
 const _smooth = new THREE.Vector3();
+const _look = new THREE.Vector3();
 
 function tier() {
   const w = innerWidth;
@@ -126,9 +132,56 @@ function constrainChainFromTail(positions, linkLen) {
   }
 }
 
+function hasSkinnedMesh(gltf) {
+  let skinned = false;
+  gltf.scene.traverse((o) => {
+    if (o.isSkinnedMesh) skinned = true;
+  });
+  return skinned;
+}
+
+async function loadRigDragon(gltf, level) {
+  const root = gltf.scene;
+  polishDragonMaterials(root);
+
+  _box.setFromObject(root);
+  _box.getCenter(_center);
+  _box.getSize(_size);
+  root.position.sub(_center);
+
+  const maxDim = Math.max(_size.x, _size.y, _size.z, 0.001);
+  const scale = desiredDragonSize(level) / maxDim;
+  root.scale.setScalar(scale);
+  root.rotation.x = -0.06;
+  root.rotation.y = Math.PI * 0.5;
+
+  let mixer = null;
+  if (gltf.animations?.length) {
+    mixer = new THREE.AnimationMixer(root);
+    const idle =
+      gltf.animations.find((c) => /idle|swim|fly|move/i.test(c.name)) || gltf.animations[0];
+    mixer.clipAction(idle).play();
+  }
+
+  const span = level === 'phone' ? 4.6 : level === 'tablet' ? 5.4 : 6.2;
+  const chainN = level === 'phone' ? 24 : level === 'tablet' ? 28 : 32;
+  const positions = initSerpentPath(chainN, span);
+  const linkLen = (desiredDragonSize(level) * 0.92) / Math.max(chainN - 1, 1);
+
+  return { mode: 'rig', root, positions, linkLen, mixer };
+}
+
 async function loadFlexDragon(level) {
   const loader = new GLTFLoader();
-  const gltf = await loader.loadAsync(DRAGON_GLB);
+
+  try {
+    const rigGltf = await loader.loadAsync(DRAGON_RIG_GLB);
+    if (hasSkinnedMesh(rigGltf)) return loadRigDragon(rigGltf, level);
+  } catch {
+    /* optional rigged file — see assets/models/README.md */
+  }
+
+  const gltf = await loader.loadAsync(dragonGlbForLevel(level));
   const source = gltf.scene;
 
   polishDragonMaterials(source);
@@ -195,7 +248,7 @@ async function loadFlexDragon(level) {
   const span = level === 'phone' ? 4.6 : level === 'tablet' ? 5.4 : 6.2;
   const positions = initSerpentPath(chainN, span);
 
-  return { root, meshes, positions, linkLen };
+  return { mode: 'segments', root, meshes, positions, linkLen };
 }
 
 function poseFlexDragon(meshes, positions, time) {
@@ -254,7 +307,7 @@ export function initWebGL(canvas) {
     .then((rig) => {
       flex = rig;
       dragonHolder.add(rig.root);
-      poseFlexDragon(rig.meshes, rig.positions, 0);
+      if (rig.mode === 'segments') poseFlexDragon(rig.meshes, rig.positions, 0);
     })
     .catch((err) => {
       console.warn('Chinese dragon model failed to load', err);
@@ -335,14 +388,17 @@ export function initWebGL(canvas) {
 
   const headEase = coarsePointer ? 0.14 : 0.11;
   let raf = 0;
+  let lastT = 0;
 
   const tick = (time) => {
     raf = requestAnimationFrame(tick);
     if (!running) return;
     const tSec = time * 0.001;
+    const dt = lastT ? Math.min(0.05, tSec - lastT) : 0.016;
+    lastT = tSec;
 
     if (flex) {
-      const { positions, linkLen, meshes } = flex;
+      const { positions, linkLen, mode } = flex;
 
       _smooth.lerp(target, headEase);
       positions[0].lerp(_smooth, 0.55);
@@ -361,7 +417,21 @@ export function initWebGL(canvas) {
         constrainChainFromTail(positions, linkLen);
       }
 
-      poseFlexDragon(meshes, positions, tSec);
+      if (mode === 'rig') {
+        flex.root.position.copy(positions[0]);
+        const n = Math.min(positions.length, 4);
+        _dir.subVectors(positions[1], positions[0]);
+        if (_dir.lengthSq() > 1e-6) {
+          _dir.normalize();
+          _look.copy(positions[0]).add(_dir);
+          flex.root.lookAt(_look);
+          flex.root.rotateY(Math.PI);
+        }
+        flex.root.rotation.z += Math.sin(tSec * 1.1) * 0.02;
+        if (flex.mixer) flex.mixer.update(dt);
+      } else {
+        poseFlexDragon(flex.meshes, positions, tSec);
+      }
     }
 
     const head = flex?.positions?.[0] ?? _smooth;

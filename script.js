@@ -213,7 +213,7 @@ document.querySelectorAll('a[href="documents/placeholder.html"]').forEach((a) =>
   });
 });
 
-import('./effects.js?v=flex-dragon')
+import('./effects.js?v=grab3d-full')
   .then((fx) => {
     const canvas = document.getElementById('webgl-canvas');
     try {
