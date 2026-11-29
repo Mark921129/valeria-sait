@@ -11,7 +11,9 @@ const _box = new THREE.Box3();
 const _size = new THREE.Vector3();
 const _center = new THREE.Vector3();
 const _vel = new THREE.Vector3();
-const _look = new THREE.Vector3();
+const _dir = new THREE.Vector3();
+const _fwd = new THREE.Vector3(0, 0, 1);
+const _quat = new THREE.Quaternion();
 const _smooth = new THREE.Vector3();
 
 function tier() {
@@ -19,6 +21,12 @@ function tier() {
   if (w < 480) return 'phone';
   if (w < 900) return 'tablet';
   return 'desktop';
+}
+
+function segmentCount(level) {
+  if (level === 'phone') return 20;
+  if (level === 'tablet') return 26;
+  return 32;
 }
 
 function desiredDragonSize(level) {
@@ -43,45 +51,179 @@ function polishDragonMaterials(object) {
   });
 }
 
-async function loadChineseDragon(level) {
-  const loader = new GLTFLoader();
-  let gltf;
-  try {
-    gltf = await loader.loadAsync(DRAGON_GLB);
-  } catch {
-    gltf = await loader.loadAsync(DRAGON_CDN);
-  }
-  const root = gltf.scene;
+function longestAxis(size) {
+  if (size.x >= size.y && size.x >= size.z) return 'x';
+  if (size.y >= size.x && size.y >= size.z) return 'y';
+  return 'z';
+}
 
-  polishDragonMaterials(root);
+function alignLongAxisToZ(object, axis) {
+  if (axis === 'z') return;
+  if (axis === 'x') object.rotation.y = Math.PI / 2;
+  else if (axis === 'y') object.rotation.x = -Math.PI / 2;
+}
 
-  _box.setFromObject(root);
-  _box.getCenter(_center);
-  _box.getSize(_size);
-  root.position.sub(_center);
+function splitGeometryAlongZ(geometry, parts) {
+  const geom = geometry.index ? geometry.toNonIndexed() : geometry.clone();
+  geom.computeBoundingBox();
+  const minZ = geom.boundingBox.min.z;
+  const maxZ = geom.boundingBox.max.z;
+  const span = Math.max(maxZ - minZ, 1e-5);
+  const buckets = Array.from({ length: parts }, () => []);
+  const pos = geom.attributes.position;
 
-  const maxDim = Math.max(_size.x, _size.y, _size.z, 0.001);
-  const scale = desiredDragonSize(level) / maxDim;
-  root.scale.setScalar(scale);
-
-  // Модель обычно лежит вдоль оси; разворачиваем к камере и слегка приподнимаем.
-  const pivot = new THREE.Group();
-  pivot.add(root);
-  root.rotation.x = -0.08;
-  root.rotation.y = Math.PI * 0.5;
-  root.position.y += _size.y * scale * 0.08;
-
-  let mixer = null;
-  if (gltf.animations?.length) {
-    mixer = new THREE.AnimationMixer(root);
-    for (const clip of gltf.animations) {
-      const action = mixer.clipAction(clip);
-      action.play();
-      action.setEffectiveTimeScale(level === 'phone' ? 0.85 : 1);
+  for (let i = 0; i < pos.count; i += 3) {
+    const cz = (pos.getZ(i) + pos.getZ(i + 1) + pos.getZ(i + 2)) / 3;
+    const u = (cz - minZ) / span;
+    const bi = Math.min(parts - 1, Math.max(0, Math.floor(u * parts)));
+    for (let v = 0; v < 3; v++) {
+      const j = i + v;
+      buckets[bi].push(pos.getX(j), pos.getY(j), pos.getZ(j));
     }
   }
 
-  return { pivot, mixer };
+  return buckets
+    .map((arr) => {
+      if (arr.length < 9) return null;
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute(arr, 3));
+      g.computeVertexNormals();
+      return g;
+    })
+    .filter(Boolean);
+}
+
+function initSerpentPath(count, span) {
+  const pts = [];
+  for (let i = 0; i < count; i++) {
+    const u = i / (count - 1);
+    const x =
+      Math.sin(u * Math.PI * 2.1) * span * 0.38 * (0.5 + 0.5 * (1 - u)) +
+      Math.sin(u * Math.PI * 4.2 + 0.7) * span * 0.07;
+    const y =
+      Math.cos(u * Math.PI * 1.25 + 0.35) * span * 0.11 * (1 - u * 0.4) - u * span * 0.05;
+    const z = -u * span * 0.55 - 0.35;
+    pts.push(new THREE.Vector3(x, y, z));
+  }
+  return pts;
+}
+
+function constrainChain(positions, linkLen) {
+  for (let i = 1; i < positions.length; i++) {
+    const a = positions[i - 1];
+    const b = positions[i];
+    _dir.subVectors(b, a);
+    const dist = _dir.length();
+    if (dist < 1e-6) continue;
+    _dir.divideScalar(dist);
+    b.copy(a).addScaledVector(_dir, linkLen);
+  }
+}
+
+function constrainChainFromTail(positions, linkLen) {
+  for (let i = positions.length - 2; i >= 0; i--) {
+    const b = positions[i + 1];
+    const a = positions[i];
+    _dir.subVectors(a, b);
+    const dist = _dir.length();
+    if (dist < 1e-6) continue;
+    _dir.divideScalar(dist);
+    a.copy(b).addScaledVector(_dir, linkLen);
+  }
+}
+
+async function loadFlexDragon(level) {
+  const loader = new GLTFLoader();
+  const gltf = await loader.loadAsync(DRAGON_GLB);
+  const source = gltf.scene;
+
+  polishDragonMaterials(source);
+
+  let srcMesh = null;
+  source.traverse((o) => {
+    if (!srcMesh && o.isMesh) srcMesh = o;
+  });
+  if (!srcMesh?.geometry) throw new Error('Dragon mesh missing');
+
+  const material = Array.isArray(srcMesh.material) ? srcMesh.material[0] : srcMesh.material;
+
+  _box.setFromObject(source);
+  _box.getCenter(_center);
+  _box.getSize(_size);
+
+  const prep = new THREE.Group();
+  const axis = longestAxis(_size);
+  alignLongAxisToZ(prep, axis);
+
+  let geom = srcMesh.geometry.clone();
+  srcMesh.updateMatrixWorld(true);
+  geom.applyMatrix4(srcMesh.matrixWorld);
+  const centroid = _center.clone();
+  const pos = geom.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    pos.setXYZ(
+      i,
+      pos.getX(i) - centroid.x,
+      pos.getY(i) - centroid.y,
+      pos.getZ(i) - centroid.z
+    );
+  }
+  pos.needsUpdate = true;
+  geom.computeBoundingBox();
+  _box.setFromBufferAttribute(pos);
+  _box.getSize(_size);
+  const maxDim = Math.max(_size.x, _size.y, _size.z, 0.001);
+  const scale = desiredDragonSize(level) / maxDim;
+  geom.scale(scale, scale, scale);
+
+  const parts = segmentCount(level);
+  const pieceGeos = splitGeometryAlongZ(geom, parts);
+
+  const root = new THREE.Group();
+  root.add(prep);
+  const meshes = pieceGeos.map((geo) => {
+    const m = new THREE.Mesh(geo, material);
+    m.frustumCulled = false;
+    root.add(m);
+    return m;
+  });
+
+  root.rotation.x = -0.06;
+  root.rotation.y = Math.PI * 0.5;
+
+  _box.setFromObject(root);
+  const bodyLen = Math.max(_box.max.z - _box.min.z, 0.5);
+  const linkLen = (bodyLen / Math.max(meshes.length - 1, 1)) * 0.92;
+
+  const chainN = meshes.length;
+  const span = level === 'phone' ? 4.6 : level === 'tablet' ? 5.4 : 6.2;
+  const positions = initSerpentPath(chainN, span);
+
+  return { root, meshes, positions, linkLen };
+}
+
+function poseFlexDragon(meshes, positions, time) {
+  const n = Math.min(meshes.length, positions.length);
+
+  for (let i = 0; i < n; i++) {
+    const mesh = meshes[i];
+    mesh.position.copy(positions[i]);
+
+    if (i < n - 1) {
+      _dir.subVectors(positions[i + 1], positions[i]).normalize();
+    } else if (i > 0) {
+      _dir.subVectors(positions[i], positions[i - 1]).normalize();
+    }
+
+    if (_dir.lengthSq() > 1e-8) {
+      _quat.setFromUnitVectors(_fwd, _dir);
+      mesh.quaternion.copy(_quat);
+    }
+
+    const u = i / Math.max(n - 1, 1);
+    const sway = Math.sin(time * 2.1 - u * 6.5) * 0.035 * (1 - u * 0.35);
+    mesh.rotation.z += sway;
+  }
 }
 
 export function initWebGL(canvas) {
@@ -110,14 +252,13 @@ export function initWebGL(canvas) {
   const dragonHolder = new THREE.Group();
   scene.add(dragonHolder);
 
-  let dragonMixer = null;
-  let dragonLoaded = false;
+  let flex = null;
 
-  loadChineseDragon(t)
-    .then(({ pivot, mixer }) => {
-      dragonHolder.add(pivot);
-      dragonMixer = mixer;
-      dragonLoaded = true;
+  loadFlexDragon(t)
+    .then((rig) => {
+      flex = rig;
+      dragonHolder.add(rig.root);
+      poseFlexDragon(rig.meshes, rig.positions, 0);
     })
     .catch((err) => {
       console.warn('Chinese dragon model failed to load', err);
@@ -158,10 +299,6 @@ export function initWebGL(canvas) {
   const rim = new THREE.PointLight(0xc49bff, 3.4, 38);
   rim.position.set(-5.5, 2.5, 5);
   scene.add(rim);
-  const accent = new THREE.SpotLight(0xffe8a0, 1.2, 22, 0.42, 0.65);
-  accent.position.set(0, 8, 4);
-  accent.target.position.set(0, 0, 0);
-  scene.add(accent, accent.target);
 
   const target = new THREE.Vector3(0, 0, 0);
   const spreadX = t === 'phone' ? 5.4 : t === 'tablet' ? 6.4 : 7.4;
@@ -200,41 +337,40 @@ export function initWebGL(canvas) {
   const onVis = () => { running = !document.hidden; };
   document.addEventListener('visibilitychange', onVis);
 
-  const headEase = coarsePointer ? 0.11 : 0.085;
-  const prevPos = new THREE.Vector3();
+  const headEase = coarsePointer ? 0.14 : 0.11;
   let raf = 0;
-  let lastT = 0;
 
   const tick = (time) => {
     raf = requestAnimationFrame(tick);
     if (!running) return;
     const tSec = time * 0.001;
-    const dt = lastT ? Math.min(0.05, tSec - lastT) : 0.016;
-    lastT = tSec;
 
-    if (dragonMixer) dragonMixer.update(dt);
+    if (flex) {
+      const { positions, linkLen, meshes } = flex;
 
-    prevPos.copy(_smooth);
-    _smooth.lerp(target, headEase);
+      _smooth.lerp(target, headEase);
+      positions[0].lerp(_smooth, 0.55);
 
-    if (dragonLoaded) {
-      _vel.subVectors(_smooth, prevPos);
-      const bob = Math.sin(tSec * 1.35) * 0.04;
-      dragonHolder.position.set(_smooth.x, _smooth.y + bob, _smooth.z);
-
-      if (_vel.lengthSq() > 1e-6) {
-        _look.copy(_smooth).add(_vel);
-        dragonHolder.lookAt(_look);
-        dragonHolder.rotateY(Math.PI);
-      } else {
-        dragonHolder.rotation.y += Math.sin(tSec * 0.45) * 0.004;
+      for (let i = 1; i < positions.length; i++) {
+        const u = i / (positions.length - 1);
+        const idle =
+          Math.sin(tSec * 1.5 - u * 5.6) * 0.012 * (1 - u) +
+          Math.cos(tSec * 1.15 - u * 4) * 0.008 * (1 - u);
+        positions[i].x += idle;
+        positions[i].y += idle * 0.7;
       }
 
-      dragonHolder.rotation.z = Math.sin(tSec * 1.1) * 0.018;
+      for (let k = 0; k < 2; k++) {
+        constrainChain(positions, linkLen);
+        constrainChainFromTail(positions, linkLen);
+      }
+
+      poseFlexDragon(meshes, positions, tSec);
     }
 
+    const head = flex?.positions?.[0] ?? _smooth;
     particles.rotation.y = tSec * 0.025;
-    particles.position.lerp(_smooth, 0.022);
+    particles.position.lerp(head, 0.022);
 
     renderer.render(scene, camera);
   };
