@@ -1,9 +1,8 @@
 import {
   initWebGL,
-  initCursorGlow,
   initMagneticButtons,
   initHeroParallax,
-} from './dragon-bg.js?v=globe-orbit';
+} from './dragon-bg.js?v=perf-smooth';
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
@@ -13,11 +12,17 @@ const header = document.getElementById("site-header");
 const year = document.getElementById("year");
 if (year) year.textContent = String(new Date().getFullYear());
 
+let scrollScheduled = false;
 function onScroll() {
-  const max = document.documentElement.scrollHeight - window.innerHeight;
-  const p = max > 0 ? (window.scrollY / max) * 100 : 0;
-  if (progressBar) progressBar.style.width = `${p}%`;
-  header?.classList.toggle("is-scrolled", window.scrollY > 10);
+  if (scrollScheduled) return;
+  scrollScheduled = true;
+  requestAnimationFrame(() => {
+    scrollScheduled = false;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const p = max > 0 ? (window.scrollY / max) * 100 : 0;
+    if (progressBar) progressBar.style.width = `${p}%`;
+    header?.classList.toggle("is-scrolled", window.scrollY > 10);
+  });
 }
 onScroll();
 window.addEventListener("scroll", onScroll, { passive: true });
@@ -115,25 +120,24 @@ if ("IntersectionObserver" in window) {
   revealEls.forEach((el) => el.classList.add("is-inview"));
 }
 
-if (!reduceMotion) {
-  const tiltMax = coarsePointer ? 7 : 12;
+if (!reduceMotion && !coarsePointer) {
+  const tiltMax = 10;
   document.querySelectorAll('[data-tilt]').forEach((card) => {
+    let tiltRaf = 0;
     const applyTilt = (clientX, clientY) => {
-      const r = card.getBoundingClientRect();
-      const x = (clientX - r.left) / r.width;
-      const y = (clientY - r.top) / r.height;
-      card.style.setProperty('--px', `${x * 100}%`);
-      card.style.setProperty('--py', `${y * 100}%`);
-      card.style.transform = `perspective(900px) rotateX(${(0.5 - y) * tiltMax}deg) rotateY(${(x - 0.5) * tiltMax}deg)`;
+      if (tiltRaf) return;
+      tiltRaf = requestAnimationFrame(() => {
+        tiltRaf = 0;
+        const r = card.getBoundingClientRect();
+        const x = (clientX - r.left) / r.width;
+        const y = (clientY - r.top) / r.height;
+        card.style.setProperty('--px', `${x * 100}%`);
+        card.style.setProperty('--py', `${y * 100}%`);
+        card.style.transform = `perspective(900px) rotateX(${(0.5 - y) * tiltMax}deg) rotateY(${(x - 0.5) * tiltMax}deg)`;
+      });
     };
-    card.addEventListener('pointermove', (e) => applyTilt(e.clientX, e.clientY));
-    card.addEventListener('touchmove', (e) => {
-      const t = e.touches[0];
-      if (t) applyTilt(t.clientX, t.clientY);
-    }, { passive: true });
-    const reset = () => { card.style.transform = ''; };
-    card.addEventListener('pointerleave', reset);
-    card.addEventListener('touchend', reset);
+    card.addEventListener('pointermove', (e) => applyTilt(e.clientX, e.clientY), { passive: true });
+    card.addEventListener('pointerleave', () => { card.style.transform = ''; });
   });
 }
 
@@ -223,7 +227,6 @@ document.querySelectorAll('a[href="documents/placeholder.html"]').forEach((a) =>
 const webglCanvas = document.getElementById('webgl-canvas');
 try {
   initWebGL(webglCanvas);
-  initCursorGlow();
   initMagneticButtons();
   initHeroParallax();
   document.body.dataset.bg3d = 'globe-orbit';
