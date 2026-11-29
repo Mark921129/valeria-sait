@@ -4,7 +4,7 @@ import {
   initMagneticButtons,
   initHeroParallax,
   coarsePointer,
-} from './effects.js';
+} from './effects.js?v=dragon-glb-2';
 
 const canvas = document.getElementById('webgl-canvas');
 initWebGL(canvas);
