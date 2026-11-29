@@ -57,12 +57,6 @@ function longestAxis(size) {
   return 'z';
 }
 
-function alignLongAxisToZ(object, axis) {
-  if (axis === 'z') return;
-  if (axis === 'x') object.rotation.y = Math.PI / 2;
-  else if (axis === 'y') object.rotation.x = -Math.PI / 2;
-}
-
 function splitGeometryAlongZ(geometry, parts) {
   const geom = geometry.index ? geometry.toNonIndexed() : geometry.clone();
   geom.computeBoundingBox();
@@ -151,11 +145,14 @@ async function loadFlexDragon(level) {
   _box.getCenter(_center);
   _box.getSize(_size);
 
-  const prep = new THREE.Group();
   const axis = longestAxis(_size);
-  alignLongAxisToZ(prep, axis);
 
   let geom = srcMesh.geometry.clone();
+  if (axis === 'x') {
+    geom.applyMatrix4(new THREE.Matrix4().makeRotationY(Math.PI / 2));
+  } else if (axis === 'y') {
+    geom.applyMatrix4(new THREE.Matrix4().makeRotationX(-Math.PI / 2));
+  }
   srcMesh.updateMatrixWorld(true);
   geom.applyMatrix4(srcMesh.matrixWorld);
   const centroid = _center.clone();
@@ -180,7 +177,6 @@ async function loadFlexDragon(level) {
   const pieceGeos = splitGeometryAlongZ(geom, parts);
 
   const root = new THREE.Group();
-  root.add(prep);
   const meshes = pieceGeos.map((geo) => {
     const m = new THREE.Mesh(geo, material);
     m.frustumCulled = false;
