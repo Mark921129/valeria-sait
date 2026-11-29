@@ -12,12 +12,15 @@ assets/             — изображения
 documents/          — PDF и сканы (загрузите свои файлы)
 ```
 
-## Деплой на Timeweb Cloud
+## Постоянный адрес
 
-1. Загрузите репозиторий на GitHub
-2. В [Timeweb App Platform](https://timeweb.cloud/my/apps/create) выберите тип **HTML/CSS/JS**
-3. Подключите GitHub-репозиторий, ветку `main`
-4. Корневая директория — `/` (файлы уже в корне)
-5. Включите «Сборка по последнему коммиту»
+**Сайт работает:** https://mark921129.github.io/valeria-sait/
 
-После деплоя сайт получит постоянный URL вида `https://ваше-приложение.timeweb.cloud`.
+Репозиторий: https://github.com/Mark921129/valeria-sait
+
+## Деплой на Timeweb Cloud (по желанию)
+
+1. [Создать приложение](https://timeweb.cloud/my/apps/create) → тип **HTML/CSS/JS**
+2. Подключить GitHub → `Mark921129/valeria-sait`, ветка `main`
+3. Путь до директории проекта — оставить пустым
+4. Включить «Сборка по последнему коммиту»
