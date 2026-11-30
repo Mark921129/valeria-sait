@@ -290,18 +290,16 @@ export default function App() {
                   <motion.article className="glass-panel-hover group overflow-hidden" whileHover={{ scale: 1.02 }}>
                     <motion.a href={s.src} target="_blank" rel="noopener noreferrer" className="block">
                       <div className="relative aspect-[3/4] overflow-hidden bg-ink/30">
-                        {s.kind === 'pdf' ? (
-                          <div className="flex h-full min-h-[12rem] flex-col items-center justify-center gap-2 p-4 text-center">
-                            <span className="rounded-full border border-gold/40 px-3 py-1 font-mono text-xs text-gold">PDF</span>
-                            <p className="font-display text-sm leading-snug text-parchment">{s.subtitle}</p>
-                          </div>
-                        ) : (
-                          <img
-                            src={s.src}
-                            alt={s.name}
-                            className="h-full w-full object-contain object-center transition duration-700 group-hover:scale-[1.02]"
-                            loading="lazy"
-                          />
+                        <img
+                          src={s.preview || s.src}
+                          alt={s.name}
+                          className="h-full w-full object-contain object-center transition duration-700 group-hover:scale-[1.02]"
+                          loading="lazy"
+                        />
+                        {s.kind === 'pdf' && (
+                          <span className="absolute left-3 top-3 rounded-full border border-white/20 bg-ink/85 px-2.5 py-1 font-mono text-[0.65rem] text-gold backdrop-blur">
+                            PDF
+                          </span>
                         )}
                         {typeof s.score === 'number' && (
                           <span className="absolute right-3 top-3 rounded-full bg-ink/80 px-3 py-1 font-mono text-xs text-gold backdrop-blur">

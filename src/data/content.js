@@ -27,18 +27,21 @@ export const studentAchievements = [
   },
   {
     src: u('diplomas-1.pdf'),
+    preview: u('diplomas-1-preview.jpg'),
     name: 'Дипломы учеников',
     subtitle: 'I степень',
     kind: 'pdf',
   },
   {
     src: u('diplomas-2.pdf'),
+    preview: u('diplomas-2-preview.jpg'),
     name: 'Дипломы учеников',
     subtitle: 'II степень',
     kind: 'pdf',
   },
   {
     src: u('certs-bundle.pdf'),
+    preview: u('certs-bundle-preview.jpg'),
     name: 'Сертификаты учеников',
     subtitle: 'Конкурсы и олимпиады',
     kind: 'pdf',
