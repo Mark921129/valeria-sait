@@ -4,8 +4,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
-    "build:timeweb": "vite build",
+    "build": "vite build && node scripts/copy-index.mjs",
+    "build:timeweb": "vite build && node scripts/copy-index.mjs",
     "publish:timeweb": "node scripts/publish-timeweb.mjs",
     "preview": "vite preview"
   },

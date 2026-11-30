@@ -32,10 +32,4 @@ for (const extra of ['font-comparison.html', 'color-comparison.html']) {
   const from = join(dist, extra);
   if (existsSync(from)) cpSync(from, join(root, extra));
 }
-
-const previewDir = join(dist, 'teacher-preview');
-if (existsSync(previewDir)) {
-  cpSync(previewDir, join(root, 'teacher-preview'), { recursive: true });
-}
-
 console.log('Published: root index.html, assets/, site/');
