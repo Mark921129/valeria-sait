@@ -481,5 +481,5 @@ export const stats = [
   { value: 2, suffix: '', label: 'статьи в журнале «Вестник науки»' },
   { value: 2, suffix: '', label: 'разработки на Инфоурок (Spotlight)' },
   { value: 4, suffix: '', label: 'работы учеников в галерее (82–85 баллов)' },
-  { value: 11, suffix: '+', label: 'грамот, приказов и справок в материалах' },
+  { value: 11, suffix: '', label: 'грамот, приказов и справок в материалах' },
 ];

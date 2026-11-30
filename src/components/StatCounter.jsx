@@ -23,7 +23,7 @@ export function StatCounter({ value, suffix = '', label }) {
 
   return (
     <div ref={ref} className="bento-cell text-center">
-      <p className="font-display text-4xl font-bold text-vermilion tabular-nums">
+      <p className="font-body text-4xl font-bold text-vermilion tabular-nums lining-nums">
         {display}
         {suffix}
       </p>

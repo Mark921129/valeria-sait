@@ -163,6 +163,13 @@ export default function App() {
                     с {careerSince} г. ({careerYears} {careerYears < 5 ? 'года' : 'лет'})
                   </dd>
                 </div>
+                <div className="flex flex-col gap-2 border-b border-white/10 pb-3 sm:flex-row sm:justify-between sm:gap-4">
+                  <dt>Магистратура</dt>
+                  <dd className="text-parchment sm:max-w-[18rem] sm:text-right">
+                    Московский международный университет · «Государственное и муниципальное управление» (завершение обучения, защита ВКР —
+                    начало 2027&nbsp;г.)
+                  </dd>
+                </div>
                 <div className="flex justify-between gap-4">
                   <dt>Начало карьеры</dt>
                   <dd className="text-right text-parchment">МБОУ «СОШ пгт. Южно-Курильск»</dd>
