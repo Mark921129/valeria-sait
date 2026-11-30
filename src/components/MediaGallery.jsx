@@ -25,13 +25,17 @@ export function MediaGallery() {
               <button
                 type="button"
                 onClick={() => setLightbox(item)}
-                className="group glass-panel-hover relative aspect-[4/3] w-full overflow-hidden text-left"
+                className={`group glass-panel-hover relative w-full overflow-hidden text-left ${
+                  item.layout === 'portrait' ? 'aspect-[3/4]' : 'aspect-[4/3]'
+                }`}
               >
                 {item.thumb ? (
                   <img
                     src={item.thumb}
                     alt=""
-                    className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    className={`absolute inset-0 h-full w-full transition duration-500 group-hover:scale-105 ${
+                      item.layout === 'portrait' ? 'object-contain bg-ink/40 p-1' : 'object-cover'
+                    }`}
                     loading="lazy"
                     decoding="async"
                   />

@@ -338,6 +338,9 @@ export default function App() {
             <Reveal>
               <p className="eyebrow">Материалы</p>
               <h2 className="mt-2 font-display text-4xl font-semibold">Сертификаты и документы</h2>
+              <p className="mt-3 max-w-2xl text-mist">
+                Грамоты, приказы и справки — отдельными файлами или одним сборником PDF; грамоты также в галерее с увеличением.
+              </p>
             </Reveal>
             <ul className="mt-10 divide-y divide-white/10 rounded-2xl border border-white/10 bg-white/[0.03]">
               {documents.map((doc, i) => (
