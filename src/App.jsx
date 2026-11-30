@@ -10,7 +10,7 @@ import {
   projectModals,
   projects,
   stats,
-  studentWorks,
+  studentAchievements,
   upbringingTimeline,
 } from './data/content';
 import { Header } from './components/Header';
@@ -280,21 +280,38 @@ export default function App() {
             <Reveal>
               <p className="eyebrow">Результаты</p>
               <h2 className="mt-2 max-w-2xl font-display text-4xl font-semibold">Галерея достижений учеников</h2>
-              <p className="mt-4 max-w-xl text-mist">Реальные работы и оценки из папки портфолио.</p>
+              <p className="mt-4 max-w-xl text-mist">
+                Работы, олимпиадные баллы, грамоты классов и дипломы учеников — отдельно от документов педагога.
+              </p>
             </Reveal>
             <div className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4">
-              {studentWorks.map((s, i) => (
-                <Reveal key={s.name} delay={i * 0.06}>
+              {studentAchievements.map((s, i) => (
+                <Reveal key={`${s.name}-${s.src}`} delay={i * 0.06}>
                   <motion.article className="glass-panel-hover group overflow-hidden" whileHover={{ scale: 1.02 }}>
                     <motion.a href={s.src} target="_blank" rel="noopener noreferrer" className="block">
-                      <div className="relative aspect-[3/4] overflow-hidden">
-                        <img src={s.src} alt={s.name} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy" />
-                        <span className="absolute right-3 top-3 rounded-full bg-ink/80 px-3 py-1 font-mono text-xs text-gold backdrop-blur">
-                          {s.score} б.
-                        </span>
+                      <div className="relative aspect-[3/4] overflow-hidden bg-ink/30">
+                        {s.kind === 'pdf' ? (
+                          <div className="flex h-full min-h-[12rem] flex-col items-center justify-center gap-2 p-4 text-center">
+                            <span className="rounded-full border border-gold/40 px-3 py-1 font-mono text-xs text-gold">PDF</span>
+                            <p className="font-display text-sm leading-snug text-parchment">{s.subtitle}</p>
+                          </div>
+                        ) : (
+                          <img
+                            src={s.src}
+                            alt={s.name}
+                            className="h-full w-full object-contain object-center transition duration-700 group-hover:scale-[1.02]"
+                            loading="lazy"
+                          />
+                        )}
+                        {typeof s.score === 'number' && (
+                          <span className="absolute right-3 top-3 rounded-full bg-ink/80 px-3 py-1 font-mono text-xs text-gold backdrop-blur">
+                            {s.score} б.
+                          </span>
+                        )}
                       </div>
                       <div className="p-4">
                         <p className="font-display text-sm leading-snug">{s.name}</p>
+                        {s.subtitle && <p className="mt-1 text-xs text-mist">{s.subtitle}</p>}
                       </div>
                     </motion.a>
                   </motion.article>
@@ -346,7 +363,7 @@ export default function App() {
               <p className="eyebrow">Материалы</p>
               <h2 className="mt-2 font-display text-4xl font-semibold">Сертификаты и документы</h2>
               <p className="mt-3 max-w-2xl text-mist">
-                Грамоты, приказы и справки — отдельными файлами или одним сборником PDF; грамоты также в галерее с увеличением.
+                Документы педагога: ПК, приказы, справки. Грамоты и дипломы учеников — в разделе «Ученики».
               </p>
             </Reveal>
             <ul className="mt-10 divide-y divide-white/10 rounded-2xl border border-white/10 bg-white/[0.03]">

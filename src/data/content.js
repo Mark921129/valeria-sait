@@ -1,14 +1,52 @@
 const base = import.meta.env.BASE_URL;
+const u = (name) => `${base}assets/uploads/${name}`;
 
 export const careerSince = 2022;
 export const careerYears = new Date().getFullYear() - careerSince;
 
-export const studentWorks = [
-  { src: `${base}assets/uploads/student-an-valeria-85.jpg`, name: 'Ан Валерия', score: 85 },
-  { src: `${base}assets/uploads/student-kondrashin-84.jpg`, name: 'Кондрашин Михаил Андреевич', score: 84 },
-  { src: `${base}assets/uploads/student-kopyl-82.jpg`, name: 'Копыл Станислав Сергеевич', score: 82 },
-  { src: `${base}assets/uploads/student-khadizha-82.jpg`, name: 'Раимбек кызы Хадиджа', score: 82 },
+/** Работы, грамоты и дипломы учеников (не документы педагога). */
+export const studentAchievements = [
+  { src: `${base}assets/uploads/student-an-valeria-85.jpg`, name: 'Ан Валерия', subtitle: 'Олимпиадная работа', score: 85 },
+  { src: `${base}assets/uploads/student-kondrashin-84.jpg`, name: 'Кондрашин Михаил Андреевич', subtitle: 'Олимпиадная работа', score: 84 },
+  { src: `${base}assets/uploads/student-kopyl-82.jpg`, name: 'Копыл Станислав Сергеевич', subtitle: 'Олимпиадная работа', score: 82 },
+  { src: `${base}assets/uploads/student-khadizha-82.jpg`, name: 'Раимбек кызы Хадиджа', subtitle: 'Олимпиадная работа', score: 82 },
+  {
+    src: u('award-anuka-6a-first-2026.jpg'),
+    name: 'Команда 6А',
+    subtitle: 'I место · конкурс «А ну-ка, девочки!»',
+  },
+  {
+    src: u('award-marsh-mira-5g-2026.jpg'),
+    name: '5 «Г» класс',
+    subtitle: 'Грамота · коллективное дело «Марш Мира»',
+  },
+  {
+    src: u('award-blago-yarmarka-5g-2026.jpg'),
+    name: '5 «Г» класс',
+    subtitle: 'Благодарность · ярмарка «Народы России»',
+  },
+  {
+    src: u('diplomas-1.pdf'),
+    name: 'Дипломы учеников',
+    subtitle: 'I степень',
+    kind: 'pdf',
+  },
+  {
+    src: u('diplomas-2.pdf'),
+    name: 'Дипломы учеников',
+    subtitle: 'II степень',
+    kind: 'pdf',
+  },
+  {
+    src: u('certs-bundle.pdf'),
+    name: 'Сертификаты учеников',
+    subtitle: 'Конкурсы и олимпиады',
+    kind: 'pdf',
+  },
 ];
+
+/** @deprecated use studentAchievements */
+export const studentWorks = studentAchievements;
 
 export const publications = [
   {
@@ -46,35 +84,12 @@ export const infourokMaterials = [
   },
 ];
 
-const u = (name) => `${base}assets/uploads/${name}`;
-
 export const galleryItems = [
-  {
-    title: 'Грамота — «Марш Мира», 5 «Г» (класс и классный руководитель)',
-    tag: 'Грамота · 2026',
-    href: u('award-marsh-mira-5g-2026.jpg'),
-    thumb: u('award-marsh-mira-5g-2026.jpg'),
-    layout: 'portrait',
-  },
-  {
-    title: 'Благодарственное письмо — ярмарка «Народы России», 5 «Г»',
-    tag: 'Школа № 20',
-    href: u('award-blago-yarmarka-5g-2026.jpg'),
-    thumb: u('award-blago-yarmarka-5g-2026.jpg'),
-    layout: 'portrait',
-  },
   {
     title: 'Благодарность — помощь в конкурсе «А ну-ка, девочки!» (6А)',
     tag: 'Классный руководитель',
     href: u('blagodarnost-anuka-6a-dubrovina-2026.jpg'),
     thumb: u('blagodarnost-anuka-6a-dubrovina-2026.jpg'),
-    layout: 'portrait',
-  },
-  {
-    title: 'Грамота команде 6А — I место, «А ну-ка, девочки!»',
-    tag: 'Достижения класса',
-    href: u('award-anuka-6a-first-2026.jpg'),
-    thumb: u('award-anuka-6a-first-2026.jpg'),
     layout: 'portrait',
   },
   {
@@ -139,33 +154,15 @@ export const galleryItems = [
 
 export const documents = [
   {
-    title: 'Грамоты и приказы — сборник (Дубровина В.В., сканы)',
+    title: 'Приказы и справки педагога — сборник PDF',
     topic: 'Портфолио · PDF',
-    href: u('gramoty-prikazy-dubrovina-vv.pdf'),
+    href: u('gramoty-prikazy-pedagog-dubrovina-vv.pdf'),
     format: 'PDF',
   },
   {
-    title: 'Грамота — «Марш Мира» (5 «Г», классный руководитель)',
-    topic: 'Грамота',
-    href: u('award-marsh-mira-5g-2026.jpg'),
-    format: 'JPG',
-  },
-  {
-    title: 'Благодарственное письмо — ярмарка «Народы России»',
-    topic: 'Школа',
-    href: u('award-blago-yarmarka-5g-2026.jpg'),
-    format: 'JPG',
-  },
-  {
-    title: 'Благодарность — конкурс «А ну-ка, девочки!» (6А)',
+    title: 'Благодарность — конкурс «А ну-ка, девочки!» (классный руководитель)',
     topic: 'Грамота',
     href: u('blagodarnost-anuka-6a-dubrovina-2026.jpg'),
-    format: 'JPG',
-  },
-  {
-    title: 'Грамота команде 6А — I место, «А ну-ка, девочки!»',
-    topic: 'Класс 6А',
-    href: u('award-anuka-6a-first-2026.jpg'),
     format: 'JPG',
   },
   {
@@ -222,9 +219,6 @@ export const documents = [
   { title: 'Сертификат о публикации — управление госслужбой', topic: 'Вестник науки', href: `${base}assets/uploads/doc-2-alt.pdf`, format: 'PDF' },
   { title: 'Свидетельство Инфоурок — тест Spotlight 4', topic: 'Методика', href: `${base}assets/uploads/cert-infourok-spotlight4-test.jpg`, format: 'JPG' },
   { title: 'Свидетельство Инфоурок — Was/Were Spotlight 5', topic: 'Методика', href: `${base}assets/uploads/cert-infourok-spotlight5-was-were.jpg`, format: 'JPG' },
-  { title: 'Дипломы учеников — I степень', topic: 'Достижения', href: `${base}assets/uploads/diplomas-1.pdf`, format: 'PDF' },
-  { title: 'Дипломы учеников — II степень', topic: 'Достижения', href: `${base}assets/uploads/diplomas-2.pdf`, format: 'PDF' },
-  { title: 'Сертификаты', topic: 'Конкурсы', href: `${base}assets/uploads/certs-bundle.pdf`, format: 'PDF' },
   { title: 'Благодарственные письма', topic: 'Школа', href: `${base}assets/uploads/letters-thanks.pdf`, format: 'PDF' },
   { title: 'Сертификат СТиЭМ — Дубровина В.В.', topic: 'Проекты', href: `${base}assets/uploads/cert-stiem.pdf`, format: 'PDF' },
   { title: 'Сертификат куратора', topic: 'Проекты', href: `${base}assets/uploads/cert-curator.jpg`, format: 'JPG' },
@@ -380,7 +374,7 @@ export const methodTabs = [
       'Удостоверение о ПК «ОВЗ» — 36 ч., ИРО Сахалинской области (май 2026).',
       'Приказ о фестивале СТиЭМ — наставляемый педагог, презентация практики.',
       'Приказы № 127, 137, 585 — марафон открытых уроков, ШМО наставников, ГМО иностранного языка.',
-      'Грамоты и благодарности классного руководства — см. галерею и «Материалы».',
+      'Благодарность за работу классного руководителя — в «Материалах»; грамоты классов — в разделе «Ученики».',
     ],
   },
 ];
@@ -456,12 +450,12 @@ export const upbringingTimeline = [
   {
     time: '6А',
     title: 'Классное руководство (2025–2026)',
-    text: 'Справка МАОУ СОШ № 20: 32 обучающихся. Благодарность за помощь в конкурсе «А ну-ка, девочки!»; команда класса — I место (грамоты в галерее).',
+    text: 'Справка МАОУ СОШ № 20: 32 обучающихся. Благодарность за помощь в конкурсе «А ну-ка, девочки!»; грамота команды класса — в разделе «Ученики».',
   },
   {
     time: '5 «Г»',
     title: 'Классные мероприятия',
-    text: 'Грамота за «Марш Мира» и благодарность за ярмарку «Народы России» — коллективно-творческая работа класса.',
+    text: 'Грамота за «Марш Мира» и благодарность за ярмарку «Народы России» — см. галерею достижений учеников (5 «Г»).',
   },
   {
     time: 'Внеурочка',
@@ -480,6 +474,6 @@ export const healthCards = [
 export const stats = [
   { value: 2, suffix: '', label: 'статьи в журнале «Вестник науки»' },
   { value: 2, suffix: '', label: 'разработки на Инфоурок (Spotlight)' },
-  { value: 4, suffix: '', label: 'работы учеников в галерее (82–85 баллов)' },
-  { value: 11, suffix: '', label: 'грамот, приказов и справок в материалах' },
+  { value: 10, suffix: '', label: 'достижений учеников в галерее' },
+  { value: 8, suffix: '', label: 'документов педагога в материалах' },
 ];
