@@ -93,7 +93,7 @@ export function HomePage({ onSectionChange }) {
         </div>
       </section>
 
-      <section id="portrait" className="section-y border-t border-white/10">
+      <section id="portrait" className="section-y border-t border-slate-300/40">
         <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-6 px-5 md:grid-cols-2 md:gap-8 md:px-8">
           <Reveal>
             <div className="glass-panel mx-auto max-w-md overflow-hidden md:mx-0">
@@ -122,7 +122,7 @@ export function HomePage({ onSectionChange }) {
         </div>
       </section>
 
-      <section id="students" className="section-y border-t border-white/10">
+      <section id="students" className="section-y border-t border-slate-300/40">
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <Reveal>
             <p className="eyebrow">Результаты</p>
@@ -166,7 +166,7 @@ export function HomePage({ onSectionChange }) {
         </div>
       </section>
 
-      <section id="contact" className="section-y border-t border-white/10 pb-14">
+      <section id="contact" className="section-y border-t border-slate-300/40 pb-14">
         <Reveal className="mx-auto max-w-6xl px-5 md:px-8">
           <div className="glass-panel p-6 md:p-8">
             <h2 className="font-display text-3xl font-semibold">Связаться</h2>

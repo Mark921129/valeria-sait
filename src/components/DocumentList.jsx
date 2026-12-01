@@ -3,7 +3,7 @@ import { Reveal } from './Reveal';
 
 export function DocumentList({ items, compact = false }) {
   return (
-    <ul className="divide-y divide-white/10 rounded-2xl border border-white/10 bg-white/[0.03]">
+    <ul className="divide-y divide-slate-200 rounded-2xl border border-slate-300/45 bg-white/80">
       {items.map((doc, i) => (
         <Reveal key={doc.href} delay={compact ? i * 0.02 : i * 0.04}>
           <li>
@@ -11,7 +11,7 @@ export function DocumentList({ items, compact = false }) {
               href={doc.href}
               target="_blank"
               rel="noopener noreferrer"
-              className={`group flex flex-col gap-2 transition hover:bg-white/[0.04] md:flex-row md:items-center md:justify-between ${
+              className={`group flex flex-col gap-2 transition hover:bg-slate-50 md:flex-row md:items-center md:justify-between ${
                 compact ? 'px-4 py-2.5 md:px-5' : 'px-4 py-3.5 md:px-6'
               }`}
             >

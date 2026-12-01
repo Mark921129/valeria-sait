@@ -24,7 +24,7 @@ export function PortfolioIndexPage() {
               <li>
                 <Link
                   to={portfolioChapterPath(ch.slug)}
-                  className="group flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4 transition hover:border-jade/40 hover:bg-white/[0.06]"
+                  className="group flex items-center justify-between gap-3 rounded-2xl border border-slate-300/45 bg-white/80 px-5 py-4 transition hover:border-jade/40 hover:bg-white shadow-sm"
                 >
                   <span>
                     <span className="font-display text-lg text-parchment group-hover:text-jade">{ch.title}</span>

@@ -62,7 +62,7 @@ export function Header({ progress, activeSection }) {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition duration-500 ${
-        scrolled || menuOpen ? 'border-b border-white/10 bg-ink/80 backdrop-blur-xl' : 'bg-ink/40 backdrop-blur-md'
+        scrolled || menuOpen ? 'border-b border-slate-300/50 bg-white/88 backdrop-blur-xl' : 'bg-white/55 backdrop-blur-md'
       }`}
     >
       <div
@@ -87,7 +87,7 @@ export function Header({ progress, activeSection }) {
             onClick={() => setMenuOpen((v) => !v)}
             aria-expanded={menuOpen}
             aria-haspopup="listbox"
-            className="flex w-full items-center justify-between gap-3 rounded-2xl border border-white/15 bg-gradient-to-br from-white/[0.08] to-white/[0.02] px-4 py-2.5 text-left shadow-glass transition hover:border-jade/35"
+            className="flex w-full items-center justify-between gap-3 rounded-2xl border border-slate-300/45 bg-white/70 px-4 py-2.5 text-left shadow-glass transition hover:border-jade/45"
           >
             <span className="min-w-0">
               <span className="block font-mono text-[0.6rem] uppercase tracking-[0.2em] text-mist">
@@ -110,7 +110,7 @@ export function Header({ progress, activeSection }) {
                 animate={{ opacity: 1, y: 0, scaleY: 1 }}
                 exit={{ opacity: 0, y: -4, scaleY: 0.98 }}
                 transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                className="v-scroll absolute left-0 right-0 top-[calc(100%+0.5rem)] z-50 max-h-[min(70vh,420px)] origin-top overflow-y-auto overscroll-contain rounded-2xl border border-white/15 bg-ink/95 shadow-lift backdrop-blur-xl"
+                className="v-scroll absolute left-0 right-0 top-[calc(100%+0.5rem)] z-50 max-h-[min(70vh,420px)] origin-top overflow-y-auto overscroll-contain rounded-2xl border border-slate-300/50 bg-white/95 shadow-lift backdrop-blur-xl"
                 role="listbox"
                 aria-label="Разделы сайта"
                 data-lenis-prevent
@@ -124,13 +124,13 @@ export function Header({ progress, activeSection }) {
                     const on =
                       activeSection === item.id || (item.id === 'portrait' && activeSection === 'top');
                     const linkClass = `group flex items-center gap-3 rounded-xl px-3 py-3 transition ${
-                      on ? 'bg-jade/15 text-parchment' : 'hover:bg-white/[0.06]'
+                          on ? 'bg-jade/12 text-ink' : 'hover:bg-slate-100/80'
                     }`;
                     const inner = (
                       <>
                         <span
                           className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${
-                            on ? 'border-jade/40 bg-jade/10 text-jade' : 'border-white/10 bg-white/5 text-mist group-hover:text-parchment'
+                              on ? 'border-jade/40 bg-jade/10 text-jade' : 'border-slate-200 bg-white text-mist group-hover:text-ink'
                           }`}
                         >
                           <Icon size={18} strokeWidth={1.5} />

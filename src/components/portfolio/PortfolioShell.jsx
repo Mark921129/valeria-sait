@@ -40,7 +40,7 @@ export function PortfolioTocAside({ currentSlug }) {
                 `block rounded-xl border px-3 py-2 text-sm transition ${
                   isActive || ch.slug === currentSlug
                     ? 'border-jade/40 bg-jade/10 text-parchment'
-                    : 'border-transparent text-mist hover:border-white/10 hover:bg-white/[0.04] hover:text-parchment'
+                    : 'border-transparent text-mist hover:border-slate-300/40 hover:bg-white/80 hover:text-ink'
                 }`
               }
             >
@@ -64,7 +64,7 @@ export function PortfolioTocAside({ currentSlug }) {
 export function PortfolioMobileToc({ currentSlug }) {
   return (
     <div
-      className="mb-6 flex gap-2 overflow-x-auto border-b border-white/10 pb-3 lg:hidden"
+      className="mb-6 flex gap-2 overflow-x-auto border-b border-slate-300/40 pb-3 lg:hidden"
       data-lenis-prevent-touch
       aria-label="Главы портфолио"
     >
@@ -97,7 +97,7 @@ export function PortfolioChapterNav({ slug }) {
   const { prev, next } = getChapterNeighbors(slug);
   return (
     <nav
-      className="mt-10 flex flex-col gap-3 border-t border-white/10 pt-8 sm:flex-row sm:items-center sm:justify-between"
+      className="mt-10 flex flex-col gap-3 border-t border-slate-300/40 pt-8 sm:flex-row sm:items-center sm:justify-between"
       aria-label="Переход между главами"
     >
       {prev ? (

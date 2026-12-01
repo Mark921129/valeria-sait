@@ -61,26 +61,26 @@ function OverviewBody() {
       Портфолио ведётся с {portfolioMeta.portfolioSince}. {portfolioMeta.address}
     </p>
     <dl className="space-y-3 font-mono text-sm text-mist">
-      <div className="flex justify-between gap-4 border-b border-white/10 pb-3">
+      <div className="flex justify-between gap-4 border-b border-slate-300/40 pb-3">
         <dt>Предметы</dt>
         <dd className="text-parchment">Английский · 中文</dd>
       </div>
-      <div className="flex justify-between gap-4 border-b border-white/10 pb-3">
+      <div className="flex justify-between gap-4 border-b border-slate-300/40 pb-3">
         <dt>Школа</dt>
         <dd className="text-right text-parchment">МАОУ СОШ № 20</dd>
       </div>
-      <div className="flex justify-between gap-4 border-b border-white/10 pb-3">
+      <div className="flex justify-between gap-4 border-b border-slate-300/40 pb-3">
         <dt>Стаж</dt>
         <dd className="text-right text-parchment">
           с {careerSince} г. ({careerYears} {careerYears < 5 ? 'года' : 'лет'})
         </dd>
       </div>
-      <div className="flex justify-between gap-4 border-b border-white/10 pb-3">
+      <div className="flex justify-between gap-4 border-b border-slate-300/40 pb-3">
         <dt>Направления</dt>
         <dd className="max-w-xs text-right text-parchment">{workDirections.join(' · ')}</dd>
       </div>
       {educationProfile.map((ed) => (
-        <div key={ed.level} className="flex flex-col gap-1 border-b border-white/10 pb-3 sm:flex-row sm:justify-between">
+        <div key={ed.level} className="flex flex-col gap-1 border-b border-slate-300/40 pb-3 sm:flex-row sm:justify-between">
           <dt>{ed.level}</dt>
           <dd className="text-parchment sm:max-w-md sm:text-right">
             {ed.place}
@@ -89,9 +89,9 @@ function OverviewBody() {
         </div>
       ))}
     </dl>
-    <div className="mt-6 overflow-x-auto rounded-2xl border border-white/10">
+    <div className="mt-6 overflow-x-auto rounded-2xl border border-slate-300/40">
       <table className="w-full min-w-[28rem] text-left font-mono text-xs">
-        <thead className="border-b border-white/10 bg-white/[0.04] text-mist">
+        <thead className="border-b border-slate-300/40 bg-slate-50 text-mist">
           <tr>
             <th className="px-4 py-3 font-normal">Период</th>
             <th className="px-4 py-3 font-normal">Организация</th>
@@ -100,7 +100,7 @@ function OverviewBody() {
         </thead>
         <tbody className="text-parchment">
           {careerTimeline.map((row) => (
-            <tr key={row.org} className="border-b border-white/10 last:border-0">
+            <tr key={row.org} className="border-b border-slate-300/40 last:border-0">
               <td className="px-4 py-3 text-mist">
                 {row.from} — {row.to}
               </td>

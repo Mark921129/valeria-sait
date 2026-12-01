@@ -25,7 +25,7 @@ export function ContentModal({ open, onClose, content }) {
   return (
     <dialog
       ref={dialogRef}
-      className="fixed inset-0 z-[80] m-auto max-h-[min(90vh,680px)] w-[min(92vw,540px)] border border-white/15 bg-ink/95 p-0 text-parchment shadow-lift backdrop:bg-black/60 backdrop:backdrop-blur-md open:flex open:flex-col"
+      className="fixed inset-0 z-[80] m-auto max-h-[min(90vh,680px)] w-[min(92vw,540px)] border border-slate-300/50 bg-white/96 p-0 text-parchment shadow-lift backdrop:bg-slate-900/40 backdrop:backdrop-blur-md open:flex open:flex-col"
       onClose={onClose}
     >
       <form method="dialog" className="absolute right-4 top-4 z-10">

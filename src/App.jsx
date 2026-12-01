@@ -69,7 +69,7 @@ function AppShell() {
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
 
-      <footer className="border-t border-white/10 py-6">
+      <footer className="border-t border-slate-300/45 bg-white/50 py-6 backdrop-blur-sm">
         <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 text-sm text-mist md:flex-row md:justify-between md:px-8">
           <p>Дубровина Валерия Вячеславовна · Учитель EN · 中文 · МАОУ СОШ № 20</p>
           <p className="font-mono text-xs">
