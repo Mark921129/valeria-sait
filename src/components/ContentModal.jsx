@@ -1,9 +1,11 @@
 import { useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, X } from 'lucide-react';
 import { scrollApi } from '../lib/scrollApi';
 
 export function ContentModal({ open, onClose, content }) {
+  const navigate = useNavigate();
   const dialogRef = useRef(null);
 
   useEffect(() => {
@@ -73,7 +75,12 @@ export function ContentModal({ open, onClose, content }) {
             <a
               className="btn-ghost inline-flex"
               href={content.secondaryHref}
-              onClick={(e) => { e.preventDefault(); goHash(content.secondaryHref); }}
+              onClick={(e) => {
+                e.preventDefault();
+                onClose();
+                if (content.secondaryRoute) navigate(content.secondaryHref);
+                else goHash(content.secondaryHref);
+              }}
             >
               {content.secondaryCta || 'Смотреть в портфолио'}
             </a>

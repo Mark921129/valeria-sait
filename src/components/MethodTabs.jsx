@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { methodTabs } from '../data/content';
@@ -101,9 +102,9 @@ export function MethodTabs({ embedded = false }) {
                   </li>
                 ))}
               </ul>
-              <a className="doc-chip mt-6" href="#portfolio-docs">
+              <Link className="doc-chip mt-6" to="/portfolio/copies">
                 Все файлы в материалах →
-              </a>
+              </Link>
             </div>
           )}
         </motion.div>

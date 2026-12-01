@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
-import { usePortfolioPanel } from '../context/PortfolioPanel';
+import { useNavigate } from 'react-router-dom';
 import { skillTopics } from '../data/content';
 import { scrollApi } from '../lib/scrollApi';
 import { HorizontalScroll } from './HorizontalScroll';
@@ -23,7 +23,7 @@ const activeStyles = {
 };
 
 export function SkillChips() {
-  const { openPortfolio } = usePortfolioPanel();
+  const navigate = useNavigate();
   const [activeId, setActiveId] = useState(null);
   const active = skillTopics.find((t) => t.id === activeId);
 
@@ -31,15 +31,16 @@ export function SkillChips() {
     setActiveId((prev) => (prev === id ? null : id));
   }, []);
 
-  const onLinkClick = (e, href, external) => {
-    if (external || !href.startsWith('#')) return;
-    e.preventDefault();
-    const id = href.slice(1);
-    if (id.startsWith('portfolio')) {
-      openPortfolio(id === 'portfolio' ? undefined : id);
+  const onLinkClick = (e, href, external, route) => {
+    if (external) return;
+    if (route || href.startsWith('/portfolio')) {
+      e.preventDefault();
+      navigate(href);
       return;
     }
-    const el = document.getElementById(id);
+    if (!href.startsWith('#')) return;
+    e.preventDefault();
+    const el = document.getElementById(href.slice(1));
     if (!el) return;
     scrollApi.scrollTo(el);
   };
@@ -104,7 +105,7 @@ export function SkillChips() {
                       target={link.external ? '_blank' : undefined}
                       rel={link.external ? 'noopener noreferrer' : undefined}
                       className="doc-chip shrink-0 snap-start gap-2"
-                      onClick={(e) => onLinkClick(e, link.href, link.external)}
+                      onClick={(e) => onLinkClick(e, link.href, link.external, link.route)}
                     >
                       {link.label}
                       {link.external && <ArrowUpRight size={14} />}

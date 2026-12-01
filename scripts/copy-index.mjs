@@ -13,4 +13,6 @@ if (!existsSync(from)) {
 }
 
 copyFileSync(from, to);
-console.log('Wrote dist/index.html from index.dev.html');
+const fallback = join(dist, '404.html');
+copyFileSync(to, fallback);
+console.log('Wrote dist/index.html and dist/404.html from index.dev.html');

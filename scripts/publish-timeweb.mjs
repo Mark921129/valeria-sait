@@ -23,6 +23,9 @@ if (!existsSync(builtHtml)) {
   process.exit(1);
 }
 cpSync(builtHtml, join(root, 'index.html'));
+if (existsSync(join(dist, '404.html'))) {
+  cpSync(join(dist, '404.html'), join(root, '404.html'));
+}
 rmSync(join(root, 'assets'), { recursive: true, force: true });
 cpSync(join(dist, 'assets'), join(root, 'assets'), { recursive: true });
 

@@ -40,17 +40,71 @@ export const careerTimeline = [
   },
 ];
 
-/** Главы единого раздела «Портфолио» (как на Netfolio) */
+/** Главы портфолио — отдельные страницы /portfolio/:slug */
 export const portfolioChapters = [
-  { id: 'portfolio-overview', label: 'Общие сведения' },
-  { id: 'portfolio-certs', label: 'Сертификаты' },
-  { id: 'portfolio-pubs', label: 'Публикации' },
-  { id: 'portfolio-pedagogy', label: 'Педагогическая работа' },
-  { id: 'portfolio-extra', label: 'Внеурочка' },
-  { id: 'portfolio-method', label: 'Методика' },
-  { id: 'portfolio-classroom', label: 'Мат. база' },
-  { id: 'portfolio-dpo', label: 'ДПО' },
-  { id: 'portfolio-copies', label: 'Копии документов' },
+  {
+    slug: 'overview',
+    id: 'portfolio-overview',
+    label: 'Общие сведения',
+    title: '1. Общие сведения',
+    lead: null,
+  },
+  {
+    slug: 'certs',
+    id: 'portfolio-certs',
+    label: 'Сертификаты',
+    title: '2. Мои сертификаты',
+    lead: 'Сканы и PDF — нажмите для увеличения.',
+  },
+  {
+    slug: 'pubs',
+    id: 'portfolio-pubs',
+    label: 'Публикации',
+    title: '3. Публикации',
+    lead: null,
+  },
+  {
+    slug: 'pedagogy',
+    id: 'portfolio-pedagogy',
+    label: 'Педагогическая работа',
+    title: '4. Педагогическая деятельность',
+    lead: 'Проекты, СТиЭМ, здоровьесбережение.',
+  },
+  {
+    slug: 'extra',
+    id: 'portfolio-extra',
+    label: 'Внеурочка',
+    title: '5. Внеурочная и воспитательная работа',
+    lead: null,
+  },
+  {
+    slug: 'method',
+    id: 'portfolio-method',
+    label: 'Методика',
+    title: '6. Методическая деятельность',
+    lead: null,
+  },
+  {
+    slug: 'classroom',
+    id: 'portfolio-classroom',
+    label: 'Мат. база',
+    title: '7. Материальная база',
+    lead: 'Фото кабинета и уроков.',
+  },
+  {
+    slug: 'dpo',
+    id: 'portfolio-dpo',
+    label: 'ДПО',
+    title: '8. Дополнительное профессиональное образование',
+    lead: null,
+  },
+  {
+    slug: 'copies',
+    id: 'portfolio-copies',
+    label: 'Копии документов',
+    title: '9. Копии документов',
+    lead: 'Полный список файлов для скачивания.',
+  },
 ];
 
 /** Что ещё нужно от педагога для полноты, как на Netfolio */
@@ -310,10 +364,10 @@ export const teacherCertGallery = galleryItems.filter((i) => i.layout === 'portr
 export const classroomGallery = galleryItems.filter((i) => i.layout !== 'portrait');
 
 export const nav = [
-  { id: 'portrait', label: 'Обо мне' },
-  { id: 'portfolio', label: 'Портфолио' },
-  { id: 'students', label: 'Ученики' },
-  { id: 'contact', label: 'Контакты' },
+  { id: 'portrait', label: 'Обо мне', homeHash: '#portrait' },
+  { id: 'portfolio', label: 'Портфолио', path: '/portfolio' },
+  { id: 'students', label: 'Ученики', homeHash: '#students' },
+  { id: 'contact', label: 'Контакты', homeHash: '#contact' },
 ];
 
 export const skillTopics = [
@@ -329,7 +383,7 @@ export const skillTopics = [
       'Дифференциация: олимпиадный трек и пошаговые опоры в одном классе.',
       'Методическая тема портфолио — цифровые средства формирования коммуникативной компетенции.',
     ],
-    links: [{ label: 'Методика в портфолио', href: '#portfolio-method' }],
+    links: [{ label: 'Методика в портфолио', href: '/portfolio/method', route: true }],
   },
   {
     id: 'communicative',
@@ -345,7 +399,7 @@ export const skillTopics = [
     ],
     links: [
       { label: 'Работы учеников', href: '#students' },
-      { label: 'Фото с уроков', href: '#portfolio-classroom' },
+      { label: 'Фото с уроков', href: '/portfolio/classroom', route: true },
     ],
   },
   {
@@ -361,7 +415,7 @@ export const skillTopics = [
       'Участие в МО по цифровым инструментам на уроке иностранного языка (2023–2024).',
     ],
     links: [
-      { label: 'Галерея', href: '#portfolio-classroom' },
+      { label: 'Галерея', href: '/portfolio/classroom', route: true },
       { label: 'Сертификат Pro-функциональность', href: `${base}assets/uploads/dubrovina-portfolio.pdf`, external: true },
     ],
   },
@@ -379,7 +433,7 @@ export const skillTopics = [
     links: [
       { label: 'Тест Spotlight 4', href: infourokMaterials[0].url, external: true },
       { label: 'Презентация Was/Were', href: infourokMaterials[1].url, external: true },
-      { label: 'Скан свидетельств', href: '#portfolio-method' },
+      { label: 'Скан свидетельств', href: '/portfolio/method', route: true },
     ],
   },
   {
@@ -397,7 +451,7 @@ export const skillTopics = [
     links: [
       { label: 'Свидетельство Spotlight 4', href: `${base}assets/uploads/cert-infourok-spotlight4-test.jpg`, external: true },
       { label: 'Свидетельство Spotlight 5', href: `${base}assets/uploads/cert-infourok-spotlight5-was-were.jpg`, external: true },
-      { label: 'Фото: Spotlight 5 · 6А', href: '#portfolio-classroom' },
+      { label: 'Фото: Spotlight 5 · 6А', href: '/portfolio/classroom', route: true },
     ],
   },
 ];
@@ -507,7 +561,8 @@ export const projectModals = {
       'Цифровые викторины (Wordwall, Quizlet) для закрепления материала.',
       'Итог — выставка работ и фотоотчёт (см. галерею портфолио).',
     ],
-    secondaryHref: '#portfolio-classroom',
+    secondaryHref: '/portfolio/classroom',
+    secondaryRoute: true,
     secondaryCta: 'Фото и материалы',
   },
   stiem: {
@@ -523,7 +578,8 @@ export const projectModals = {
     href: `${base}assets/uploads/cert-stiem.pdf`,
     cta: 'Открыть сертификат СТиЭМ',
     external: true,
-    secondaryHref: '#portfolio-docs',
+    secondaryHref: '/portfolio/copies',
+    secondaryRoute: true,
     secondaryCta: 'Все документы',
   },
 };

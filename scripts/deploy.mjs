@@ -33,7 +33,7 @@ for (const file of ['index.html', 'site/index.html', 'site/index.dev.html']) {
 }
 
 console.log('\n3/4 Git commit');
-run('git add index.html assets site .timeweb-static src package.json scripts/deploy.mjs');
+run('git add index.html 404.html assets site .timeweb-static src package.json scripts/deploy.mjs scripts/copy-index.mjs scripts/publish-timeweb.mjs');
 
 try {
   run('git diff --staged --quiet');

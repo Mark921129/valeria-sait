@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Briefcase, ChevronDown, GraduationCap, Home, LayoutGrid, Users } from 'lucide-react';
 import { nav } from '../data/content';
@@ -13,12 +14,13 @@ const navIcons = {
 
 const navHints = {
   portrait: 'Фото и кратко о педагоге',
-  portfolio: 'Раскрыть на этой странице',
+  portfolio: 'Оглавление и разделы',
   students: 'Грамоты, дипломы, баллы',
   contact: 'Почта и адрес',
 };
 
 export function Header({ progress, activeSection }) {
+  const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const menuRef = useRef(null);
@@ -69,7 +71,7 @@ export function Header({ progress, activeSection }) {
         aria-hidden
       />
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5 md:px-8">
-        <a href="#top" className="group flex shrink-0 items-center gap-3">
+        <Link to="/" className="group flex shrink-0 items-center gap-3">
           <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-jade/45 bg-gradient-to-br from-plum/35 to-vermilion/25 font-display text-lg text-gold shadow-[0_0_20px_rgba(0,245,212,0.25)] transition group-hover:border-sky/60">
             瓦
           </span>
@@ -77,7 +79,7 @@ export function Header({ progress, activeSection }) {
             <span className="block font-display text-lg font-semibold tracking-tight">Валерия</span>
             <span className="block font-mono text-[0.65rem] uppercase tracking-[0.18em] text-mist">EN · 中文</span>
           </span>
-        </a>
+        </Link>
 
         <div className="relative min-w-0 flex-1 max-w-md" ref={menuRef}>
           <button
@@ -121,6 +123,29 @@ export function Header({ progress, activeSection }) {
                     const Icon = navIcons[item.id] || LayoutGrid;
                     const on =
                       activeSection === item.id || (item.id === 'portrait' && activeSection === 'top');
+                    const linkClass = `group flex items-center gap-3 rounded-xl px-3 py-3 transition ${
+                      on ? 'bg-jade/15 text-parchment' : 'hover:bg-white/[0.06]'
+                    }`;
+                    const inner = (
+                      <>
+                        <span
+                          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${
+                            on ? 'border-jade/40 bg-jade/10 text-jade' : 'border-white/10 bg-white/5 text-mist group-hover:text-parchment'
+                          }`}
+                        >
+                          <Icon size={18} strokeWidth={1.5} />
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block font-display text-base leading-tight">{item.label}</span>
+                          <span className="block truncate font-mono text-[0.62rem] text-mist">
+                            {navHints[item.id]}
+                          </span>
+                        </span>
+                        {on && (
+                          <span className="h-2 w-2 shrink-0 rounded-full bg-gold shadow-[0_0_12px_rgba(201,162,39,0.8)]" />
+                        )}
+                      </>
+                    );
                     return (
                       <motion.li
                         key={item.id}
@@ -128,32 +153,22 @@ export function Header({ progress, activeSection }) {
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: i * 0.03 }}
                       >
-                        <a
-                          href={`#${item.id}`}
-                          role="option"
-                          aria-selected={on}
-                          onClick={() => setMenuOpen(false)}
-                          className={`group flex items-center gap-3 rounded-xl px-3 py-3 transition ${
-                            on ? 'bg-jade/15 text-parchment' : 'hover:bg-white/[0.06]'
-                          }`}
-                        >
-                          <span
-                            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${
-                              on ? 'border-jade/40 bg-jade/10 text-jade' : 'border-white/10 bg-white/5 text-mist group-hover:text-parchment'
-                            }`}
+                        {item.path ? (
+                          <Link to={item.path} role="option" aria-selected={on} onClick={() => setMenuOpen(false)} className={linkClass}>
+                            {inner}
+                          </Link>
+                        ) : (
+                          <Link
+                            to={{ pathname: '/', hash: item.homeHash }}
+                            role="option"
+                            aria-selected={on}
+                            onClick={() => setMenuOpen(false)}
+                            className={linkClass}
+                            state={{ from: location.pathname }}
                           >
-                            <Icon size={18} strokeWidth={1.5} />
-                          </span>
-                          <span className="min-w-0 flex-1">
-                            <span className="block font-display text-base leading-tight">{item.label}</span>
-                            <span className="block truncate font-mono text-[0.62rem] text-mist">
-                              {navHints[item.id]}
-                            </span>
-                          </span>
-                          {on && (
-                            <span className="h-2 w-2 shrink-0 rounded-full bg-gold shadow-[0_0_12px_rgba(201,162,39,0.8)]" />
-                          )}
-                        </a>
+                            {inner}
+                          </Link>
+                        )}
                       </motion.li>
                     );
                   })}
