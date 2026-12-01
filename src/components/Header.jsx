@@ -1,42 +1,21 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import {
-  BookOpen,
-  Camera,
-  ChevronDown,
-  FileText,
-  GraduationCap,
-  Home,
-  LayoutGrid,
-  Heart,
-  Sparkles,
-  Users,
-} from 'lucide-react';
+import { Briefcase, ChevronDown, GraduationCap, Home, LayoutGrid, Users } from 'lucide-react';
 import { nav } from '../data/content';
 import { lockPageScroll } from '../lib/scrollLock';
 
 const navIcons = {
   portrait: Home,
-  method: BookOpen,
-  publications: FileText,
-  projects: Sparkles,
-  gallery: Camera,
-  upbringing: Heart,
+  portfolio: Briefcase,
   students: Users,
-  docs: LayoutGrid,
   contact: GraduationCap,
 };
 
 const navHints = {
-  portrait: 'ФИО, стаж, подход',
-  method: 'МО, Инфоурок, открытые уроки',
-  publications: 'Вестник науки',
-  projects: 'Language Bridge, СТиЭМ',
-  gallery: 'Фото, кабинет, сертификаты',
-  upbringing: 'Класс, внеурочка',
-  students: 'Работы и баллы',
-  docs: 'PDF и сканы',
-  contact: 'Почта и связь',
+  portrait: 'Фото и кратко о педагоге',
+  portfolio: 'Все главы в одном разделе',
+  students: 'Грамоты, дипломы, баллы',
+  contact: 'Почта и дополнения',
 };
 
 export function Header({ progress, activeSection }) {

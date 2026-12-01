@@ -40,16 +40,17 @@ export const careerTimeline = [
   },
 ];
 
-export const portfolioSections = [
-  { label: 'Общие сведения', href: '#portrait' },
-  { label: 'Мои сертификаты', href: '#docs' },
-  { label: 'Публикации', href: '#publications' },
-  { label: 'Педагогическая деятельность', href: '#portrait' },
-  { label: 'Внеурочная деятельность', href: '#upbringing' },
-  { label: 'Методическая деятельность', href: '#method' },
-  { label: 'Материальная база', href: '#gallery' },
-  { label: 'Доп. проф. образование', href: '#method' },
-  { label: 'Копии документов', href: '#docs' },
+/** Главы единого раздела «Портфолио» (как на Netfolio) */
+export const portfolioChapters = [
+  { id: 'portfolio-overview', label: 'Общие сведения' },
+  { id: 'portfolio-certs', label: 'Сертификаты' },
+  { id: 'portfolio-pubs', label: 'Публикации' },
+  { id: 'portfolio-pedagogy', label: 'Педагогическая работа' },
+  { id: 'portfolio-extra', label: 'Внеурочка' },
+  { id: 'portfolio-method', label: 'Методика' },
+  { id: 'portfolio-classroom', label: 'Мат. база' },
+  { id: 'portfolio-dpo', label: 'ДПО' },
+  { id: 'portfolio-copies', label: 'Копии документов' },
 ];
 
 /** Что ещё нужно от педагога для полноты, как на Netfolio */
@@ -305,15 +306,13 @@ export const documents = [
   { title: 'Сертификат куратора', topic: 'Проекты', href: `${base}assets/uploads/cert-curator.jpg`, format: 'JPG' },
 ];
 
+export const teacherCertGallery = galleryItems.filter((i) => i.layout === 'portrait');
+export const classroomGallery = galleryItems.filter((i) => i.layout !== 'portrait');
+
 export const nav = [
   { id: 'portrait', label: 'Обо мне' },
-  { id: 'method', label: 'Методика' },
-  { id: 'publications', label: 'Публикации' },
-  { id: 'projects', label: 'Проекты' },
-  { id: 'gallery', label: 'Фото' },
-  { id: 'upbringing', label: 'Воспитание' },
+  { id: 'portfolio', label: 'Портфолио' },
   { id: 'students', label: 'Ученики' },
-  { id: 'docs', label: 'Материалы' },
   { id: 'contact', label: 'Контакты' },
 ];
 
@@ -330,7 +329,7 @@ export const skillTopics = [
       'Дифференциация: олимпиадный трек и пошаговые опоры в одном классе.',
       'Методическая тема портфолио — цифровые средства формирования коммуникативной компетенции.',
     ],
-    links: [{ label: 'Раздел «Методика»', href: '#method' }],
+    links: [{ label: 'Методика в портфолио', href: '#portfolio-method' }],
   },
   {
     id: 'communicative',
@@ -346,7 +345,7 @@ export const skillTopics = [
     ],
     links: [
       { label: 'Работы учеников', href: '#students' },
-      { label: 'Фото с уроков', href: '#gallery' },
+      { label: 'Фото с уроков', href: '#portfolio-classroom' },
     ],
   },
   {
@@ -362,7 +361,7 @@ export const skillTopics = [
       'Участие в МО по цифровым инструментам на уроке иностранного языка (2023–2024).',
     ],
     links: [
-      { label: 'Галерея', href: '#gallery' },
+      { label: 'Галерея', href: '#portfolio-classroom' },
       { label: 'Сертификат Pro-функциональность', href: `${base}assets/uploads/dubrovina-portfolio.pdf`, external: true },
     ],
   },
@@ -380,7 +379,7 @@ export const skillTopics = [
     links: [
       { label: 'Тест Spotlight 4', href: infourokMaterials[0].url, external: true },
       { label: 'Презентация Was/Were', href: infourokMaterials[1].url, external: true },
-      { label: 'Скан свидетельств', href: '#method' },
+      { label: 'Скан свидетельств', href: '#portfolio-method' },
     ],
   },
   {
@@ -398,7 +397,7 @@ export const skillTopics = [
     links: [
       { label: 'Свидетельство Spotlight 4', href: `${base}assets/uploads/cert-infourok-spotlight4-test.jpg`, external: true },
       { label: 'Свидетельство Spotlight 5', href: `${base}assets/uploads/cert-infourok-spotlight5-was-were.jpg`, external: true },
-      { label: 'Фото: Spotlight 5 · 6А', href: '#gallery' },
+      { label: 'Фото: Spotlight 5 · 6А', href: '#portfolio-classroom' },
     ],
   },
 ];
@@ -508,7 +507,7 @@ export const projectModals = {
       'Цифровые викторины (Wordwall, Quizlet) для закрепления материала.',
       'Итог — выставка работ и фотоотчёт (см. галерею портфолио).',
     ],
-    secondaryHref: '#gallery',
+    secondaryHref: '#portfolio-classroom',
     secondaryCta: 'Фото и материалы',
   },
   stiem: {
@@ -524,7 +523,7 @@ export const projectModals = {
     href: `${base}assets/uploads/cert-stiem.pdf`,
     cta: 'Открыть сертификат СТиЭМ',
     external: true,
-    secondaryHref: '#docs',
+    secondaryHref: '#portfolio-docs',
     secondaryCta: 'Все документы',
   },
 };

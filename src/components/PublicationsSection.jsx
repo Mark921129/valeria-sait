@@ -2,17 +2,21 @@ import { ArrowUpRight, FileText } from 'lucide-react';
 import { publications } from '../data/content';
 import { Reveal } from './Reveal';
 
-export function PublicationsSection() {
-  return (
-    <section id="publications" className="border-t border-white/10 py-20">
-      <div className="mx-auto max-w-6xl px-5 md:px-8">
+export function PublicationsSection({ embedded = false }) {
+  const inner = (
+    <>
+      {!embedded && (
         <Reveal>
           <p className="eyebrow">Научная деятельность</p>
           <h2 className="mt-2 font-display text-4xl font-semibold">Публикации в «Вестник науки»</h2>
           <p className="mt-4 max-w-2xl text-mist">Автор: Дубровина В.В. · МАОУ СОШ № 20, г. Южно-Сахалинск.</p>
         </Reveal>
+      )}
+      {embedded && (
+        <p className="mb-6 text-sm text-mist">Автор: Дубровина В.В. · МАОУ СОШ № 20</p>
+      )}
 
-        <div className="mt-12 space-y-6">
+      <div className={embedded ? 'space-y-6' : 'mt-12 space-y-6'}>
           {publications.map((pub, i) => (
             <Reveal key={pub.title} delay={i * 0.08}>
               <article className="glass-panel p-8">
@@ -37,7 +41,14 @@ export function PublicationsSection() {
             </Reveal>
           ))}
         </div>
-      </div>
+    </>
+  );
+
+  if (embedded) return inner;
+
+  return (
+    <section id="publications" className="border-t border-white/10 py-20">
+      <div className="mx-auto max-w-6xl px-5 md:px-8">{inner}</div>
     </section>
   );
 }

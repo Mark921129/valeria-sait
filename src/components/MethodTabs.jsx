@@ -101,7 +101,7 @@ export function MethodTabs() {
                   </li>
                 ))}
               </ul>
-              <a className="doc-chip mt-6" href="#docs">
+              <a className="doc-chip mt-6" href="#portfolio-docs">
                 Все файлы в материалах →
               </a>
             </div>
