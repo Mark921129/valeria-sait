@@ -25,13 +25,13 @@ export function ContentModal({ open, onClose, content }) {
   return (
     <dialog
       ref={dialogRef}
-      className="fixed inset-0 z-[80] m-auto max-h-[min(90vh,680px)] w-[min(92vw,540px)] border border-slate-300/50 bg-white/96 p-0 text-parchment shadow-lift backdrop:bg-slate-900/40 backdrop:backdrop-blur-md open:flex open:flex-col"
+      className="surface-card fixed inset-0 z-[80] m-auto max-h-[min(90vh,680px)] w-[min(92vw,540px)] p-0 text-parchment shadow-lift backdrop:bg-slate-900/40 backdrop:backdrop-blur-md open:flex open:flex-col"
       onClose={onClose}
     >
       <form method="dialog" className="absolute right-4 top-4 z-10">
         <button
           type="submit"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 transition hover:border-jade/40"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-400/45 bg-surface-muted/50 transition hover:border-jade/40"
           aria-label="Закрыть"
         >
           <X size={18} />

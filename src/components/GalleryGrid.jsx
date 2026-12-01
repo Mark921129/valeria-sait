@@ -67,7 +67,7 @@ export function GalleryGrid({ items, columns = 'grid-cols-2 lg:grid-cols-3' }) {
               <X size={20} />
             </button>
             <motion.div
-              className="max-h-[90vh] max-w-5xl overflow-auto overscroll-contain rounded-2xl border border-slate-300/50 bg-white shadow-lift"
+              className="surface-card max-h-[90vh] max-w-5xl overflow-auto overscroll-contain shadow-lift"
               data-lenis-prevent
               data-lenis-prevent-touch
               style={{ WebkitOverflowScrolling: 'touch' }}

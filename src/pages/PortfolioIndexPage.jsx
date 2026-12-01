@@ -12,10 +12,7 @@ export function PortfolioIndexPage() {
         <PortfolioBreadcrumb />
         <Reveal className="mt-6">
           <p className="eyebrow">Портфолио педагога</p>
-          <h1 className="mt-1 font-display text-3xl font-semibold md:text-4xl">Оглавление</h1>
-          <p className="mt-2 max-w-xl text-sm text-mist">
-            Каждый раздел — отдельная страница. Внутри есть оглавление, «Назад» и переход к следующей главе.
-          </p>
+          <h1 className="mt-1 font-display text-3xl font-semibold md:text-4xl">Разделы</h1>
         </Reveal>
 
         <ul className="mt-8 grid gap-3 sm:grid-cols-2">
@@ -24,7 +21,7 @@ export function PortfolioIndexPage() {
               <li>
                 <Link
                   to={portfolioChapterPath(ch.slug)}
-                  className="group flex items-center justify-between gap-3 rounded-2xl border border-slate-300/45 bg-white/80 px-5 py-4 transition hover:border-jade/40 hover:bg-white shadow-sm"
+                  className="group surface-card flex items-center justify-between gap-3 px-5 py-4 transition hover:border-jade/45"
                 >
                   <span>
                     <span className="font-display text-lg text-parchment group-hover:text-jade">{ch.title}</span>

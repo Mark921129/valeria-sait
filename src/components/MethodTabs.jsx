@@ -24,7 +24,7 @@ export function MethodTabs({ embedded = false }) {
               className={`shrink-0 snap-start rounded-full border px-4 py-2 font-mono text-[0.68rem] uppercase tracking-wider transition ${
                 active === tab.id
                   ? 'border-jade/50 bg-jade/15 text-parchment'
-                  : 'border-white/15 bg-white/5 text-mist hover:border-white/25'
+                  : 'border-slate-400/45 bg-surface/80 text-mist hover:border-jade/40'
               }`}
             >
               {tab.label}
@@ -67,7 +67,7 @@ export function MethodTabs({ embedded = false }) {
                         href={card.scan}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mb-4 -mx-2 -mt-2 block overflow-hidden rounded-xl border border-white/10"
+                        className="mb-4 -mx-2 -mt-2 block overflow-hidden rounded-xl border border-slate-400/40"
                       >
                         <img src={card.scan} alt="" className="h-36 w-full object-cover object-top" loading="lazy" />
                       </a>

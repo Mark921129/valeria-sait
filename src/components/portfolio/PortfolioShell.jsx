@@ -13,13 +13,13 @@ export function PortfolioBreadcrumb({ currentLabel }) {
       <Link to="/" className="transition hover:text-jade">
         Главная
       </Link>
-      <span className="text-white/25">/</span>
+      <span className="text-slate-400">/</span>
       <Link to={PORTFOLIO_INDEX} className="transition hover:text-jade">
         Портфолио
       </Link>
       {currentLabel && (
         <>
-          <span className="text-white/25">/</span>
+          <span className="text-slate-400">/</span>
           <span className="text-parchment">{currentLabel}</span>
         </>
       )}
@@ -30,7 +30,7 @@ export function PortfolioBreadcrumb({ currentLabel }) {
 export function PortfolioTocAside({ currentSlug }) {
   return (
     <aside className="hidden lg:block">
-      <p className="eyebrow mb-3">Оглавление</p>
+      <p className="eyebrow mb-3">Разделы</p>
       <ul className="space-y-1">
         {portfolioChapters.map((ch) => (
           <li key={ch.slug}>
@@ -39,8 +39,8 @@ export function PortfolioTocAside({ currentSlug }) {
               className={({ isActive }) =>
                 `block rounded-xl border px-3 py-2 text-sm transition ${
                   isActive || ch.slug === currentSlug
-                    ? 'border-jade/40 bg-jade/10 text-parchment'
-                    : 'border-transparent text-mist hover:border-slate-300/40 hover:bg-white/80 hover:text-ink'
+                    ? 'border-jade/45 bg-jade/12 text-parchment'
+                    : 'border-transparent text-mist hover:border-slate-400/45 hover:bg-surface/90 hover:text-ink'
                 }`
               }
             >
@@ -70,9 +70,9 @@ export function PortfolioMobileToc({ currentSlug }) {
     >
       <Link
         to={PORTFOLIO_INDEX}
-        className="shrink-0 rounded-full border border-white/15 px-3 py-1.5 font-mono text-[0.65rem] text-mist"
+        className="shrink-0 rounded-full border border-slate-400/45 bg-surface/80 px-3 py-1.5 font-mono text-[0.65rem] text-mist"
       >
-        Оглавление
+        Все разделы
       </Link>
       {portfolioChapters.map((ch) => (
         <NavLink
@@ -82,7 +82,7 @@ export function PortfolioMobileToc({ currentSlug }) {
             `shrink-0 rounded-full border px-3 py-1.5 font-mono text-[0.65rem] transition ${
               isActive || ch.slug === currentSlug
                 ? 'border-jade/45 bg-jade/10 text-parchment'
-                : 'border-white/15 text-mist hover:border-jade/35'
+                : 'border-slate-400/40 bg-surface/70 text-mist hover:border-jade/40'
             }`
           }
         >
@@ -111,11 +111,11 @@ export function PortfolioChapterNav({ slug }) {
       ) : (
         <Link to={PORTFOLIO_INDEX} className="btn-ghost inline-flex items-center gap-2 text-sm !py-2 !px-4">
           <ArrowLeft size={18} />
-          К оглавлению
+          Все разделы
         </Link>
       )}
       <Link to={PORTFOLIO_INDEX} className="btn-ghost text-center text-sm !py-2 !px-4 sm:order-none">
-        Оглавление
+        Список разделов
       </Link>
       {next ? (
         <Link

@@ -13,7 +13,9 @@ export default {
         coral: '#d9744a',
         sky: '#4a8cb8',
         plum: '#3d5a80',
-        glass: 'rgba(255, 255, 255, 0.82)',
+        glass: 'rgba(225, 234, 244, 0.94)',
+        surface: '#e2eaf3',
+        'surface-muted': '#d4dde8',
       },
       fontFamily: {
         display: ['var(--font-display)'],
@@ -24,8 +26,8 @@ export default {
         glass: '16px',
       },
       boxShadow: {
-        glass: '0 8px 28px rgba(61, 90, 128, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.8)',
-        lift: '0 16px 40px rgba(61, 90, 128, 0.16)',
+        glass: '0 10px 32px rgba(45, 70, 105, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.55)',
+        lift: '0 14px 36px rgba(45, 70, 105, 0.2)',
       },
     },
   },

@@ -47,7 +47,7 @@ export function PublicationsSection({ embedded = false }) {
   if (embedded) return inner;
 
   return (
-    <section id="publications" className="border-t border-white/10 py-20">
+    <section id="publications" className="border-t border-slate-400/40 py-20">
       <div className="mx-auto max-w-6xl px-5 md:px-8">{inner}</div>
     </section>
   );

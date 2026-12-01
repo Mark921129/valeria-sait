@@ -13,7 +13,7 @@ export function ScrollControls({ progress = 0 }) {
     >
       <button
         type="button"
-        className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-300/50 bg-white/88 text-ink shadow-glass backdrop-blur-glass transition hover:border-jade/45 hover:bg-white disabled:pointer-events-none disabled:opacity-35"
+        className="surface-card inline-flex h-11 w-11 items-center justify-center rounded-full text-ink transition hover:border-jade/45 disabled:pointer-events-none disabled:opacity-35"
         aria-label="В начало страницы"
         disabled={atTop}
         onClick={() => scrollApi.scrollToTop()}
@@ -22,7 +22,7 @@ export function ScrollControls({ progress = 0 }) {
       </button>
       <button
         type="button"
-        className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-300/50 bg-white/88 text-ink shadow-glass backdrop-blur-glass transition hover:border-jade/45 hover:bg-white disabled:pointer-events-none disabled:opacity-35"
+        className="surface-card inline-flex h-11 w-11 items-center justify-center rounded-full text-ink transition hover:border-jade/45 disabled:pointer-events-none disabled:opacity-35"
         aria-label="В конец страницы"
         disabled={atBottom}
         onClick={() => scrollApi.scrollToBottom()}

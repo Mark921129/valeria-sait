@@ -13,7 +13,7 @@ export function PortfolioMap() {
             <li>
               <a
                 href={item.href}
-                className="group flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm transition hover:border-jade/35 hover:bg-white/[0.06]"
+                className="group surface-card flex items-center justify-between gap-3 px-4 py-3 text-sm transition hover:border-jade/40"
               >
                 <span className="font-display text-parchment group-hover:text-jade">{item.label}</span>
                 <ArrowUpRight size={16} className="shrink-0 text-mist transition group-hover:text-gold" />
