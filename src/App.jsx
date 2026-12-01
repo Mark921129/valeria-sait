@@ -4,7 +4,6 @@ import { GraduationCap, Languages, Sparkles } from 'lucide-react';
 import {
   careerSince,
   careerYears,
-  contentNeeds,
   portfolioMeta,
   projectModals,
   studentAchievements,
@@ -204,33 +203,14 @@ export default function App() {
 
         <section id="contact" className="section-y border-t border-white/10 pb-14">
           <Reveal className="mx-auto max-w-6xl px-5 md:px-8">
-            <div className="glass-panel flex flex-col gap-6 p-6 md:flex-row md:items-start md:justify-between md:gap-8 md:p-8">
-              <div className="min-w-0 flex-1">
-                <h2 className="font-display text-3xl font-semibold">Связаться</h2>
-                <p className="mt-3 text-mist">Коллеги, родители, кураторы проектов.</p>
-                <p className="mt-3 font-mono text-xs text-mist">{portfolioMeta.address}</p>
-                <a href="mailto:lerka_gaidysh@list.ru" className="mt-4 inline-block font-mono text-jade hover:underline">
-                  lerka_gaidysh@list.ru
-                </a>
-                <OpenPortfolioButton className="btn-primary mt-5 inline-flex">Портфолио педагога</OpenPortfolioButton>
-              </div>
-              <motion.div
-                className="min-w-0 flex-1 border-t border-white/10 pt-8 md:border-l md:border-t-0 md:pl-10 md:pt-0"
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-              >
-                <p className="font-display text-lg font-semibold">Для полноты портфолио</p>
-                <p className="mt-2 text-sm text-mist">Пришлите материалы — внесём без смены оформления сайта.</p>
-                <ul className="mt-4 space-y-2 text-sm text-mist">
-                  {contentNeeds.map((item) => (
-                    <li key={item} className="flex gap-2">
-                      <span className="text-gold">·</span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
+            <div className="glass-panel p-6 md:p-8">
+              <h2 className="font-display text-3xl font-semibold">Связаться</h2>
+              <p className="mt-3 text-mist">Коллеги, родители, кураторы проектов.</p>
+              <p className="mt-3 font-mono text-xs text-mist">{portfolioMeta.address}</p>
+              <a href="mailto:lerka_gaidysh@list.ru" className="mt-4 inline-block font-mono text-jade hover:underline">
+                lerka_gaidysh@list.ru
+              </a>
+              <OpenPortfolioButton className="btn-primary mt-5 inline-flex">Портфолио педагога</OpenPortfolioButton>
             </div>
           </Reveal>
         </section>

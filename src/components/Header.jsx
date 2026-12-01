@@ -15,7 +15,7 @@ const navHints = {
   portrait: 'Фото и кратко о педагоге',
   portfolio: 'Раскрыть на этой странице',
   students: 'Грамоты, дипломы, баллы',
-  contact: 'Почта и дополнения',
+  contact: 'Почта и адрес',
 };
 
 export function Header({ progress, activeSection }) {
