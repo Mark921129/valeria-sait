@@ -13,9 +13,9 @@ export function MediaGallery() {
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <Reveal>
           <p className="eyebrow">Фото и материалы</p>
-          <h2 className="mt-2 font-display text-3xl font-semibold">Уроки, наставничество, сертификаты</h2>
+          <h2 className="mt-2 font-display text-3xl font-semibold">Материальная база и фото с уроков</h2>
           <p className="mt-3 max-w-2xl text-sm text-mist">
-            Компактная сетка: нажмите на карточку, чтобы открыть фото или PDF в полном размере.
+            Кабинет, интерактив, сертификаты педагога. Нажмите на карточку, чтобы открыть в полном размере.
           </p>
         </Reveal>
 

@@ -4,7 +4,12 @@ import { ArrowUpRight, GraduationCap, Heart, Languages, Sparkles } from 'lucide-
 import {
   careerSince,
   careerYears,
+  contentNeeds,
+  careerTimeline,
   documents,
+  educationProfile,
+  portfolioMeta,
+  workDirections,
   healthCards,
   methodTheme,
   projectModals,
@@ -20,6 +25,7 @@ import { PublicationsSection } from './components/PublicationsSection';
 import { ContentModal } from './components/ContentModal';
 import { Reveal } from './components/Reveal';
 import { ScrollControls } from './components/ScrollControls';
+import { PortfolioMap } from './components/PortfolioMap';
 import { SkillChips } from './components/SkillChips';
 import { StatCounter } from './components/StatCounter';
 import { useAnchorScroll } from './hooks/useAnchorScroll';
@@ -149,9 +155,16 @@ export default function App() {
               <p className="eyebrow">Обо мне</p>
               <h2 className="mt-2 font-display text-4xl font-semibold">Дубровина Валерия Вячеславовна</h2>
               <dl className="mt-8 space-y-4 font-mono text-sm text-mist">
+                <p className="mt-2 font-mono text-xs text-mist">
+                  Портфолио ведётся с {portfolioMeta.portfolioSince} · адрес: {portfolioMeta.address}
+                </p>
                 <div className="flex justify-between gap-4 border-b border-white/10 pb-3">
                   <dt>Предметы</dt>
                   <dd className="text-parchment">Английский · 中文</dd>
+                </div>
+                <div className="flex flex-col gap-1 border-b border-white/10 pb-3 sm:flex-row sm:justify-between">
+                  <dt>Направления</dt>
+                  <dd className="text-right text-parchment">{workDirections.join(' · ')}</dd>
                 </div>
                 <div className="flex justify-between gap-4 border-b border-white/10 pb-3">
                   <dt>Школа</dt>
@@ -163,18 +176,43 @@ export default function App() {
                     с {careerSince} г. ({careerYears} {careerYears < 5 ? 'года' : 'лет'})
                   </dd>
                 </div>
-                <div className="flex flex-col gap-2 border-b border-white/10 pb-3 sm:flex-row sm:justify-between sm:gap-4">
-                  <dt>Магистратура</dt>
-                  <dd className="text-parchment sm:max-w-[18rem] sm:text-right">
-                    Московский международный университет · «Государственное и муниципальное управление» (завершение обучения, защита ВКР —
-                    начало 2027&nbsp;г.)
-                  </dd>
-                </div>
+                {educationProfile.map((ed) => (
+                  <div key={ed.level} className="flex flex-col gap-2 border-b border-white/10 pb-3 sm:flex-row sm:justify-between sm:gap-4">
+                    <dt>{ed.level}</dt>
+                    <dd className="text-parchment sm:max-w-[20rem] sm:text-right">
+                      {ed.place}
+                      {ed.detail ? ` · ${ed.detail}` : ''}
+                    </dd>
+                  </div>
+                ))}
                 <div className="flex justify-between gap-4">
                   <dt>Начало карьеры</dt>
                   <dd className="text-right text-parchment">МБОУ «СОШ пгт. Южно-Курильск»</dd>
                 </div>
               </dl>
+              <div className="mt-8 overflow-x-auto rounded-2xl border border-white/10">
+                <table className="w-full min-w-[28rem] text-left font-mono text-xs">
+                  <thead className="border-b border-white/10 bg-white/[0.04] text-mist">
+                    <tr>
+                      <th className="px-4 py-3 font-normal">Период</th>
+                      <th className="px-4 py-3 font-normal">Место работы</th>
+                      <th className="px-4 py-3 font-normal">Предметы</th>
+                    </tr>
+                  </thead>
+                  <tbody className="text-parchment">
+                    {careerTimeline.map((row) => (
+                      <tr key={row.org} className="border-b border-white/10 last:border-0">
+                        <td className="px-4 py-3 text-mist">
+                          {row.from} — {row.to}
+                        </td>
+                        <td className="px-4 py-3">{row.org}</td>
+                        <td className="px-4 py-3">{row.subjects}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <PortfolioMap />
               <div className="glass-panel mt-8 p-6">
                 <h3 className="font-display text-lg">Методическая тема</h3>
                 <p className="mt-3 text-sm leading-relaxed text-mist">{methodTheme}</p>
@@ -394,6 +432,7 @@ export default function App() {
               <div>
                 <h2 className="font-display text-3xl font-semibold">Связаться</h2>
                 <p className="mt-3 text-mist">Коллеги, родители, кураторы проектов.</p>
+                <p className="mt-3 font-mono text-xs text-mist">{portfolioMeta.address}</p>
                 <a href="mailto:lerka_gaidysh@list.ru" className="mt-4 inline-block font-mono text-jade hover:underline">
                   lerka_gaidysh@list.ru
                 </a>
@@ -404,12 +443,39 @@ export default function App() {
             </div>
           </Reveal>
         </section>
+
+        <section id="needs" className="border-t border-white/10 bg-white/[0.02] py-16" aria-label="Дополнение портфолио">
+          <motion.div
+            className="mx-auto max-w-3xl px-5 md:px-8"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+          >
+            <p className="eyebrow">Для полноты</p>
+            <h2 className="mt-2 font-display text-2xl font-semibold">Что можно ещё добавить</h2>
+            <p className="mt-3 text-sm text-mist">
+              Сравнение с портфолио коллеги на Netfolio: пришлите материалы — внесём без смены оформления сайта.
+            </p>
+            <ul className="mt-6 space-y-2 text-sm text-mist">
+              {contentNeeds.map((item) => (
+                <li key={item} className="flex gap-2 border-b border-white/10 pb-2 last:border-0">
+                  <span className="text-gold">·</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+        </section>
       </main>
 
       <footer className="border-t border-white/10 py-10">
         <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 text-sm text-mist md:flex-row md:justify-between md:px-8">
           <p>Дубровина Валерия Вячеславовна · Учитель EN · 中文 · МАОУ СОШ № 20</p>
-          <p className="font-mono text-xs">© {new Date().getFullYear()}</p>
+          <p className="font-mono text-xs">
+            Портфолио с {portfolioMeta.portfolioSince} · обновлено{' '}
+            {new Date().toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric' })} · ©{' '}
+            {new Date().getFullYear()}
+          </p>
         </div>
       </footer>
 

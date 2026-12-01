@@ -4,6 +4,65 @@ const u = (name) => `${base}assets/uploads/${name}`;
 export const careerSince = 2022;
 export const careerYears = new Date().getFullYear() - careerSince;
 
+export const portfolioMeta = {
+  portfolioSince: '13.04.2024',
+  address: 'Российская Федерация, Сахалинская обл., г. Южно-Сахалинск',
+};
+
+export const workDirections = ['Среднее общее образование (5–9 классы)'];
+
+export const educationProfile = [
+  {
+    level: 'Магистратура (в процессе)',
+    place: 'Московский международный университет',
+    detail: 'Направление «Государственное и муниципальное управление», защита ВКР — начало 2027 г.',
+  },
+];
+
+/** @type {{ level: string, place: string, detail?: string, href?: string } | null} */
+export const bachelorEducation = null;
+
+/** @type {{ title: string, assigned: string, href?: string } | null} */
+export const qualificationCategory = null;
+
+export const careerTimeline = [
+  {
+    from: '08.2022',
+    to: 'наст. время',
+    org: 'МАОУ СОШ № 20, г. Южно-Сахалинск',
+    subjects: 'Английский язык · Китайский язык',
+  },
+  {
+    from: '—',
+    to: '07.2022',
+    org: 'МБОУ «СОШ пгт. Южно-Курильск»',
+    subjects: 'Иностранные языки',
+  },
+];
+
+export const portfolioSections = [
+  { label: 'Общие сведения', href: '#portrait' },
+  { label: 'Мои сертификаты', href: '#docs' },
+  { label: 'Публикации', href: '#publications' },
+  { label: 'Педагогическая деятельность', href: '#portrait' },
+  { label: 'Внеурочная деятельность', href: '#upbringing' },
+  { label: 'Методическая деятельность', href: '#method' },
+  { label: 'Материальная база', href: '#gallery' },
+  { label: 'Доп. проф. образование', href: '#method' },
+  { label: 'Копии документов', href: '#docs' },
+];
+
+/** Что ещё нужно от педагога для полноты, как на Netfolio */
+export const contentNeeds = [
+  'Дата рождения (общие сведения).',
+  'Бакалавриат: вуз, год окончания, скан диплома (PDF).',
+  'Квалификационная категория (если присвоена) и приказ/удостоверение.',
+  'Телефон для связи (в портфолио).',
+  'Фото материально-технической базы: кабинет, оборудование, СТЕМ/языковой уголок.',
+  'Описание внеурочных кружков: расписание, численность, фото с занятий.',
+  'Методическая деятельность: открытые уроки, курсовые, аттестационные листы (сканы).',
+];
+
 /** Работы, грамоты и дипломы учеников (не документы педагога). */
 export const studentAchievements = [
   { src: `${base}assets/uploads/student-an-valeria-85.jpg`, name: 'Ан Валерия', subtitle: 'Олимпиадная работа', score: 85 },
@@ -89,6 +148,13 @@ export const infourokMaterials = [
 
 export const galleryItems = [
   {
+    title: 'Сертификат — региональный конкурс «БлогLishPredlog-2026»',
+    tag: 'Сахалин · 2026',
+    href: u('cert-bloglishpredlog-2026.jpg'),
+    thumb: u('cert-bloglishpredlog-2026.jpg'),
+    layout: 'portrait',
+  },
+  {
     title: 'Благодарность — помощь в конкурсе «А ну-ка, девочки!» (6А)',
     tag: 'Классный руководитель',
     href: u('blagodarnost-anuka-6a-dubrovina-2026.jpg'),
@@ -163,6 +229,18 @@ export const documents = [
     format: 'PDF',
   },
   {
+    title: 'Сертификат — конкурс «БлогLishPredlog-2026» (Дубровина В.В.)',
+    topic: 'Конкурс · 2026',
+    href: u('cert-bloglishpredlog-2026.pdf'),
+    format: 'PDF',
+  },
+  {
+    title: 'Скан сертификата — «БлогLishPredlog-2026»',
+    topic: 'Конкурс',
+    href: u('cert-bloglishpredlog-2026.jpg'),
+    format: 'JPG',
+  },
+  {
     title: 'Благодарность — конкурс «А ну-ка, девочки!» (классный руководитель)',
     topic: 'Грамота',
     href: u('blagodarnost-anuka-6a-dubrovina-2026.jpg'),
@@ -233,6 +311,7 @@ export const nav = [
   { id: 'publications', label: 'Публикации' },
   { id: 'projects', label: 'Проекты' },
   { id: 'gallery', label: 'Фото' },
+  { id: 'upbringing', label: 'Воспитание' },
   { id: 'students', label: 'Ученики' },
   { id: 'docs', label: 'Материалы' },
   { id: 'contact', label: 'Контакты' },
@@ -377,6 +456,7 @@ export const methodTabs = [
       'Удостоверение о ПК «ОВЗ» — 36 ч., ИРО Сахалинской области (май 2026).',
       'Приказ о фестивале СТиЭМ — наставляемый педагог, презентация практики.',
       'Приказы № 127, 137, 585 — марафон открытых уроков, ШМО наставников, ГМО иностранного языка.',
+      'Сертификат регионального конкурса «БлогLishPredlog-2026» — галерея и материалы.',
       'Благодарность за работу классного руководителя — в «Материалах»; грамоты классов — в разделе «Ученики».',
     ],
   },
@@ -478,5 +558,5 @@ export const stats = [
   { value: 2, suffix: '', label: 'статьи в журнале «Вестник науки»' },
   { value: 2, suffix: '', label: 'разработки на Инфоурок (Spotlight)' },
   { value: 10, suffix: '', label: 'достижений учеников в галерее' },
-  { value: 8, suffix: '', label: 'документов педагога в материалах' },
+  { value: 9, suffix: '', label: 'документов педагога в материалах' },
 ];
