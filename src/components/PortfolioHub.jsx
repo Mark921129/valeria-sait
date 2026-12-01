@@ -1,3 +1,5 @@
+import { AnimatePresence, motion } from 'framer-motion';
+import { ChevronUp } from 'lucide-react';
 import {
   careerSince,
   careerYears,
@@ -15,6 +17,7 @@ import {
   upbringingTimeline,
   workDirections,
 } from '../data/content';
+import { usePortfolioPanel } from '../context/PortfolioPanel';
 import { DocumentList } from './DocumentList';
 import { GalleryGrid } from './GalleryGrid';
 import { MethodTabs } from './MethodTabs';
@@ -36,34 +39,57 @@ function Chapter({ id, title, lead, children }) {
 }
 
 export function PortfolioHub({ onOpenProject }) {
+  const { open, closePortfolio } = usePortfolioPanel();
+
   return (
-    <section id="portfolio" className="section-y border-t border-white/10 bg-white/[0.02]">
+    <section
+      id="portfolio"
+      className="border-t border-white/10 bg-white/[0.02]"
+      aria-expanded={open}
+      aria-label="Портфолио педагога"
+    >
       <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <Reveal>
-          <p className="eyebrow">Портфолио педагога</p>
-          <h2 className="mt-1 font-display text-3xl font-semibold md:text-4xl">Всё в одном месте</h2>
-          <p className="mt-2 max-w-2xl text-sm text-mist md:text-base">
-            Оглавление и главы на одной странице: сертификаты, методика и документы.
-          </p>
-        </Reveal>
-
-        <nav
-          className="sticky top-[4.5rem] z-20 mt-5 -mx-1 flex gap-1.5 overflow-x-auto border-b border-white/10 bg-ink/90 py-2 backdrop-blur-md"
-          aria-label="Главы портфолио"
-          data-lenis-prevent-touch
-        >
-          {portfolioChapters.map((ch) => (
-            <a
-              key={ch.id}
-              href={`#${ch.id}`}
-              className="shrink-0 rounded-full border border-white/15 px-3 py-1.5 font-mono text-[0.7rem] text-mist transition hover:border-jade/40 hover:text-jade"
+        <AnimatePresence initial={false}>
+          {open && (
+            <motion.div
+              key="portfolio-body"
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+              className="overflow-hidden"
             >
-              {ch.label}
-            </a>
-          ))}
-        </nav>
+              <div className="section-y !pt-8">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+                  <p className="eyebrow">Портфолио педагога</p>
+                  <button
+                    type="button"
+                    onClick={closePortfolio}
+                    className="btn-ghost gap-2 !py-2 !px-4 text-sm"
+                    aria-label="Свернуть портфолио"
+                  >
+                    <ChevronUp size={18} className="text-gold" />
+                    Свернуть
+                  </button>
+                </div>
 
-        <div className="mt-4 space-y-1">
+                <nav
+                  className="sticky top-16 z-20 -mx-1 flex gap-1.5 overflow-x-auto border-b border-white/10 bg-ink/90 py-2 backdrop-blur-md"
+                  aria-label="Главы портфолио"
+                  data-lenis-prevent-touch
+                >
+                  {portfolioChapters.map((ch) => (
+                    <a
+                      key={ch.id}
+                      href={`#${ch.id}`}
+                      className="shrink-0 rounded-full border border-white/15 px-3 py-1.5 font-mono text-[0.7rem] text-mist transition hover:border-jade/40 hover:text-jade"
+                    >
+                      {ch.label}
+                    </a>
+                  ))}
+                </nav>
+
+                <div className="mt-4 space-y-1">
           <Chapter id="portfolio-overview" title="1. Общие сведения" lead={`Портфолио ведётся с ${portfolioMeta.portfolioSince}. ${portfolioMeta.address}`}>
             <dl className="space-y-3 font-mono text-sm text-mist">
               <div className="flex justify-between gap-4 border-b border-white/10 pb-3">
@@ -190,7 +216,11 @@ export function PortfolioHub({ onOpenProject }) {
           <Chapter id="portfolio-copies" title="9. Копии документов" lead="Полный список файлов для скачивания.">
             <DocumentList items={documents} />
           </Chapter>
-        </div>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </section>
   );

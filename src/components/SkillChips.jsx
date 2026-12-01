@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
+import { usePortfolioPanel } from '../context/PortfolioPanel';
 import { skillTopics } from '../data/content';
 import { scrollApi } from '../lib/scrollApi';
 import { HorizontalScroll } from './HorizontalScroll';
@@ -22,6 +23,7 @@ const activeStyles = {
 };
 
 export function SkillChips() {
+  const { openPortfolio } = usePortfolioPanel();
   const [activeId, setActiveId] = useState(null);
   const active = skillTopics.find((t) => t.id === activeId);
 
@@ -32,7 +34,12 @@ export function SkillChips() {
   const onLinkClick = (e, href, external) => {
     if (external || !href.startsWith('#')) return;
     e.preventDefault();
-    const el = document.getElementById(href.slice(1));
+    const id = href.slice(1);
+    if (id.startsWith('portfolio')) {
+      openPortfolio(id === 'portfolio' ? undefined : id);
+      return;
+    }
+    const el = document.getElementById(id);
     if (!el) return;
     scrollApi.scrollTo(el);
   };

@@ -13,7 +13,7 @@ const navIcons = {
 
 const navHints = {
   portrait: 'Фото и кратко о педагоге',
-  portfolio: 'Все главы в одном разделе',
+  portfolio: 'Раскрыть на этой странице',
   students: 'Грамоты, дипломы, баллы',
   contact: 'Почта и дополнения',
 };

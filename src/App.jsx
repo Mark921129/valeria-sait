@@ -11,6 +11,7 @@ import {
 } from './data/content';
 import { Header } from './components/Header';
 import { ContentModal } from './components/ContentModal';
+import { OpenPortfolioButton } from './components/OpenPortfolioButton';
 import { PortfolioHub } from './components/PortfolioHub';
 import { Reveal } from './components/Reveal';
 import { ScrollControls } from './components/ScrollControls';
@@ -79,9 +80,7 @@ export default function App() {
                 МАОУ СОШ №&nbsp;20, г.&nbsp;Южно-Сахалинск. Учитель английского и китайского языков. В&nbsp;профессии с&nbsp;{careerSince}&nbsp;г.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <a className="btn-primary" href="#portfolio">
-                  Портфолио педагога
-                </a>
+                <OpenPortfolioButton>Портфолио педагога</OpenPortfolioButton>
                 <a className="btn-ghost" href="#students">
                   Достижения учеников
                 </a>
@@ -152,9 +151,7 @@ export default function App() {
                 {careerYears < 5 ? 'года' : 'лет'}). Портфолио ведётся с {portfolioMeta.portfolioSince}.
               </p>
               <p className="mt-3 font-mono text-xs text-mist">{portfolioMeta.address}</p>
-              <a className="btn-primary mt-5 inline-flex" href="#portfolio">
-                Открыть портфолио
-              </a>
+              <OpenPortfolioButton className="btn-primary mt-5 inline-flex">Открыть портфолио</OpenPortfolioButton>
             </Reveal>
           </div>
         </section>
@@ -215,9 +212,7 @@ export default function App() {
                 <a href="mailto:lerka_gaidysh@list.ru" className="mt-4 inline-block font-mono text-jade hover:underline">
                   lerka_gaidysh@list.ru
                 </a>
-                <a className="btn-primary mt-5 inline-flex" href="#portfolio">
-                  Портфолио педагога
-                </a>
+                <OpenPortfolioButton className="btn-primary mt-5 inline-flex">Портфолио педагога</OpenPortfolioButton>
               </div>
               <motion.div
                 className="min-w-0 flex-1 border-t border-white/10 pt-8 md:border-l md:border-t-0 md:pl-10 md:pt-0"
