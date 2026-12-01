@@ -22,8 +22,8 @@ export function StatCounter({ value, suffix = '', label }) {
   }, [inView, value]);
 
   return (
-    <div ref={ref} className="bento-cell text-center">
-      <p className="font-body text-4xl font-bold text-vermilion tabular-nums lining-nums">
+    <div ref={ref} className="bento-cell !min-h-0 py-4 text-center">
+      <p className="font-body text-3xl font-bold text-vermilion tabular-nums lining-nums md:text-4xl">
         {display}
         {suffix}
       </p>

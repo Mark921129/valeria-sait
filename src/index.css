@@ -23,7 +23,7 @@
   }
 
   html {
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: 4.75rem;
   }
 
   body {
@@ -114,8 +114,12 @@
     box-shadow: 0 0 20px rgba(0, 245, 212, 0.2);
   }
 
+  .section-y {
+    @apply py-10 md:py-12;
+  }
+
   .bento-cell {
-    @apply glass-panel-hover relative min-h-[11rem] p-6 md:p-8;
+    @apply glass-panel-hover relative min-h-[7.5rem] p-5 md:p-6;
     background: linear-gradient(145deg, rgba(0, 245, 212, 0.14) 0%, rgba(255, 255, 255, 0.04) 40%, rgba(123, 47, 247, 0.12) 100%);
   }
 

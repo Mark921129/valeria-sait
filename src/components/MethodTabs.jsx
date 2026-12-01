@@ -5,12 +5,12 @@ import { methodTabs } from '../data/content';
 import { HorizontalScroll } from './HorizontalScroll';
 import { Reveal } from './Reveal';
 
-export function MethodTabs() {
+export function MethodTabs({ embedded = false }) {
   const [active, setActive] = useState(methodTabs[0].id);
   const panel = methodTabs.find((t) => t.id === active);
 
   return (
-    <div className="mt-12 min-w-0">
+    <div className={`min-w-0 ${embedded ? 'mt-0' : 'mt-12'}`}>
       <HorizontalScroll ariaLabel="Подразделы методики">
         <div className="flex flex-nowrap gap-2 pr-4" role="tablist" aria-label="Подразделы методики">
           {methodTabs.map((tab) => (
@@ -40,12 +40,12 @@ export function MethodTabs() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-8 min-w-0"
+          className="mt-5 min-w-0"
         >
           {panel.items && (
-            <ul className="space-y-6">
+            <ul className="space-y-3">
               {panel.items.map((item) => (
-                <li key={item.title} className="glass-panel grid gap-4 p-6 md:grid-cols-[7rem_1fr]">
+                <li key={item.title} className="glass-panel grid gap-3 p-4 md:grid-cols-[6.5rem_1fr] md:p-5">
                   <time className="font-mono text-xs uppercase tracking-widest text-gold">{item.time}</time>
                   <div className="min-w-0">
                     <h3 className="font-display text-xl">{item.title}</h3>

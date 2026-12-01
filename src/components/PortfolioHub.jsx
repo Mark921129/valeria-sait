@@ -25,30 +25,30 @@ import { StatCounter } from './StatCounter';
 
 function Chapter({ id, title, lead, children }) {
   return (
-    <div id={id} className="scroll-mt-32 border-t border-white/10 pt-16 first:border-0 first:pt-0">
+    <div id={id} className="scroll-mt-[4.75rem] border-t border-white/10 pt-8 first:border-0 first:pt-0 md:pt-9">
       <Reveal>
-        <h3 className="font-display text-2xl font-semibold text-parchment">{title}</h3>
-        {lead && <p className="mt-2 max-w-2xl text-sm text-mist">{lead}</p>}
+        <h3 className="font-display text-xl font-semibold text-parchment md:text-2xl">{title}</h3>
+        {lead && <p className="mt-1 max-w-2xl text-sm text-mist">{lead}</p>}
       </Reveal>
-      <div className="mt-8">{children}</div>
+      <div className="mt-5">{children}</div>
     </div>
   );
 }
 
 export function PortfolioHub({ onOpenProject }) {
   return (
-    <section id="portfolio" className="border-t border-white/10 bg-white/[0.02] py-20">
+    <section id="portfolio" className="section-y border-t border-white/10 bg-white/[0.02]">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <Reveal>
           <p className="eyebrow">Портфолио педагога</p>
-          <h2 className="mt-2 font-display text-4xl font-semibold">Всё в одном месте</h2>
-          <p className="mt-4 max-w-2xl text-mist">
-            Как в Netfolio: оглавление и главы на одной странице. Сертификаты, методика и документы — без прыжков по меню.
+          <h2 className="mt-1 font-display text-3xl font-semibold md:text-4xl">Всё в одном месте</h2>
+          <p className="mt-2 max-w-2xl text-sm text-mist md:text-base">
+            Оглавление и главы на одной странице: сертификаты, методика и документы.
           </p>
         </Reveal>
 
         <nav
-          className="sticky top-[4.5rem] z-20 mt-10 -mx-1 flex gap-2 overflow-x-auto border-b border-white/10 bg-ink/90 py-3 backdrop-blur-md"
+          className="sticky top-[4.5rem] z-20 mt-5 -mx-1 flex gap-1.5 overflow-x-auto border-b border-white/10 bg-ink/90 py-2 backdrop-blur-md"
           aria-label="Главы портфолио"
           data-lenis-prevent-touch
         >
@@ -63,7 +63,7 @@ export function PortfolioHub({ onOpenProject }) {
           ))}
         </nav>
 
-        <div className="mt-6 space-y-4">
+        <div className="mt-4 space-y-1">
           <Chapter id="portfolio-overview" title="1. Общие сведения" lead={`Портфолио ведётся с ${portfolioMeta.portfolioSince}. ${portfolioMeta.address}`}>
             <dl className="space-y-3 font-mono text-sm text-mist">
               <div className="flex justify-between gap-4 border-b border-white/10 pb-3">
@@ -117,11 +117,11 @@ export function PortfolioHub({ onOpenProject }) {
               </table>
             </div>
             <MotionStatGrid />
-            <div className="glass-panel mt-6 p-6">
+            <div className="glass-panel mt-4 p-5">
               <h4 className="font-display text-lg">Методическая тема</h4>
               <p className="mt-3 text-sm leading-relaxed text-mist">{methodTheme}</p>
             </div>
-            <div className="mt-6">
+            <div className="mt-4">
               <SkillChips />
             </div>
           </Chapter>
@@ -161,7 +161,7 @@ export function PortfolioHub({ onOpenProject }) {
           <Chapter id="portfolio-extra" title="5. Внеурочная и воспитательная работа">
             <ul className="space-y-3">
               {upbringingTimeline.map((item) => (
-                <li key={item.title} className="glass-panel grid gap-3 p-5 md:grid-cols-[5rem_1fr]">
+                <li key={item.title} className="glass-panel grid gap-2 p-4 md:grid-cols-[5rem_1fr]">
                   <span className="font-mono text-xs uppercase tracking-widest text-gold">{item.time}</span>
                   <div>
                     <h4 className="font-display text-base">{item.title}</h4>
@@ -173,7 +173,7 @@ export function PortfolioHub({ onOpenProject }) {
           </Chapter>
 
           <Chapter id="portfolio-method" title="6. Методическая деятельность">
-            <MethodTabs />
+            <MethodTabs embedded />
           </Chapter>
 
           <Chapter id="portfolio-classroom" title="7. Материальная база" lead="Фото кабинета и уроков.">
@@ -198,7 +198,7 @@ export function PortfolioHub({ onOpenProject }) {
 
 function MotionStatGrid() {
   return (
-    <div className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
+    <div className="mt-5 grid grid-cols-2 gap-2 lg:grid-cols-4">
       {stats.map((s, i) => (
         <Reveal key={s.label} delay={i * 0.04}>
           <StatCounter value={s.value} suffix={s.suffix} label={s.label} />
@@ -210,7 +210,7 @@ function MotionStatGrid() {
 
 function QueueHealthCards() {
   return (
-    <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
+    <div className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-3">
       {healthCards.map((card) => (
         <article key={card.title} className="bento-cell">
           <h4 className="font-display text-base">{card.title}</h4>

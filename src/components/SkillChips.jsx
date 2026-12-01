@@ -38,7 +38,7 @@ export function SkillChips() {
   };
 
   return (
-    <div className="relative z-10 mt-6 min-w-0">
+    <div className="relative z-10 mt-0 min-w-0">
       <HorizontalScroll ariaLabel="Компетенции и методика">
         <div className="flex flex-nowrap gap-2 pr-6" role="list">
           {skillTopics.map((topic) => {
@@ -74,9 +74,9 @@ export function SkillChips() {
             exit={{ opacity: 0, y: 6 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className={`glass-panel mt-4 border-l-4 p-6 ${active.borderClass || 'border-l-jade'}`}>
-              <h3 className="font-display text-xl text-parchment">{active.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-mist">{active.body}</p>
+            <div className={`glass-panel mt-3 border-l-4 p-4 md:p-5 ${active.borderClass || 'border-l-jade'}`}>
+              <h3 className="font-display text-lg text-parchment md:text-xl">{active.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-mist">{active.body}</p>
               {active.bullets?.length > 0 && (
                 <ul className="mt-4 space-y-2">
                   {active.bullets.map((line) => (

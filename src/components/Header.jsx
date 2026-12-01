@@ -68,7 +68,7 @@ export function Header({ progress, activeSection }) {
         style={{ transform: `scaleX(${progress})`, transformOrigin: 'left' }}
         aria-hidden
       />
-      <div className="mx-auto flex h-[4.75rem] max-w-6xl items-center justify-between gap-3 px-5 md:px-8">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5 md:px-8">
         <a href="#top" className="group flex shrink-0 items-center gap-3">
           <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-jade/45 bg-gradient-to-br from-plum/35 to-vermilion/25 font-display text-lg text-gold shadow-[0_0_20px_rgba(0,245,212,0.25)] transition group-hover:border-sky/60">
             瓦

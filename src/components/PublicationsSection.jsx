@@ -13,13 +13,13 @@ export function PublicationsSection({ embedded = false }) {
         </Reveal>
       )}
       {embedded && (
-        <p className="mb-6 text-sm text-mist">Автор: Дубровина В.В. · МАОУ СОШ № 20</p>
+        <p className="mb-4 text-sm text-mist">Автор: Дубровина В.В. · МАОУ СОШ № 20</p>
       )}
 
-      <div className={embedded ? 'space-y-6' : 'mt-12 space-y-6'}>
+      <div className={embedded ? 'space-y-4' : 'mt-8 space-y-4'}>
           {publications.map((pub, i) => (
             <Reveal key={pub.title} delay={i * 0.08}>
-              <article className="glass-panel p-8">
+              <article className="glass-panel p-5 md:p-6">
                 <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
                   <div className="max-w-2xl">
                     <p className="eyebrow">{pub.journal}</p>

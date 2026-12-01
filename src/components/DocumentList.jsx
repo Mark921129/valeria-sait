@@ -12,7 +12,7 @@ export function DocumentList({ items, compact = false }) {
               target="_blank"
               rel="noopener noreferrer"
               className={`group flex flex-col gap-2 transition hover:bg-white/[0.04] md:flex-row md:items-center md:justify-between ${
-                compact ? 'px-4 py-3 md:px-5' : 'px-5 py-5 md:px-8'
+                compact ? 'px-4 py-2.5 md:px-5' : 'px-4 py-3.5 md:px-6'
               }`}
             >
               <span className={`min-w-0 break-words font-display group-hover:text-jade ${compact ? 'text-base' : 'text-lg'}`}>
