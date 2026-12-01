@@ -27,14 +27,14 @@ export const qualificationCategory = null;
 
 export const careerTimeline = [
   {
-    from: '08.2022',
+    from: '09.2025',
     to: 'наст. время',
     org: 'МАОУ СОШ № 20, г. Южно-Сахалинск',
     subjects: 'Английский язык · Китайский язык',
   },
   {
-    from: '—',
-    to: '07.2022',
+    from: '09.2022',
+    to: '09.2024',
     org: 'МБОУ «СОШ пгт. Южно-Курильск»',
     subjects: 'Иностранные языки',
   },
