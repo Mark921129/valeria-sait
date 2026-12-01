@@ -48,8 +48,20 @@ process.env.GIT_EDITOR = 'true';
 try {
   run('git pull --rebase origin main');
 } catch {
-  console.error('Rebase failed — resolve conflicts in index.html (keep newest assets/*.js hash), then: git rebase --continue && npm run deploy');
+  console.error('Rebase failed — fix index.html (новейший assets/index.dev-*.js), затем:');
+  console.error('  npm run publish:timeweb');
+  console.error('  git add index.html site/index.html site/index.dev.html');
+  console.error('  git rebase --continue');
+  console.error('  git push origin main');
   process.exit(1);
+}
+
+run('npm run publish:timeweb');
+run('git add index.html site/index.html site/index.dev.html');
+try {
+  run('git commit -m "chore: sync index.html after rebase [skip ci]"');
+} catch {
+  /* no changes */
 }
 run('git push origin main');
 

@@ -2,7 +2,11 @@
 
 Личное портфолио учителя английского и китайского (EN · 中文).
 
-**Сайт:** https://mark921129.github.io/valeria-sait/
+**Сайты:**
+- **Timeweb (основной):** https://mark921129-valeria-sait-1d60.twc1.net/
+- **GitHub Pages:** https://mark921129.github.io/valeria-sait/
+
+После правок всегда: `npm run deploy -- "что изменили"`
 
 ## Стек
 
