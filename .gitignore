@@ -7,3 +7,6 @@ node_modules/
 dist/
 scripts/_gramota_pages/
 scripts/_sakhalin_page/
+scripts/_diploma_page/
+scripts/_gramota_scan/
+scripts/_maou_page/
