@@ -16,8 +16,9 @@ export const educationProfile = [
     level: 'Бакалавриат',
     place: 'Мининский университет (Нижний Новгород)',
     detail:
-      '44.03.05 Педагогическое образование (два профиля подготовки) · квалификация «Бакалавр» · 06.07.2022',
+      '44.03.05 Педагогическое образование (два профиля подготовки) · квалификация «Бакалавр» · 06.07.2022 · Гайдыш В.В.',
     href: u('diploma-bachelor-minin-2022.jpg'),
+    pdf: u('diploma-bachelor-minin-2022.pdf'),
   },
   {
     level: 'Магистратура (в процессе)',
@@ -59,14 +60,14 @@ export const portfolioChapters = [
     id: 'portfolio-overview',
     label: 'Общие сведения',
     title: '1. Общие сведения',
-    lead: null,
+    lead: 'ФИО, образование, стаж, методическая тема — как в портфолио Netfolio.',
   },
   {
     slug: 'certs',
     id: 'portfolio-certs',
     label: 'Сертификаты',
     title: '2. Мои сертификаты',
-    lead: 'Грамоты и сертификаты педагога — конкурсы, СТиЭМ, кураторство. Приказы и справки — в разделе «Копии документов».',
+    lead: 'Только конкурсы, грамоты и сертификаты педагога. Удостоверения о ПК — в разделе «ДПО». Приказы и справки — в «Копии документов».',
   },
   {
     slug: 'pubs',
@@ -108,14 +109,14 @@ export const portfolioChapters = [
     id: 'portfolio-dpo',
     label: 'ДПО',
     title: '8. Дополнительное профессиональное образование',
-    lead: null,
+    lead: 'Все удостоверения о повышении квалификации — отдельно от «Моих сертификатов».',
   },
   {
     slug: 'copies',
     id: 'portfolio-copies',
     label: 'Копии документов',
     title: '9. Копии документов',
-    lead: 'Приказы, справки, выписки и сканы — как в Netfolio. Сертификаты конкурсов — в «Моих сертификатах».',
+    lead: 'Приказы, справки, грамоты и копии — по отдельным блокам. Роли по приказам указаны текстом.',
   },
 ];
 
@@ -225,7 +226,7 @@ export const teacherCertGallery = [
     title: 'Сертификат участника фестиваля СТиЭМ',
     tag: 'СТиЭМ',
     href: u('cert-stiem.pdf'),
-    thumb: u('dubrovina-cert-thumb.jpg'),
+    thumb: u('cert-stiem-preview.jpg'),
   },
 ];
 
@@ -261,8 +262,99 @@ export const pedagogyGallery = [
   },
 ];
 
-/** Превью приказов и справок — раздел «Копии документов». */
-export const orderCopyGallery = [
+/** Назначения по приказам и справкам (текст на сайте). */
+export const officialAssignments = [
+  {
+    id: '230',
+    title: 'ГИА-11 (ЕГЭ)',
+    order: 'Приказ № 230-ОД · 29.05.2026',
+    role: 'Организатор вне аудитории',
+    detail: 'МАОУ Гимназия № 2, г. Южно-Сахалинск (пр. Победы, 80).',
+    href: u('prikaz-gia11-230-2026.jpg'),
+  },
+  {
+    id: '202',
+    title: 'Тренировочная работа по ЕГЭ',
+    order: 'Приказ № 202-ОД · 08.05.2026',
+    role: 'Организатор вне аудитории',
+    detail: 'МАОУ Гимназия № 2 — 14.05.2026.',
+    href: u('prikaz-ege-training-202-2026.jpg'),
+  },
+  {
+    id: '199',
+    title: 'Фестиваль педагогических практик СТиЭМ',
+    order: 'Приказ № 199-ОД',
+    role: 'Наставляемый педагог — подготовка презентации',
+    href: u('prikaz-stiem-festival-199-2026.jpg'),
+  },
+  {
+    id: '192',
+    title: 'Фестиваль СТиЭМ',
+    order: 'Приказ № 192-ОД · 13.05.2026',
+    role: 'Участие в муниципальном фестивале (МАОУ СОШ № 20)',
+    href: u('prikaz-stiem-festival-192-2026.jpg'),
+  },
+  {
+    id: '585',
+    title: 'ГМО учителей иностранного языка',
+    order: 'Приказ № 585-ОД · 08.12.2025',
+    role: 'Участник городского МО',
+    detail: 'Гимназия № 1 им. А.С. Пушкина, Южно-Сахалинск.',
+    href: u('prikaz-gmo-inostr-585-2025.jpg'),
+  },
+  {
+    id: '127',
+    title: 'Марафон «Молодая смена»',
+    order: 'Приказ № 127-ОД',
+    role: 'Молодой педагог — открытые уроки, самоанализ',
+    href: u('prikaz-method-marathon-127-2026.jpg'),
+  },
+  {
+    id: '137',
+    title: 'ШМО наставников',
+    order: 'Приказ № 137-ОД',
+    role: 'Член школьного методического объединения наставников',
+    href: u('prikaz-shmo-nastavniki-137-2026.jpg'),
+  },
+  {
+    id: '277',
+    title: 'Экскурсия в зооботанический парк',
+    order: 'Приказ № 277-ОД',
+    role: 'Ответственная за жизнь и здоровье детей (дневной лагерь)',
+    href: u('prikaz-excursion-zoo-277-2026.jpg'),
+  },
+  {
+    id: '297',
+    title: 'Экскурсия Bi.nom',
+    order: 'Приказ № 297-ОД',
+    role: 'Ответственная за жизнь и здоровье детей',
+    href: u('prikaz-excursion-binom-297-2026.jpg'),
+  },
+  {
+    id: '296',
+    title: 'Экскурсия в порт Корсакова',
+    order: 'Приказ № 296-ОД',
+    role: 'Ответственная за жизнь и здоровье детей',
+    href: u('prikaz-excursion-korsakov-296-2026.jpg'),
+  },
+  {
+    id: 'spravka-6a',
+    title: 'Классное руководство',
+    order: 'Справка МАОУ СОШ № 20',
+    role: 'Классный руководитель 6А (32 обучающихся), 2025–2026 уч. г.',
+    href: u('spravka-klassny-rukovoditel-6a-2026.jpg'),
+  },
+  {
+    id: '403',
+    title: 'Внеурочная деятельность',
+    order: 'Выписка из приказа № 403/1-ОД',
+    role: '«Разговоры о важном» и «Россия — мои горизонты» (по 1 ч. в неделю)',
+    href: u('vypiska-vneurochka-403-2026.jpg'),
+  },
+];
+
+/** Превью приказов — раздел «Копии документов». */
+export const prikazyCopyGallery = [
   {
     title: 'Приказ № 192-ОД — фестиваль СТиЭМ (13.05.2026)',
     tag: 'Приказ',
@@ -323,6 +415,9 @@ export const orderCopyGallery = [
     href: u('prikaz-excursion-korsakov-296-2026.jpg'),
     thumb: u('prikaz-excursion-korsakov-296-2026.jpg'),
   },
+];
+
+export const spravkiCopyGallery = [
   {
     title: 'Справка — классное руководство 6А',
     tag: 'Справка',
@@ -371,16 +466,16 @@ export const documents = [
   },
   {
     group: 'education',
-    title: 'Диплом бакалавра — педагогическое образование (два профиля)',
+    title: 'Диплом бакалавра — скан (JPG)',
     topic: 'Диплом · 2022',
     href: u('diploma-bachelor-minin-2022.jpg'),
     format: 'JPG',
   },
   {
     group: 'education',
-    title: 'Диплом и удостоверения о ПК — сборник PDF',
-    topic: 'Образование',
-    href: u('education-dubrovina-diploma-pk.pdf'),
+    title: 'Диплом бакалавра — копия (PDF)',
+    topic: 'Диплом · 2022',
+    href: u('diploma-bachelor-minin-2022.pdf'),
     format: 'PDF',
   },
   {
@@ -433,7 +528,7 @@ export const documents = [
     format: 'JPG',
   },
   {
-    group: 'certs',
+    group: 'gramoty',
     title: 'Благодарность — «А ну-ка, девочки!» (классный руководитель)',
     topic: 'Грамота',
     href: u('blagodarnost-anuka-6a-dubrovina-2026.jpg'),
@@ -492,16 +587,18 @@ export const documents = [
 ];
 
 export const copyDocumentGroups = [
-  { title: 'Образование', items: documents.filter((d) => d.group === 'education') },
+  { title: 'Диплом и высшее образование', items: documents.filter((d) => d.group === 'education') },
   { title: 'Приказы', items: documents.filter((d) => d.group === 'prikazy') },
   { title: 'Справки и выписки', items: documents.filter((d) => d.group === 'spravki') },
-  { title: 'Сертификаты и грамоты (сканы)', items: documents.filter((d) => d.group === 'certs') },
+  { title: 'Грамоты', items: documents.filter((d) => d.group === 'gramoty') },
+  { title: 'Сертификаты', items: documents.filter((d) => d.group === 'certs') },
   { title: 'Публикации (подтверждения)', items: documents.filter((d) => d.group === 'pubs') },
   { title: 'СТиЭМ и проекты', items: documents.filter((d) => d.group === 'projects') },
   { title: 'Методические материалы', items: documents.filter((d) => d.group === 'method') },
-  { title: 'Повышение квалификации', items: documents.filter((d) => d.group === 'dpo') },
-  { title: 'Сборники', items: documents.filter((d) => d.group === 'bundle') },
+  { title: 'Сборный архив (PDF)', items: documents.filter((d) => d.group === 'bundle') },
 ];
+
+export const teacherCertDocuments = documents.filter((d) => d.group === 'certs' || d.group === 'gramoty');
 
 export const dpoDocuments = documents.filter((d) => d.group === 'dpo');
 
@@ -530,12 +627,18 @@ export const dpoGallery = [
     href: u('pk-fgos-transition-16h-2023.jpg'),
     thumb: u('pk-fgos-transition-16h-2023.jpg'),
   },
+  {
+    title: 'Сертификат — игропрактика «Pro-функциональность»',
+    tag: 'Депобразования · 2025',
+    href: u('dubrovina-portfolio.pdf'),
+    thumb: u('dubrovina-cert-thumb.jpg'),
+  },
 ];
 
 export const educationGallery = [
   {
     title: 'Диплом бакалавра · Мининский университет',
-    tag: 'Педагогическое образование · 2022',
+    tag: '44.03.05 · два профиля · 06.07.2022',
     href: u('diploma-bachelor-minin-2022.jpg'),
     thumb: u('diploma-bachelor-minin-2022.jpg'),
   },

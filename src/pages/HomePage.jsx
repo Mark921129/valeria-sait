@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { GraduationCap, Languages, Sparkles } from 'lucide-react';
-import { careerSince, careerYears, portfolioMeta, studentAchievements } from '../data/content';
+import { careerSince, careerYears, educationProfile, portfolioMeta, studentAchievements } from '../data/content';
 import { PORTFOLIO_INDEX } from '../lib/routes';
 import { Reveal } from '../components/Reveal';
 
@@ -115,6 +115,18 @@ export function HomePage({ onSectionChange }) {
               {careerYears < 5 ? 'года' : 'лет'}). Портфолио ведётся с {portfolioMeta.portfolioSince}.
             </p>
             <p className="mt-3 font-mono text-xs text-mist">{portfolioMeta.address}</p>
+            <div className="mt-4 space-y-2 border-t border-slate-300/40 pt-4 text-sm text-mist">
+              <p className="eyebrow mb-2">Образование</p>
+              {educationProfile.map((ed) => (
+                <p key={ed.level}>
+                  <span className="text-parchment">{ed.level}:</span> {ed.place}
+                  {ed.detail ? ` — ${ed.detail}` : ''}
+                </p>
+              ))}
+              <Link to="/portfolio/overview" className="inline-block text-jade hover:underline">
+                Диплом и общие сведения →
+              </Link>
+            </div>
             <Link className="btn-primary mt-5 inline-flex" to={PORTFOLIO_INDEX}>
               Открыть портфолио
             </Link>
