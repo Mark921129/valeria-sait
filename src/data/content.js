@@ -13,6 +13,13 @@ export const workDirections = ['Среднее общее образование
 
 export const educationProfile = [
   {
+    level: 'Бакалавриат',
+    place: 'Мининский университет (Нижний Новгород)',
+    detail:
+      '44.03.05 Педагогическое образование (два профиля подготовки) · квалификация «Бакалавр» · 06.07.2022',
+    href: u('diploma-bachelor-minin-2022.jpg'),
+  },
+  {
     level: 'Магистратура (в процессе)',
     place: 'Московский международный университет',
     detail: 'Направление «Государственное и муниципальное управление», защита ВКР — начало 2027 г.',
@@ -20,7 +27,12 @@ export const educationProfile = [
 ];
 
 /** @type {{ level: string, place: string, detail?: string, href?: string } | null} */
-export const bachelorEducation = null;
+export const bachelorEducation = {
+  level: 'Бакалавриат',
+  place: 'ФГБОУ ВО «Нижегородский государственный педагогический университет им. К. Минина»',
+  detail: 'Педагогическое образование (два профиля) · 06.07.2022',
+  href: u('diploma-bachelor-minin-2022.jpg'),
+};
 
 /** @type {{ title: string, assigned: string, href?: string } | null} */
 export const qualificationCategory = null;
@@ -110,7 +122,6 @@ export const portfolioChapters = [
 /** Что ещё нужно от педагога для полноты, как на Netfolio */
 export const contentNeeds = [
   'Дата рождения (общие сведения).',
-  'Бакалавриат: вуз, год окончания, скан диплома (PDF).',
   'Квалификационная категория (если присвоена) и приказ/удостоверение.',
   'Телефон для связи (в портфолио).',
   'Фото материально-технической базы: кабинет, оборудование, СТЕМ/языковой уголок.',
@@ -359,10 +370,45 @@ export const documents = [
     format: 'JPG',
   },
   {
+    group: 'education',
+    title: 'Диплом бакалавра — педагогическое образование (два профиля)',
+    topic: 'Диплом · 2022',
+    href: u('diploma-bachelor-minin-2022.jpg'),
+    format: 'JPG',
+  },
+  {
+    group: 'education',
+    title: 'Диплом и удостоверения о ПК — сборник PDF',
+    topic: 'Образование',
+    href: u('education-dubrovina-diploma-pk.pdf'),
+    format: 'PDF',
+  },
+  {
     group: 'dpo',
-    title: 'Удостоверение о ПК — ОВЗ, 36 ч. (Дубровина В.В.)',
+    title: 'Удостоверение о ПК — ОВЗ, 36 ч. (ИРО СО)',
     topic: 'ПК · 2026',
     href: u('pk-ovz-udostoverenie-dubrovina-2026.jpg'),
+    format: 'JPG',
+  },
+  {
+    group: 'dpo',
+    title: 'Удостоверение о ПК — первая помощь педагогам, 36 ч.',
+    topic: 'ПК · 2022',
+    href: u('pk-first-aid-36h-2022.jpg'),
+    format: 'JPG',
+  },
+  {
+    group: 'dpo',
+    title: 'Удостоверение о ПК — ФГОС ООО, 72 ч. (ОЦ «Каменный город»)',
+    topic: 'ПК · 2023',
+    href: u('pk-fgos-72h-kamenniy-gorod-2023.jpg'),
+    format: 'JPG',
+  },
+  {
+    group: 'dpo',
+    title: 'Удостоверение о ПК — школа и ФОП, 16 ч.',
+    topic: 'ПК · 2023',
+    href: u('pk-fgos-transition-16h-2023.jpg'),
     format: 'JPG',
   },
   {
@@ -446,6 +492,7 @@ export const documents = [
 ];
 
 export const copyDocumentGroups = [
+  { title: 'Образование', items: documents.filter((d) => d.group === 'education') },
   { title: 'Приказы', items: documents.filter((d) => d.group === 'prikazy') },
   { title: 'Справки и выписки', items: documents.filter((d) => d.group === 'spravki') },
   { title: 'Сертификаты и грамоты (сканы)', items: documents.filter((d) => d.group === 'certs') },
@@ -464,6 +511,33 @@ export const dpoGallery = [
     tag: 'ИРО Сахалинской области · 2026',
     href: u('pk-ovz-udostoverenie-dubrovina-2026.jpg'),
     thumb: u('pk-ovz-udostoverenie-dubrovina-2026.jpg'),
+  },
+  {
+    title: 'Удостоверение — первая помощь (36 ч.)',
+    tag: 'Центр инновационного образования · 2022',
+    href: u('pk-first-aid-36h-2022.jpg'),
+    thumb: u('pk-first-aid-36h-2022.jpg'),
+  },
+  {
+    title: 'Удостоверение — ФГОС ООО (72 ч.)',
+    tag: 'ОЦ «Каменный город» · 2023',
+    href: u('pk-fgos-72h-kamenniy-gorod-2023.jpg'),
+    thumb: u('pk-fgos-72h-kamenniy-gorod-2023.jpg'),
+  },
+  {
+    title: 'Удостоверение — переход на ФОП (16 ч.)',
+    tag: 'ОЦ «Каменный город» · 2023',
+    href: u('pk-fgos-transition-16h-2023.jpg'),
+    thumb: u('pk-fgos-transition-16h-2023.jpg'),
+  },
+];
+
+export const educationGallery = [
+  {
+    title: 'Диплом бакалавра · Мининский университет',
+    tag: 'Педагогическое образование · 2022',
+    href: u('diploma-bachelor-minin-2022.jpg'),
+    thumb: u('diploma-bachelor-minin-2022.jpg'),
   },
 ];
 
@@ -575,6 +649,16 @@ export const methodTabs = [
         time: '2026',
         title: 'ПК «Особенности организации образовательного процесса для обучающихся с ОВЗ»',
         text: 'ИРО Сахалинской области, 36 ч. (12–25 мая 2026) — удостоверение в материалах.',
+      },
+      {
+        time: '2023',
+        title: 'ПК — ФГОС ООО (72 ч.) и школа в условиях ФОП (16 ч.)',
+        text: 'АНО ДПО «ОЦ Каменный город» — удостоверения в разделе «ДПО».',
+      },
+      {
+        time: '2022',
+        title: 'ПК — первая помощь педагогам (36 ч.)',
+        text: 'ООО «Центр инновационного образования и воспитания» (г. Саратов).',
       },
       {
         time: '2025',

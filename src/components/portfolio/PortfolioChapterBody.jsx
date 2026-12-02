@@ -8,6 +8,7 @@ import {
   dpoGallery,
   orderCopyGallery,
   pedagogyGallery,
+  educationGallery,
   educationProfile,
   healthCards,
   methodTheme,
@@ -89,10 +90,23 @@ function OverviewBody() {
           <dd className="text-parchment sm:max-w-md sm:text-right">
             {ed.place}
             {ed.detail ? ` · ${ed.detail}` : ''}
+            {ed.href && (
+              <a href={ed.href} target="_blank" rel="noopener noreferrer" className="mt-1 block text-jade hover:underline">
+                Скан документа →
+              </a>
+            )}
           </dd>
         </div>
       ))}
     </dl>
+    {educationGallery.length > 0 && (
+      <div className="mt-6">
+        <h3 className="font-display text-lg font-semibold">Диплом о высшем образовании</h3>
+        <div className="mt-3 max-w-sm">
+          <GalleryGrid items={educationGallery} columns="grid-cols-1" />
+        </div>
+      </div>
+    )}
     <div className="mt-6 overflow-x-auto rounded-2xl border border-slate-300/40">
       <table className="w-full min-w-[28rem] text-left font-mono text-xs">
         <thead className="border-b border-slate-300/40 bg-slate-50 text-mist">
