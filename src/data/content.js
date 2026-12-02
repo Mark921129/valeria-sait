@@ -54,7 +54,7 @@ export const portfolioChapters = [
     id: 'portfolio-certs',
     label: 'Сертификаты',
     title: '2. Мои сертификаты',
-    lead: 'Сканы и PDF — нажмите для увеличения.',
+    lead: 'Грамоты и сертификаты педагога — конкурсы, СТиЭМ, кураторство. Приказы и справки — в разделе «Копии документов».',
   },
   {
     slug: 'pubs',
@@ -103,7 +103,7 @@ export const portfolioChapters = [
     id: 'portfolio-copies',
     label: 'Копии документов',
     title: '9. Копии документов',
-    lead: 'Полный список файлов для скачивания.',
+    lead: 'Приказы, справки, выписки и сканы — как в Netfolio. Сертификаты конкурсов — в «Моих сертификатах».',
   },
 ];
 
@@ -140,25 +140,14 @@ export const studentAchievements = [
     subtitle: 'Благодарность · ярмарка «Народы России»',
   },
   {
-    src: u('diplomas-1.pdf'),
-    preview: u('diplomas-1-preview.jpg'),
-    name: 'Дипломы учеников',
-    subtitle: 'I степень',
-    kind: 'pdf',
+    src: u('student-ten-daniil-juniorjack-diploma-2.jpg'),
+    name: 'Тен Даниил Антонович',
+    subtitle: 'Диплом II степени · Junior Jack · 3 класс · 32/35',
   },
   {
-    src: u('diplomas-2.pdf'),
-    preview: u('diplomas-2-preview.jpg'),
-    name: 'Дипломы учеников',
-    subtitle: 'II степень',
-    kind: 'pdf',
-  },
-  {
-    src: u('certs-bundle.pdf'),
-    preview: u('certs-bundle-preview.jpg'),
-    name: 'Сертификаты учеников',
-    subtitle: 'Конкурсы и олимпиады',
-    kind: 'pdf',
+    src: u('student-ponomarev-juniorjack-cert.jpg'),
+    name: 'Пономарёв Григорий Петрович',
+    subtitle: 'Сертификат · Junior Jack · 7 класс · 27/35',
   },
 ];
 
@@ -201,172 +190,290 @@ export const infourokMaterials = [
   },
 ];
 
-export const galleryItems = [
+/** Мои сертификаты — только грамоты и сертификаты педагога (Netfolio: certificates). */
+export const teacherCertGallery = [
   {
-    title: 'Сертификат — региональный конкурс «БлогLishPredlog-2026»',
+    title: 'Сертификат — конкурс «БлогLishPredlog-2026»',
     tag: 'Сахалин · 2026',
     href: u('cert-bloglishpredlog-2026.jpg'),
     thumb: u('cert-bloglishpredlog-2026.jpg'),
-    layout: 'portrait',
   },
   {
     title: 'Благодарность — помощь в конкурсе «А ну-ка, девочки!» (6А)',
     tag: 'Классный руководитель',
     href: u('blagodarnost-anuka-6a-dubrovina-2026.jpg'),
     thumb: u('blagodarnost-anuka-6a-dubrovina-2026.jpg'),
-    layout: 'portrait',
   },
   {
-    title: 'Удостоверение ПК — ОВЗ (36 ч., ИРО СО, 2026)',
-    tag: 'Повышение квалификации',
-    href: u('pk-ovz-udostoverenie-dubrovina-2026.jpg'),
-    thumb: u('pk-ovz-udostoverenie-dubrovina-2026.jpg'),
-    layout: 'portrait',
+    title: 'Сертификат куратора проектной деятельности (СТиЭМ)',
+    tag: 'СТиЭМ',
+    href: u('cert-curator.jpg'),
+    thumb: u('cert-curator.jpg'),
   },
   {
-    title: 'Приказ № 199-ОД — фестиваль педагогических практик (СТиЭМ)',
+    title: 'Сертификат участника фестиваля СТиЭМ',
+    tag: 'СТиЭМ',
+    href: u('cert-stiem.pdf'),
+    thumb: u('dubrovina-cert-thumb.jpg'),
+  },
+];
+
+/** Фото кабинета и уроков — материальная база. */
+export const classroomGallery = [
+  {
+    title: 'Урок с интерактивной панелью и презентацией',
+    tag: 'Практика',
+    href: u('photo-lesson-presentation.jpg'),
+    thumb: u('photo-lesson-presentation.jpg'),
+  },
+  {
+    title: 'Рабочее место учителя · Spotlight 5 · 6А',
+    tag: 'Школа № 20',
+    href: u('photo-classroom-desk.jpg'),
+    thumb: u('photo-classroom-desk.jpg'),
+  },
+];
+
+/** Наставничество — педагогическая деятельность. */
+export const pedagogyGallery = [
+  {
+    title: 'Портрет наставника метафорами',
+    tag: 'СТиЭМ · наставник',
+    href: u('infographic-mentor-metaphors.jpg'),
+    thumb: u('infographic-mentor-metaphors.jpg'),
+  },
+  {
+    title: 'Портрет наставляемого метафорами',
+    tag: 'СТиЭМ · наставляемый',
+    href: u('infographic-mentee-metaphors.jpg'),
+    thumb: u('infographic-mentee-metaphors.jpg'),
+  },
+];
+
+/** Превью приказов и справок — раздел «Копии документов». */
+export const orderCopyGallery = [
+  {
+    title: 'Приказ № 192-ОД — фестиваль СТиЭМ (13.05.2026)',
+    tag: 'Приказ',
+    href: u('prikaz-stiem-festival-192-2026.jpg'),
+    thumb: u('prikaz-stiem-festival-192-2026.jpg'),
+  },
+  {
+    title: 'Приказ № 199-ОД — фестиваль СТиЭМ (наставляемый педагог)',
     tag: 'Приказ',
     href: u('prikaz-stiem-festival-199-2026.jpg'),
     thumb: u('prikaz-stiem-festival-199-2026.jpg'),
-    layout: 'portrait',
+  },
+  {
+    title: 'Приказ № 202-ОД — тренировка по ЕГЭ',
+    tag: 'Приказ',
+    href: u('prikaz-ege-training-202-2026.jpg'),
+    thumb: u('prikaz-ege-training-202-2026.jpg'),
+  },
+  {
+    title: 'Приказ № 230-ОД — организаторы ГИА-11',
+    tag: 'Приказ',
+    href: u('prikaz-gia11-230-2026.jpg'),
+    thumb: u('prikaz-gia11-230-2026.jpg'),
+  },
+  {
+    title: 'Приказ № 127-ОД — марафон «Молодая смена»',
+    tag: 'Приказ',
+    href: u('prikaz-method-marathon-127-2026.jpg'),
+    thumb: u('prikaz-method-marathon-127-2026.jpg'),
+  },
+  {
+    title: 'Приказ № 137-ОД — ШМО наставников',
+    tag: 'Приказ',
+    href: u('prikaz-shmo-nastavniki-137-2026.jpg'),
+    thumb: u('prikaz-shmo-nastavniki-137-2026.jpg'),
   },
   {
     title: 'Приказ № 585-ОД — ГМО учителей иностранного языка',
-    tag: 'Методобъединение',
+    tag: 'Приказ',
     href: u('prikaz-gmo-inostr-585-2025.jpg'),
     thumb: u('prikaz-gmo-inostr-585-2025.jpg'),
-    layout: 'portrait',
+  },
+  {
+    title: 'Приказ № 277-ОД — экскурсия (зоопарк)',
+    tag: 'Лагерь',
+    href: u('prikaz-excursion-zoo-277-2026.jpg'),
+    thumb: u('prikaz-excursion-zoo-277-2026.jpg'),
+  },
+  {
+    title: 'Приказ № 297-ОД — экскурсия Bi.nom',
+    tag: 'Лагерь',
+    href: u('prikaz-excursion-binom-297-2026.jpg'),
+    thumb: u('prikaz-excursion-binom-297-2026.jpg'),
+  },
+  {
+    title: 'Приказ № 296-ОД — экскурсия в порт Корсакова',
+    tag: 'Лагерь',
+    href: u('prikaz-excursion-korsakov-296-2026.jpg'),
+    thumb: u('prikaz-excursion-korsakov-296-2026.jpg'),
   },
   {
     title: 'Справка — классное руководство 6А',
     tag: 'Справка',
     href: u('spravka-klassny-rukovoditel-6a-2026.jpg'),
     thumb: u('spravka-klassny-rukovoditel-6a-2026.jpg'),
-    layout: 'portrait',
   },
   {
-    title: 'Игропрактика «Pro-функциональность: перезагрузка» (сертификат, 2025)',
-    tag: 'Депобразования',
-    href: `${base}assets/uploads/dubrovina-portfolio.pdf`,
-    thumb: `${base}assets/uploads/dubrovina-cert-thumb.jpg`,
-  },
-  {
-    title: 'Урок с интерактивной панелью и презентацией',
-    tag: 'Практика',
-    href: `${base}assets/uploads/photo-lesson-presentation.jpg`,
-    thumb: `${base}assets/uploads/photo-lesson-presentation.jpg`,
-  },
-  {
-    title: 'Рабочее место учителя · Spotlight 5 · 6А',
-    tag: 'Школа № 20',
-    href: `${base}assets/uploads/photo-classroom-desk.jpg`,
-    thumb: `${base}assets/uploads/photo-classroom-desk.jpg`,
-  },
-  {
-    title: 'Портрет наставника метафорами',
-    tag: 'Наставничество',
-    href: `${base}assets/uploads/infographic-mentor-metaphors.jpg`,
-    thumb: `${base}assets/uploads/infographic-mentor-metaphors.jpg`,
-  },
-  {
-    title: 'Портрет наставляемого метафорами',
-    tag: 'Наставничество',
-    href: `${base}assets/uploads/infographic-mentee-metaphors.jpg`,
-    thumb: `${base}assets/uploads/infographic-mentee-metaphors.jpg`,
+    title: 'Выписка из приказа № 403/1-ОД — внеурочная деятельность',
+    tag: 'Внеурочка',
+    href: u('vypiska-vneurochka-403-2026.jpg'),
+    thumb: u('vypiska-vneurochka-403-2026.jpg'),
   },
 ];
 
 export const documents = [
   {
+    group: 'bundle',
     title: 'Приказы и справки педагога — сборник PDF',
-    topic: 'Портфолио · PDF',
+    topic: 'Архив',
     href: u('gramoty-prikazy-pedagog-dubrovina-vv.pdf'),
     format: 'PDF',
   },
+  { group: 'prikazy', title: 'Приказ № 192-ОД — фестиваль СТиЭМ (13.05.2026)', topic: 'Приказ', href: u('prikaz-stiem-festival-192-2026.jpg'), format: 'JPG' },
+  { group: 'prikazy', title: 'Приказ № 199-ОД — фестиваль СТиЭМ (наставляемый педагог)', topic: 'Приказ', href: u('prikaz-stiem-festival-199-2026.jpg'), format: 'JPG' },
+  { group: 'prikazy', title: 'Приказ № 202-ОД — тренировка по ЕГЭ', topic: 'Приказ', href: u('prikaz-ege-training-202-2026.jpg'), format: 'JPG' },
+  { group: 'prikazy', title: 'Приказ № 230-ОД — организаторы ГИА-11', topic: 'Приказ', href: u('prikaz-gia11-230-2026.jpg'), format: 'JPG' },
+  { group: 'prikazy', title: 'Приказ № 127-ОД — марафон «Молодая смена»', topic: 'Приказ', href: u('prikaz-method-marathon-127-2026.jpg'), format: 'JPG' },
+  { group: 'prikazy', title: 'Приказ № 137-ОД — ШМО наставников', topic: 'Приказ', href: u('prikaz-shmo-nastavniki-137-2026.jpg'), format: 'JPG' },
+  { group: 'prikazy', title: 'Приказ № 585-ОД — ГМО учителей иностранного языка', topic: 'Приказ', href: u('prikaz-gmo-inostr-585-2025.jpg'), format: 'JPG' },
+  { group: 'prikazy', title: 'Приказ № 277-ОД — экскурсия (зоопарк)', topic: 'Приказ', href: u('prikaz-excursion-zoo-277-2026.jpg'), format: 'JPG' },
+  { group: 'prikazy', title: 'Приказ № 297-ОД — экскурсия Bi.nom', topic: 'Приказ', href: u('prikaz-excursion-binom-297-2026.jpg'), format: 'JPG' },
+  { group: 'prikazy', title: 'Приказ № 296-ОД — экскурсия в порт Корсакова', topic: 'Приказ', href: u('prikaz-excursion-korsakov-296-2026.jpg'), format: 'JPG' },
   {
-    title: 'Сертификат — конкурс «БлогLishPredlog-2026» (Дубровина В.В.)',
-    topic: 'Конкурс · 2026',
-    href: u('cert-bloglishpredlog-2026.pdf'),
-    format: 'PDF',
-  },
-  {
-    title: 'Скан сертификата — «БлогLishPredlog-2026»',
-    topic: 'Конкурс',
-    href: u('cert-bloglishpredlog-2026.jpg'),
-    format: 'JPG',
-  },
-  {
-    title: 'Благодарность — конкурс «А ну-ка, девочки!» (классный руководитель)',
-    topic: 'Грамота',
-    href: u('blagodarnost-anuka-6a-dubrovina-2026.jpg'),
-    format: 'JPG',
-  },
-  {
-    title: 'Удостоверение о ПК — ОВЗ, 36 ч. (Дубровина В.В.)',
-    topic: 'ПК · 2026',
-    href: u('pk-ovz-udostoverenie-dubrovina-2026.jpg'),
-    format: 'JPG',
-  },
-  {
-    title: 'Приказ № 199-ОД — фестиваль педагогических практик (СТиЭМ)',
-    topic: 'Приказ',
-    href: u('prikaz-stiem-festival-199-2026.jpg'),
-    format: 'JPG',
-  },
-  {
-    title: 'Приказ № 127-ОД — методический марафон «Молодая смена»',
-    topic: 'Приказ',
-    href: u('prikaz-method-marathon-127-2026.jpg'),
-    format: 'JPG',
-  },
-  {
-    title: 'Приказ № 137-ОД — ШМО наставников',
-    topic: 'Приказ',
-    href: u('prikaz-shmo-nastavniki-137-2026.jpg'),
-    format: 'JPG',
-  },
-  {
-    title: 'Приказ № 585-ОД — ГМО учителей иностранного языка (декабрь 2025)',
-    topic: 'Приказ',
-    href: u('prikaz-gmo-inostr-585-2025.jpg'),
-    format: 'JPG',
-  },
-  {
+    group: 'spravki',
     title: 'Справка — классное руководство 6А (2025–2026 уч. г.)',
     topic: 'Справка',
     href: u('spravka-klassny-rukovoditel-6a-2026.jpg'),
     format: 'JPG',
   },
   {
+    group: 'spravki',
     title: 'Выписка из приказа № 403/1-ОД — внеурочная деятельность',
     topic: 'Внеурочка',
     href: u('vypiska-vneurochka-403-2026.jpg'),
     format: 'JPG',
   },
   {
-    title: 'Сертификат — игропрактика «Pro-функциональность» (Дубровина В.В.)',
+    group: 'dpo',
+    title: 'Удостоверение о ПК — ОВЗ, 36 ч. (Дубровина В.В.)',
+    topic: 'ПК · 2026',
+    href: u('pk-ovz-udostoverenie-dubrovina-2026.jpg'),
+    format: 'JPG',
+  },
+  {
+    group: 'dpo',
+    title: 'Сертификат — игропрактика «Pro-функциональность»',
     topic: 'ПК · 2025',
-    href: `${base}assets/uploads/dubrovina-portfolio.pdf`,
+    href: u('dubrovina-portfolio.pdf'),
     format: 'PDF',
   },
-  { title: 'Справка о публикации — взаимодействие органов власти и школ', topic: 'Вестник науки', href: `${base}assets/uploads/doc-1.pdf`, format: 'PDF' },
-  { title: 'Сертификат о публикации — взаимодействие органов власти и школ', topic: 'Вестник науки', href: `${base}assets/uploads/doc-2.pdf`, format: 'PDF' },
-  { title: 'Справка о публикации — управление госслужбой', topic: 'Вестник науки', href: `${base}assets/uploads/doc-1-alt.pdf`, format: 'PDF' },
-  { title: 'Сертификат о публикации — управление госслужбой', topic: 'Вестник науки', href: `${base}assets/uploads/doc-2-alt.pdf`, format: 'PDF' },
-  { title: 'Свидетельство Инфоурок — тест Spotlight 4', topic: 'Методика', href: `${base}assets/uploads/cert-infourok-spotlight4-test.jpg`, format: 'JPG' },
-  { title: 'Свидетельство Инфоурок — Was/Were Spotlight 5', topic: 'Методика', href: `${base}assets/uploads/cert-infourok-spotlight5-was-were.jpg`, format: 'JPG' },
-  { title: 'Благодарственные письма', topic: 'Школа', href: `${base}assets/uploads/letters-thanks.pdf`, format: 'PDF' },
-  { title: 'Сертификат СТиЭМ — Дубровина В.В.', topic: 'Проекты', href: `${base}assets/uploads/cert-stiem.pdf`, format: 'PDF' },
-  { title: 'Сертификат куратора', topic: 'Проекты', href: `${base}assets/uploads/cert-curator.jpg`, format: 'JPG' },
+  {
+    group: 'certs',
+    title: 'Сертификат — «БлогLishPredlog-2026» (PDF)',
+    topic: 'Сертификат',
+    href: u('cert-bloglishpredlog-2026.pdf'),
+    format: 'PDF',
+  },
+  {
+    group: 'certs',
+    title: 'Скан — «БлогLishPredlog-2026»',
+    topic: 'Сертификат',
+    href: u('cert-bloglishpredlog-2026.jpg'),
+    format: 'JPG',
+  },
+  {
+    group: 'certs',
+    title: 'Благодарность — «А ну-ка, девочки!» (классный руководитель)',
+    topic: 'Грамота',
+    href: u('blagodarnost-anuka-6a-dubrovina-2026.jpg'),
+    format: 'JPG',
+  },
+  {
+    group: 'projects',
+    title: 'Сертификат СТиЭМ — участник',
+    topic: 'СТиЭМ',
+    href: u('cert-stiem.pdf'),
+    format: 'PDF',
+  },
+  { group: 'projects', title: 'Сертификат куратора', topic: 'СТиЭМ', href: u('cert-curator.jpg'), format: 'JPG' },
+  {
+    group: 'pubs',
+    title: 'Справка о публикации — взаимодействие органов власти и школ',
+    topic: 'Вестник науки',
+    href: u('doc-1.pdf'),
+    format: 'PDF',
+  },
+  {
+    group: 'pubs',
+    title: 'Сертификат о публикации — взаимодействие органов власти и школ',
+    topic: 'Вестник науки',
+    href: u('doc-2.pdf'),
+    format: 'PDF',
+  },
+  {
+    group: 'pubs',
+    title: 'Справка о публикации — управление госслужбой',
+    topic: 'Вестник науки',
+    href: u('doc-1-alt.pdf'),
+    format: 'PDF',
+  },
+  {
+    group: 'pubs',
+    title: 'Сертификат о публикации — управление госслужбой',
+    topic: 'Вестник науки',
+    href: u('doc-2-alt.pdf'),
+    format: 'PDF',
+  },
+  {
+    group: 'method',
+    title: 'Свидетельство Инфоурок — тест Spotlight 4',
+    topic: 'Инфоурок',
+    href: u('cert-infourok-spotlight4-test.jpg'),
+    format: 'JPG',
+  },
+  {
+    group: 'method',
+    title: 'Свидетельство Инфоурок — Was/Were Spotlight 5',
+    topic: 'Инфоурок',
+    href: u('cert-infourok-spotlight5-was-were.jpg'),
+    format: 'JPG',
+  },
 ];
 
-export const teacherCertGallery = galleryItems.filter((i) => i.layout === 'portrait');
-export const classroomGallery = galleryItems.filter((i) => i.layout !== 'portrait');
+export const copyDocumentGroups = [
+  { title: 'Приказы', items: documents.filter((d) => d.group === 'prikazy') },
+  { title: 'Справки и выписки', items: documents.filter((d) => d.group === 'spravki') },
+  { title: 'Сертификаты и грамоты (сканы)', items: documents.filter((d) => d.group === 'certs') },
+  { title: 'Публикации (подтверждения)', items: documents.filter((d) => d.group === 'pubs') },
+  { title: 'СТиЭМ и проекты', items: documents.filter((d) => d.group === 'projects') },
+  { title: 'Методические материалы', items: documents.filter((d) => d.group === 'method') },
+  { title: 'Повышение квалификации', items: documents.filter((d) => d.group === 'dpo') },
+  { title: 'Сборники', items: documents.filter((d) => d.group === 'bundle') },
+];
+
+export const dpoDocuments = documents.filter((d) => d.group === 'dpo');
+
+export const dpoGallery = [
+  {
+    title: 'Удостоверение о ПК — ОВЗ (36 ч.)',
+    tag: 'ИРО Сахалинской области · 2026',
+    href: u('pk-ovz-udostoverenie-dubrovina-2026.jpg'),
+    thumb: u('pk-ovz-udostoverenie-dubrovina-2026.jpg'),
+  },
+];
+
+/** @deprecated — legacy MediaGallery */
+export const galleryItems = [...classroomGallery];
 
 export const nav = [
   { id: 'portrait', label: 'Обо мне', homeHash: '#portrait' },
   { id: 'portfolio', label: 'Портфолио', path: '/portfolio' },
-  { id: 'students', label: 'Ученики', homeHash: '#students' },
+  { id: 'students', label: 'Грамоты учеников', homeHash: '#students' },
   { id: 'contact', label: 'Контакты', homeHash: '#contact' },
 ];
 
@@ -596,9 +703,14 @@ export const upbringingTimeline = [
     text: 'Грамота за «Марш Мира» и благодарность за ярмарку «Народы России» — см. галерею достижений учеников (5 «Г»).',
   },
   {
+    time: 'Лагерь',
+    title: 'Летний дневной лагерь — экскурсии',
+    text: 'Приказы № 277, 296, 297: сопровождение детей (зоопарк, порт Корсакова, маршрут Bi.nom) — сканы в разделе «Копии документов».',
+  },
+  {
     time: 'Внеурочка',
     title: '«Разговоры о важном» · «Россия — мои горизонты»',
-    text: 'Выписка из приказа о внеурочной деятельности: духовно-нравственное и социальное направления (2025–2026).',
+    text: 'Выписка из приказа № 403/1-ОД о внеурочной деятельности (2025–2026).',
   },
   { time: 'Кружки', title: 'Speaking Club / китайский', text: 'Развитие речи и знакомство с культурой стран изучаемого языка.' },
 ];
@@ -612,6 +724,6 @@ export const healthCards = [
 export const stats = [
   { value: 2, suffix: '', label: 'статьи в журнале «Вестник науки»' },
   { value: 2, suffix: '', label: 'разработки на Инфоурок (Spotlight)' },
-  { value: 10, suffix: '', label: 'достижений учеников в галерее' },
-  { value: 9, suffix: '', label: 'документов педагога в материалах' },
+  { value: studentAchievements.length, suffix: '', label: 'достижений учеников в галерее' },
+  { value: documents.length, suffix: '', label: 'файлов в копиях документов' },
 ];

@@ -126,9 +126,9 @@ export function HomePage({ onSectionChange }) {
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <Reveal>
             <p className="eyebrow">Результаты</p>
-            <h2 className="mt-1 max-w-2xl font-display text-3xl font-semibold md:text-4xl">Галерея достижений учеников</h2>
+            <h2 className="mt-1 max-w-2xl font-display text-3xl font-semibold md:text-4xl">Грамоты и достижения учеников</h2>
             <p className="mt-2 max-w-xl text-sm text-mist md:text-base">
-              Работы, олимпиадные баллы, грамоты классов и дипломы учеников — отдельно от документов педагога.
+              Олимпиадные работы, дипломы и сертификаты конкурсов (МАОУ СОШ № 20, Южно-Сахалинск) — отдельно от документов педагога.
             </p>
           </Reveal>
           <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">

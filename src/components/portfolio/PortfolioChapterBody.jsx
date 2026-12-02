@@ -3,7 +3,11 @@ import {
   careerYears,
   careerTimeline,
   classroomGallery,
-  documents,
+  copyDocumentGroups,
+  dpoDocuments,
+  dpoGallery,
+  orderCopyGallery,
+  pedagogyGallery,
   educationProfile,
   healthCards,
   methodTheme,
@@ -31,7 +35,7 @@ export function PortfolioChapterBody({ slug, onOpenProject }) {
     case 'pubs':
       return <PublicationsSection embedded />;
     case 'pedagogy':
-      return <PedagogyBody onOpenProject={onOpenProject} />;
+      return <PedagogyBody onOpenProject={onOpenProject} gallery={pedagogyGallery} />;
     case 'extra':
       return <ExtraBody />;
     case 'method':
@@ -40,15 +44,15 @@ export function PortfolioChapterBody({ slug, onOpenProject }) {
       return <GalleryGrid items={classroomGallery} columns="grid-cols-2 lg:grid-cols-2" />;
     case 'dpo':
       return (
-        <DocumentList
-          items={documents.filter(
-            (d) => d.topic.includes('ПК') || d.title.includes('Удостоверение') || d.title.includes('Pro-функциональность')
-          )}
-          compact
-        />
+        <>
+          <GalleryGrid items={dpoGallery} columns="grid-cols-1 sm:grid-cols-2" />
+          <div className="mt-6">
+            <DocumentList items={dpoDocuments} compact />
+          </div>
+        </>
       );
     case 'copies':
-      return <DocumentList items={documents} />;
+      return <CopiesBody />;
     default:
       return null;
   }
@@ -129,7 +133,31 @@ function OverviewBody() {
   );
 }
 
-function PedagogyBody({ onOpenProject }) {
+function CopiesBody() {
+  return (
+  <>
+    <p className="mb-5 text-sm text-mist">
+      Официальные копии: приказы МАОУ СОШ № 20, справки, подтверждения публикаций и методических материалов — по образцу раздела «Копии документов» на Netfolio.
+    </p>
+    <GalleryGrid items={orderCopyGallery} columns="grid-cols-2 lg:grid-cols-3" />
+    <div className="mt-8 space-y-8">
+      {copyDocumentGroups.map(
+        (group) =>
+          group.items.length > 0 && (
+            <div key={group.title}>
+              <h3 className="font-display text-xl font-semibold">{group.title}</h3>
+              <div className="mt-3">
+                <DocumentList items={group.items} compact />
+              </div>
+            </div>
+          )
+      )}
+    </div>
+  </>
+  );
+}
+
+function PedagogyBody({ onOpenProject, gallery }) {
   return (
     <>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -160,6 +188,14 @@ function PedagogyBody({ onOpenProject }) {
           </article>
         ))}
       </div>
+      {gallery?.length > 0 && (
+        <div className="mt-8">
+          <h3 className="font-display text-xl font-semibold">СТиЭМ и наставничество</h3>
+          <div className="mt-3">
+            <GalleryGrid items={gallery} columns="grid-cols-1 sm:grid-cols-2" />
+          </div>
+        </div>
+      )}
     </>
   );
 }

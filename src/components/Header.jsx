@@ -15,7 +15,7 @@ const navIcons = {
 const navHints = {
   portrait: 'Фото и кратко о педагоге',
   portfolio: 'Разделы портфолио',
-  students: 'Грамоты, дипломы, баллы',
+  students: 'Олимпиады, грамоты, Junior Jack',
   contact: 'Почта и адрес',
 };
 
