@@ -58,9 +58,9 @@ export const portfolioChapters = [
   {
     slug: 'overview',
     id: 'portfolio-overview',
-    label: 'Общие сведения',
+    label: 'Общие сведения · диплом',
     title: '1. Общие сведения',
-    lead: 'ФИО, образование, стаж, методическая тема — как в портфолио Netfolio.',
+    lead: 'ФИО, скан диплома бакалавра, стаж, методическая тема — как в портфолио Netfolio.',
   },
   {
     slug: 'certs',
@@ -649,6 +649,7 @@ export const galleryItems = [...classroomGallery];
 
 export const nav = [
   { id: 'portrait', label: 'Обо мне', homeHash: '#portrait' },
+  { id: 'education', label: 'Образование', homeHash: '#education' },
   { id: 'portfolio', label: 'Портфолио', path: '/portfolio' },
   { id: 'students', label: 'Грамоты учеников', homeHash: '#students' },
   { id: 'contact', label: 'Контакты', homeHash: '#contact' },

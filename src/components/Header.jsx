@@ -1,19 +1,21 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Briefcase, ChevronDown, GraduationCap, Home, LayoutGrid, Users } from 'lucide-react';
+import { Briefcase, ChevronDown, Home, LayoutGrid, Mail, School, Users } from 'lucide-react';
 import { nav } from '../data/content';
 import { lockPageScroll } from '../lib/scrollLock';
 
 const navIcons = {
   portrait: Home,
+  education: School,
   portfolio: Briefcase,
   students: Users,
-  contact: GraduationCap,
+  contact: Mail,
 };
 
 const navHints = {
   portrait: 'Фото и кратко о педагоге',
+  education: 'Диплом бакалавра и вузы',
   portfolio: 'Разделы портфолио',
   students: 'Олимпиады, грамоты, Junior Jack',
   contact: 'Почта и адрес',

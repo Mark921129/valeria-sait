@@ -2,15 +2,23 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { GraduationCap, Languages, Sparkles } from 'lucide-react';
-import { careerSince, careerYears, educationProfile, portfolioMeta, studentAchievements } from '../data/content';
+import {
+  careerSince,
+  careerYears,
+  educationGallery,
+  educationProfile,
+  portfolioMeta,
+  studentAchievements,
+} from '../data/content';
 import { PORTFOLIO_INDEX } from '../lib/routes';
+import { GalleryGrid } from '../components/GalleryGrid';
 import { Reveal } from '../components/Reveal';
 
 const asset = (path) => `${import.meta.env.BASE_URL}${path}`;
 
 export function HomePage({ onSectionChange }) {
   useEffect(() => {
-    const ids = ['top', 'portrait', 'students', 'contact'];
+    const ids = ['top', 'portrait', 'education', 'students', 'contact'];
     const sections = ids.map((id) => document.getElementById(id)).filter(Boolean);
     if (!sections.length || !('IntersectionObserver' in window)) return;
 
@@ -46,6 +54,9 @@ export function HomePage({ onSectionChange }) {
               <Link className="btn-primary" to={PORTFOLIO_INDEX}>
                 Портфолио педагога
               </Link>
+              <a className="btn-ghost" href="#education">
+                Диплом и образование
+              </a>
               <a className="btn-ghost" href="#students">
                 Достижения учеников
               </a>
@@ -115,21 +126,57 @@ export function HomePage({ onSectionChange }) {
               {careerYears < 5 ? 'года' : 'лет'}). Портфолио ведётся с {portfolioMeta.portfolioSince}.
             </p>
             <p className="mt-3 font-mono text-xs text-mist">{portfolioMeta.address}</p>
-            <div className="mt-4 space-y-2 border-t border-slate-300/40 pt-4 text-sm text-mist">
-              <p className="eyebrow mb-2">Образование</p>
-              {educationProfile.map((ed) => (
-                <p key={ed.level}>
-                  <span className="text-parchment">{ed.level}:</span> {ed.place}
-                  {ed.detail ? ` — ${ed.detail}` : ''}
-                </p>
-              ))}
-              <Link to="/portfolio/overview" className="inline-block text-jade hover:underline">
-                Диплом и общие сведения →
-              </Link>
-            </div>
-            <Link className="btn-primary mt-5 inline-flex" to={PORTFOLIO_INDEX}>
+            <a className="btn-primary mt-5 inline-flex" href="#education">
+              Диплом и образование
+            </a>
+            <Link className="btn-ghost mt-3 inline-flex" to={PORTFOLIO_INDEX}>
               Открыть портфолио
             </Link>
+          </Reveal>
+        </div>
+      </section>
+
+      <section id="education" className="section-y border-t border-slate-300/40">
+        <div className="mx-auto max-w-6xl px-5 md:px-8">
+          <Reveal>
+            <p className="eyebrow">Образование</p>
+            <h2 className="mt-1 font-display text-3xl font-semibold md:text-4xl">Диплом и высшее образование</h2>
+            <p className="mt-2 max-w-2xl text-sm text-mist md:text-base">
+              Бакалавриат (Мининский университет) и магистратура в процессе — со сканами, как в разделе «Общие сведения» портфолио.
+            </p>
+          </Reveal>
+          <Reveal delay={0.06} className="mt-6">
+            <div className="glass-panel p-5 md:p-6">
+              <dl className="space-y-4 text-sm">
+                {educationProfile.map((ed) => (
+                  <div key={ed.level} className="border-b border-slate-300/40 pb-4 last:border-0 last:pb-0">
+                    <dt className="font-mono text-xs uppercase tracking-widest text-gold">{ed.level}</dt>
+                    <dd className="mt-1 text-parchment">{ed.place}</dd>
+                    {ed.detail && <dd className="mt-1 text-mist">{ed.detail}</dd>}
+                    {(ed.href || ed.pdf) && (
+                      <dd className="mt-2 flex flex-wrap gap-3 font-mono text-xs">
+                        {ed.href && (
+                          <a href={ed.href} target="_blank" rel="noopener noreferrer" className="text-jade hover:underline">
+                            Скан диплома (JPG) →
+                          </a>
+                        )}
+                        {ed.pdf && (
+                          <a href={ed.pdf} target="_blank" rel="noopener noreferrer" className="text-jade hover:underline">
+                            Копия диплома (PDF) →
+                          </a>
+                        )}
+                      </dd>
+                    )}
+                  </div>
+                ))}
+              </dl>
+              <div className="mt-6 max-w-md">
+                <GalleryGrid items={educationGallery} columns="grid-cols-1" />
+              </div>
+              <Link to="/portfolio/overview" className="mt-4 inline-block text-sm text-jade hover:underline">
+                Портфолио · общие сведения (полный раздел) →
+              </Link>
+            </div>
           </Reveal>
         </div>
       </section>
