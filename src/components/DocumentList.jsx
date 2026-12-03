@@ -19,7 +19,7 @@ export function DocumentList({ items, compact = false }) {
                 {doc.title}
               </span>
               <span className="flex items-center gap-3 font-mono text-xs text-mist">
-                <span>{doc.topic}</span>
+                {!compact && doc.topic && <span>{doc.topic}</span>}
                 <span className="rounded-full border border-slate-400/45 bg-surface-muted/60 px-2 py-0.5">{doc.format}</span>
                 <ArrowUpRight size={16} className="text-gold transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </span>

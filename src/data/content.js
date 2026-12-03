@@ -58,16 +58,16 @@ export const portfolioChapters = [
   {
     slug: 'overview',
     id: 'portfolio-overview',
-    label: 'Общие сведения · диплом',
+    label: 'Общие сведения',
     title: '1. Общие сведения',
-    lead: 'ФИО, скан диплома бакалавра, стаж, методическая тема — как в портфолио Netfolio.',
+    lead: null,
   },
   {
     slug: 'certs',
     id: 'portfolio-certs',
     label: 'Сертификаты',
     title: '2. Мои сертификаты',
-    lead: 'Только конкурсы, грамоты и сертификаты педагога. Удостоверения о ПК — в разделе «ДПО». Приказы и справки — в «Копии документов».',
+    lead: null,
   },
   {
     slug: 'pubs',
@@ -81,7 +81,7 @@ export const portfolioChapters = [
     id: 'portfolio-pedagogy',
     label: 'Педагогическая работа',
     title: '4. Педагогическая деятельность',
-    lead: 'Проекты, СТиЭМ, здоровьесбережение.',
+    lead: null,
   },
   {
     slug: 'extra',
@@ -102,21 +102,21 @@ export const portfolioChapters = [
     id: 'portfolio-classroom',
     label: 'Мат. база',
     title: '7. Материальная база',
-    lead: 'Фото кабинета и уроков.',
+    lead: null,
   },
   {
     slug: 'dpo',
     id: 'portfolio-dpo',
     label: 'ДПО',
     title: '8. Дополнительное профессиональное образование',
-    lead: 'Все удостоверения о повышении квалификации — отдельно от «Моих сертификатов».',
+    lead: null,
   },
   {
     slug: 'copies',
     id: 'portfolio-copies',
     label: 'Копии документов',
     title: '9. Копии документов',
-    lead: 'Приказы, справки, грамоты и копии — по отдельным блокам. Роли по приказам указаны текстом.',
+    lead: null,
   },
 ];
 
@@ -132,34 +132,39 @@ export const contentNeeds = [
 
 /** Работы, грамоты и дипломы учеников (не документы педагога). */
 export const studentAchievements = [
-  { src: `${base}assets/uploads/student-an-valeria-85.jpg`, name: 'Ан Валерия', subtitle: 'Олимпиадная работа', score: 85 },
-  { src: `${base}assets/uploads/student-kondrashin-84.jpg`, name: 'Кондрашин Михаил Андреевич', subtitle: 'Олимпиадная работа', score: 84 },
-  { src: `${base}assets/uploads/student-kopyl-82.jpg`, name: 'Копыл Станислав Сергеевич', subtitle: 'Олимпиадная работа', score: 82 },
-  { src: `${base}assets/uploads/student-khadizha-82.jpg`, name: 'Раимбек кызы Хадиджа', subtitle: 'Олимпиадная работа', score: 82 },
+  { src: `${base}assets/uploads/student-an-valeria-85.jpg`, name: 'Ан Валерия', cardTitle: 'Ан Валерия', score: 85 },
+  {
+    src: `${base}assets/uploads/student-kondrashin-84.jpg`,
+    name: 'Кондрашин Михаил Андреевич',
+    cardTitle: 'Кондрашин Михаил',
+    score: 84,
+  },
+  { src: `${base}assets/uploads/student-kopyl-82.jpg`, name: 'Копыл Станислав Сергеевич', cardTitle: 'Копыл Станислав', score: 82 },
+  { src: `${base}assets/uploads/student-khadizha-82.jpg`, name: 'Раимбек кызы Хадиджа', cardTitle: 'Раимбек кызы Хадиджа', score: 82 },
   {
     src: u('award-anuka-6a-first-2026.jpg'),
     name: 'Команда 6А',
-    subtitle: 'I место · конкурс «А ну-ка, девочки!»',
+    cardTitle: 'Команда 6А — «А ну-ка, девочки!»',
   },
   {
     src: u('award-marsh-mira-5g-2026.jpg'),
     name: '5 «Г» класс',
-    subtitle: 'Грамота · коллективное дело «Марш Мира»',
+    cardTitle: '5 «Г» — «Марш Мира»',
   },
   {
     src: u('award-blago-yarmarka-5g-2026.jpg'),
     name: '5 «Г» класс',
-    subtitle: 'Благодарность · ярмарка «Народы России»',
+    cardTitle: '5 «Г» — «Народы России»',
   },
   {
     src: u('student-ten-daniil-juniorjack-diploma-2.jpg'),
     name: 'Тен Даниил Антонович',
-    subtitle: 'Диплом II степени · Junior Jack · 3 класс · 32/35',
+    cardTitle: 'Тен Даниил — Junior Jack',
   },
   {
     src: u('student-ponomarev-juniorjack-cert.jpg'),
     name: 'Пономарёв Григорий Петрович',
-    subtitle: 'Сертификат · Junior Jack · 7 класс · 27/35',
+    cardTitle: 'Пономарёв Григорий — Junior Jack',
   },
 ];
 
@@ -205,26 +210,22 @@ export const infourokMaterials = [
 /** Мои сертификаты — только грамоты и сертификаты педагога (Netfolio: certificates). */
 export const teacherCertGallery = [
   {
-    title: 'Сертификат — конкурс «БлогLishPredlog-2026»',
-    tag: 'Сахалин · 2026',
+    title: '«БлогLishPredlog-2026»',
     href: u('cert-bloglishpredlog-2026.jpg'),
     thumb: u('cert-bloglishpredlog-2026.jpg'),
   },
   {
-    title: 'Благодарность — помощь в конкурсе «А ну-ка, девочки!» (6А)',
-    tag: 'Классный руководитель',
+    title: 'Благодарность — «А ну-ка, девочки!»',
     href: u('blagodarnost-anuka-6a-dubrovina-2026.jpg'),
     thumb: u('blagodarnost-anuka-6a-dubrovina-2026.jpg'),
   },
   {
-    title: 'Сертификат куратора проектной деятельности (СТиЭМ)',
-    tag: 'СТиЭМ',
+    title: 'Куратор СТиЭМ',
     href: u('cert-curator.jpg'),
     thumb: u('cert-curator.jpg'),
   },
   {
-    title: 'Сертификат участника фестиваля СТиЭМ',
-    tag: 'СТиЭМ',
+    title: 'Фестиваль СТиЭМ',
     href: u('cert-stiem.pdf'),
     thumb: u('cert-stiem-preview.jpg'),
   },
@@ -637,8 +638,7 @@ export const dpoGallery = [
 
 export const educationGallery = [
   {
-    title: 'Диплом бакалавра · Мининский университет',
-    tag: '44.03.05 · два профиля · 06.07.2022',
+    title: 'Диплом бакалавра',
     href: u('diploma-bachelor-minin-2022.jpg'),
     thumb: u('diploma-bachelor-minin-2022.jpg'),
   },

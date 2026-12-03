@@ -141,41 +141,20 @@ export function HomePage({ onSectionChange }) {
           <Reveal>
             <p className="eyebrow">Образование</p>
             <h2 className="mt-1 font-display text-3xl font-semibold md:text-4xl">Диплом и высшее образование</h2>
-            <p className="mt-2 max-w-2xl text-sm text-mist md:text-base">
-              Бакалавриат (Мининский университет) и магистратура в процессе — со сканами, как в разделе «Общие сведения» портфолио.
-            </p>
           </Reveal>
           <Reveal delay={0.06} className="mt-6">
             <div className="glass-panel p-5 md:p-6">
-              <dl className="space-y-4 text-sm">
+              <dl className="space-y-3 text-sm">
                 {educationProfile.map((ed) => (
-                  <div key={ed.level} className="border-b border-slate-300/40 pb-4 last:border-0 last:pb-0">
-                    <dt className="font-mono text-xs uppercase tracking-widest text-gold">{ed.level}</dt>
-                    <dd className="mt-1 text-parchment">{ed.place}</dd>
-                    {ed.detail && <dd className="mt-1 text-mist">{ed.detail}</dd>}
-                    {(ed.href || ed.pdf) && (
-                      <dd className="mt-2 flex flex-wrap gap-3 font-mono text-xs">
-                        {ed.href && (
-                          <a href={ed.href} target="_blank" rel="noopener noreferrer" className="text-jade hover:underline">
-                            Скан диплома (JPG) →
-                          </a>
-                        )}
-                        {ed.pdf && (
-                          <a href={ed.pdf} target="_blank" rel="noopener noreferrer" className="text-jade hover:underline">
-                            Копия диплома (PDF) →
-                          </a>
-                        )}
-                      </dd>
-                    )}
+                  <div key={ed.level}>
+                    <dt className="text-parchment">{ed.level}</dt>
+                    <dd className="text-mist">{ed.place}</dd>
                   </div>
                 ))}
               </dl>
               <div className="mt-6 max-w-md">
                 <GalleryGrid items={educationGallery} columns="grid-cols-1" />
               </div>
-              <Link to="/portfolio/overview" className="mt-4 inline-block text-sm text-jade hover:underline">
-                Портфолио · общие сведения (полный раздел) →
-              </Link>
             </div>
           </Reveal>
         </div>
@@ -186,9 +165,6 @@ export function HomePage({ onSectionChange }) {
           <Reveal>
             <p className="eyebrow">Результаты</p>
             <h2 className="mt-1 max-w-2xl font-display text-3xl font-semibold md:text-4xl">Грамоты и достижения учеников</h2>
-            <p className="mt-2 max-w-xl text-sm text-mist md:text-base">
-              Олимпиадные работы, дипломы и сертификаты конкурсов (МАОУ СОШ № 20, Южно-Сахалинск) — отдельно от документов педагога.
-            </p>
           </Reveal>
           <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
             {studentAchievements.map((s, i) => (
@@ -214,8 +190,7 @@ export function HomePage({ onSectionChange }) {
                       )}
                     </div>
                     <div className="p-3">
-                      <p className="font-display text-sm leading-snug">{s.name}</p>
-                      {s.subtitle && <p className="mt-1 text-xs text-mist">{s.subtitle}</p>}
+                      <p className="font-display text-sm leading-snug">{s.cardTitle || s.name}</p>
                     </div>
                   </motion.a>
                 </motion.article>

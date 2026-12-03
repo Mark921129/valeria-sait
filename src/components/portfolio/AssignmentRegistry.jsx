@@ -9,10 +9,8 @@ export function AssignmentRegistry({ items }) {
       {items.map((row, i) => (
         <Reveal key={row.id} delay={i * 0.03}>
           <li className="surface-card p-4 md:p-5">
-            <p className="font-mono text-[0.68rem] uppercase tracking-widest text-gold">{row.order}</p>
-            <h4 className="mt-1 font-display text-lg text-parchment">{row.title}</h4>
-            <p className="mt-2 text-sm font-medium text-jade">{row.role}</p>
-            {row.detail && <p className="mt-1 text-sm text-mist">{row.detail}</p>}
+            <h4 className="font-display text-lg text-parchment">{row.title}</h4>
+            <p className="mt-1 text-sm text-mist">{row.role}</p>
             {row.href && (
               <a
                 href={row.href}

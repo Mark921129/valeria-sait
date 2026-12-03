@@ -26,8 +26,7 @@ export function PortfolioChapterPage({ onOpenProject }) {
           <div className="min-w-0">
             <PortfolioMobileToc currentSlug={slug} />
             <Reveal>
-              <h1 className="font-display text-2xl font-semibold md:text-3xl">{chapter.title}</h1>
-              {chapter.lead && <p className="mt-2 text-sm text-mist">{chapter.lead}</p>}
+              <h1 className="font-display text-2xl font-semibold md:text-3xl">{chapter.label}</h1>
             </Reveal>
             <div className="mt-6">
               <PortfolioChapterBody slug={slug} onOpenProject={onOpenProject} />

@@ -46,8 +46,7 @@ export function MediaGallery() {
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/20 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-4">
-                  <p className="font-mono text-[0.65rem] uppercase tracking-wider text-gold">{item.tag}</p>
-                  <p className="mt-1 font-display text-sm leading-snug">{item.title}</p>
+                  <p className="font-display text-sm leading-snug">{item.title}</p>
                 </div>
                 <ZoomIn className="absolute right-3 top-3 opacity-0 transition group-hover:opacity-100" size={18} />
               </button>

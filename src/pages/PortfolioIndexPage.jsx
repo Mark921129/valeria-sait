@@ -24,8 +24,7 @@ export function PortfolioIndexPage() {
                   className="group surface-card flex items-center justify-between gap-3 px-5 py-4 transition hover:border-jade/45"
                 >
                   <span>
-                    <span className="font-display text-lg text-parchment group-hover:text-jade">{ch.title}</span>
-                    {ch.lead && <span className="mt-1 block text-xs text-mist">{ch.lead}</span>}
+                    <span className="font-display text-lg text-parchment group-hover:text-jade">{ch.label}</span>
                   </span>
                   <ArrowUpRight size={18} className="shrink-0 text-mist transition group-hover:text-gold" />
                 </Link>

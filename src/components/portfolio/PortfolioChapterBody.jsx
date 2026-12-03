@@ -9,13 +9,10 @@ import {
   educationGallery,
   educationProfile,
   healthCards,
-  methodTheme,
   officialAssignments,
-  portfolioMeta,
   prikazyCopyGallery,
   projects,
   spravkiCopyGallery,
-  stats,
   teacherCertDocuments,
   teacherCertGallery,
   upbringingTimeline,
@@ -26,9 +23,6 @@ import { DocumentList } from '../DocumentList';
 import { GalleryGrid } from '../GalleryGrid';
 import { MethodTabs } from '../MethodTabs';
 import { PublicationsSection } from '../PublicationsSection';
-import { SkillChips } from '../SkillChips';
-import { StatCounter } from '../StatCounter';
-import { Reveal } from '../Reveal';
 import { AssignmentRegistry } from './AssignmentRegistry';
 
 export function PortfolioChapterBody({ slug, onOpenProject }) {
@@ -66,38 +60,20 @@ export function PortfolioChapterBody({ slug, onOpenProject }) {
 function OverviewBody() {
   return (
     <>
-      <p className="mb-6 text-sm text-mist">
-        Портфолио ведётся с {portfolioMeta.portfolioSince}. {portfolioMeta.address}
-      </p>
-
-      <div className="glass-panel mb-6 p-5 md:p-6">
-        <p className="eyebrow">Образование</p>
-        <h3 className="mt-1 font-display text-2xl font-semibold">Высшее и профессиональная подготовка</h3>
-        <dl className="mt-4 space-y-4 text-sm">
+      <section className="mb-6">
+        <h3 className="font-display text-xl font-semibold">Образование</h3>
+        <dl className="mt-3 space-y-3 text-sm">
           {educationProfile.map((ed) => (
-            <div key={ed.level} className="border-b border-slate-300/40 pb-4 last:border-0 last:pb-0">
-              <dt className="font-mono text-xs uppercase tracking-widest text-gold">{ed.level}</dt>
-              <dd className="mt-1 text-parchment">{ed.place}</dd>
-              {ed.detail && <dd className="mt-1 text-mist">{ed.detail}</dd>}
-              <dd className="mt-2 flex flex-wrap gap-3 font-mono text-xs">
-                {ed.href && (
-                  <a href={ed.href} target="_blank" rel="noopener noreferrer" className="text-jade hover:underline">
-                    Скан диплома (JPG) →
-                  </a>
-                )}
-                {ed.pdf && (
-                  <a href={ed.pdf} target="_blank" rel="noopener noreferrer" className="text-jade hover:underline">
-                    Копия диплома (PDF) →
-                  </a>
-                )}
-              </dd>
+            <div key={ed.level}>
+              <dt className="text-parchment">{ed.level}</dt>
+              <dd className="text-mist">{ed.place}</dd>
             </div>
           ))}
         </dl>
-        <div className="mt-5">
+        <div className="mt-4 max-w-md">
           <GalleryGrid items={educationGallery} columns="grid-cols-1" />
         </div>
-      </div>
+      </section>
 
       <dl className="space-y-3 font-mono text-sm text-mist">
         <div className="flex justify-between gap-4 border-b border-slate-300/40 pb-3">
@@ -142,20 +118,6 @@ function OverviewBody() {
           </tbody>
         </table>
       </div>
-      <div className="mt-5 grid grid-cols-2 gap-2 lg:grid-cols-4">
-        {stats.map((s, i) => (
-          <Reveal key={s.label} delay={i * 0.04}>
-            <StatCounter value={s.value} suffix={s.suffix} label={s.label} />
-          </Reveal>
-        ))}
-      </div>
-      <div className="glass-panel mt-4 p-5">
-        <h4 className="font-display text-lg">Методическая тема</h4>
-        <p className="mt-3 text-sm leading-relaxed text-mist">{methodTheme}</p>
-      </div>
-      <div className="mt-4">
-        <SkillChips />
-      </div>
     </>
   );
 }
@@ -165,11 +127,8 @@ function CertsBody() {
     <>
       <GalleryGrid items={teacherCertGallery} columns="grid-cols-2 lg:grid-cols-3" />
       {teacherCertDocuments.length > 0 && (
-        <div className="mt-8">
-          <h3 className="font-display text-xl font-semibold">Файлы для скачивания</h3>
-          <div className="mt-3">
-            <DocumentList items={teacherCertDocuments} compact />
-          </div>
+        <div className="mt-6">
+          <DocumentList items={teacherCertDocuments} compact />
         </div>
       )}
     </>
@@ -181,7 +140,6 @@ function CopiesBody() {
     <>
       <div className="mb-8">
         <h3 className="font-display text-xl font-semibold">Назначения по приказам и справкам</h3>
-        <p className="mt-2 text-sm text-mist">Как в документах: должность, роль, участие в ГИА, СТиЭМ, лагере.</p>
         <div className="mt-4">
           <AssignmentRegistry items={officialAssignments} />
         </div>
