@@ -31,9 +31,9 @@ function AppShell() {
       scrollApi.scrollToTop();
       return;
     }
-    if (!location.hash) return;
+    if (!location.hash) return undefined;
     const id = location.hash.slice(1);
-    const timer = window.setTimeout(() => scrollApi.scrollToSectionId(id), 80);
+    const timer = window.setTimeout(() => scrollApi.scrollToSectionId(id), 0);
     return () => window.clearTimeout(timer);
   }, [location.pathname, location.hash]);
 

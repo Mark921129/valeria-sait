@@ -24,6 +24,7 @@ export function Header({ progress, activeSection, onHomeSectionSelect }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const menuRef = useRef(null);
+  const pendingHomeSectionRef = useRef(null);
 
   const activeItem =
     nav.find((n) => n.id === activeSection) ||
@@ -58,21 +59,29 @@ export function Header({ progress, activeSection, onHomeSectionSelect }) {
     };
   }, [menuOpen]);
 
+  /** Прокрутка строго после закрытия меню и снятия scroll-lock. */
+  useEffect(() => {
+    if (menuOpen || location.pathname !== '/') return undefined;
+    const sectionId = pendingHomeSectionRef.current;
+    if (!sectionId) return undefined;
+    pendingHomeSectionRef.current = null;
+    const id = window.setTimeout(() => scrollApi.scrollToSectionId(sectionId), 0);
+    return () => window.clearTimeout(id);
+  }, [menuOpen, location.pathname, location.hash]);
+
   const goHomeSection = (item) => {
     const sectionId = item.homeSection;
     if (!sectionId) return;
-    document.body.dataset.pendingScrollSection = sectionId;
+    pendingHomeSectionRef.current = sectionId;
     onHomeSectionSelect?.(item.id);
     setMenuOpen(false);
 
     if (location.pathname !== '/') {
       navigate({ pathname: '/', hash: sectionId });
-      scrollApi.scheduleScrollToSection(sectionId);
       return;
     }
 
     navigate({ pathname: '/', hash: sectionId });
-    scrollApi.scheduleScrollToSection(sectionId);
   };
 
   return (

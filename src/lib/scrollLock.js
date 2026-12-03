@@ -1,41 +1,20 @@
 import { scrollApi } from './scrollApi';
 
-/** Блокировка фона без ломания прокрутки внутри выпадающих меню (iOS). */
+/** Блокируем только overflow — без position:fixed, иначе после меню якорь не крутится. */
 export function lockPageScroll() {
-  const y = window.scrollY;
-  const body = document.body;
   const html = document.documentElement;
+  const body = document.body;
 
   scrollApi.lenis?.stop();
 
-  body.dataset.scrollLockY = String(y);
-  body.style.position = 'fixed';
-  body.style.top = `-${y}px`;
-  body.style.left = '0';
-  body.style.right = '0';
-  body.style.width = '100%';
+  const prevHtml = html.style.overflow;
+  const prevBody = body.style.overflow;
   html.style.overflow = 'hidden';
+  body.style.overflow = 'hidden';
 
   return () => {
-    const pendingSection = body.dataset.pendingScrollSection;
-    const restoreY = Number(body.dataset.scrollLockY || 0);
-    delete body.dataset.scrollLockY;
-    body.style.position = '';
-    body.style.top = '';
-    body.style.left = '';
-    body.style.right = '';
-    body.style.width = '';
-    html.style.overflow = '';
-
+    html.style.overflow = prevHtml;
+    body.style.overflow = prevBody;
     scrollApi.lenis?.start();
-
-    if (pendingSection) {
-      delete body.dataset.pendingScrollSection;
-      scrollApi.scheduleScrollToSection(pendingSection);
-      return;
-    }
-
-    window.scrollTo(0, restoreY);
-    scrollApi.lenis?.scrollTo(restoreY, { immediate: true, force: true });
   };
 }
