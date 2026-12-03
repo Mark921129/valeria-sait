@@ -31,7 +31,7 @@ export function lockPageScroll() {
 
     if (pendingSection) {
       delete body.dataset.pendingScrollSection;
-      window.setTimeout(() => scrollApi.scrollToSectionId(pendingSection), 0);
+      scrollApi.scheduleScrollToSection(pendingSection);
       return;
     }
 

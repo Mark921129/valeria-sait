@@ -32,7 +32,9 @@ function AppShell() {
       return;
     }
     if (!location.hash) return;
-    scrollApi.scrollToSectionId(location.hash.slice(1));
+    const id = location.hash.slice(1);
+    const timer = window.setTimeout(() => scrollApi.scrollToSectionId(id), 80);
+    return () => window.clearTimeout(timer);
   }, [location.pathname, location.hash]);
 
   useEffect(() => {

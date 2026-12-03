@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Briefcase, ChevronDown, Home, LayoutGrid, Mail, School, Users } from 'lucide-react';
 import { nav } from '../data/content';
 import { lockPageScroll } from '../lib/scrollLock';
+import { scrollApi } from '../lib/scrollApi';
 const navIcons = {
   portrait: Home,
   education: School,
@@ -66,10 +67,12 @@ export function Header({ progress, activeSection, onHomeSectionSelect }) {
 
     if (location.pathname !== '/') {
       navigate({ pathname: '/', hash: sectionId });
+      scrollApi.scheduleScrollToSection(sectionId);
       return;
     }
 
     navigate({ pathname: '/', hash: sectionId });
+    scrollApi.scheduleScrollToSection(sectionId);
   };
 
   return (
