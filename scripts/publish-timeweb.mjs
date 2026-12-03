@@ -1,4 +1,4 @@
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -22,10 +22,24 @@ if (!existsSync(builtHtml)) {
   console.error('No index.html in dist');
   process.exit(1);
 }
-cpSync(builtHtml, join(root, 'index.html'));
-if (existsSync(join(dist, '404.html'))) {
-  cpSync(join(dist, '404.html'), join(root, '404.html'));
+
+/** Абсолютные /assets/ — иначе на /portfolio/* ломается загрузка JS при обновлении страницы. */
+function toTimewebHtml(srcPath) {
+  return readFileSync(srcPath, 'utf8')
+    .replace(/href="\.\/assets\//g, 'href="/assets/')
+    .replace(/src="\.\/assets\//g, 'src="/assets/');
 }
+
+writeFileSync(join(root, 'index.html'), toTimewebHtml(builtHtml));
+writeFileSync(join(target, 'index.html'), toTimewebHtml(builtHtml));
+
+const dist404 = join(dist, '404.html');
+if (existsSync(dist404)) {
+  const html404 = toTimewebHtml(dist404);
+  writeFileSync(join(root, '404.html'), html404);
+  writeFileSync(join(target, '404.html'), html404);
+}
+
 rmSync(join(root, 'assets'), { recursive: true, force: true });
 cpSync(join(dist, 'assets'), join(root, 'assets'), { recursive: true });
 

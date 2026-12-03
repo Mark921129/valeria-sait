@@ -19,7 +19,8 @@ function runCapture(cmd) {
 const message = process.argv.slice(2).join(' ') || `deploy: ${new Date().toISOString().slice(0, 10)}`;
 
 console.log('\n1/4 Build (Timeweb root /)');
-run('npm run build:timeweb');
+process.env.VITE_BASE_PATH = '/';
+run('npm run build:timeweb', { env: { ...process.env, VITE_BASE_PATH: '/' } });
 
 console.log('\n2/4 Publish → index.html, assets/, site/');
 run('npm run publish:timeweb');

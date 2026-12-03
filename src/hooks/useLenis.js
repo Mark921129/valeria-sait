@@ -14,7 +14,7 @@ export function useLenis(onScroll) {
       /* На телефоне — нативная вертикальная прокрутка; горизонтальные ленты через allowNestedScroll. */
       syncTouch: !coarse,
       allowNestedScroll: 'smooth',
-      anchors: { offset: scrollApi.headerOffset },
+      anchors: { offset: 0 },
       prevent: (node) => {
         if (!(node instanceof Element)) return false;
         return Boolean(
