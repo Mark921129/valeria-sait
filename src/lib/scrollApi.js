@@ -30,13 +30,16 @@ export const scrollApi = {
     window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
   },
 
-  scrollToSectionId(sectionId) {
+  scrollToSectionId(sectionId, attempt = 0) {
     if (!sectionId) return;
-    const run = () => {
-      const el = document.getElementById(sectionId);
-      if (!el) return;
-      this.scrollTo(el, { offset: this.headerOffset });
-    };
-    requestAnimationFrame(() => requestAnimationFrame(run));
+    const el = document.getElementById(sectionId);
+    if (!el) {
+      if (attempt < 30) {
+        window.setTimeout(() => this.scrollToSectionId(sectionId, attempt + 1), 50);
+      }
+      return;
+    }
+    this.lenis?.start();
+    this.scrollTo(el, { offset: this.headerOffset });
   },
 };

@@ -30,14 +30,20 @@ function toTimewebHtml(srcPath) {
     .replace(/src="\.\/assets\//g, 'src="/assets/');
 }
 
-writeFileSync(join(root, 'index.html'), toTimewebHtml(builtHtml));
-writeFileSync(join(target, 'index.html'), toTimewebHtml(builtHtml));
+const publishHtml = (relativeName, srcPath) => {
+  const fixed = toTimewebHtml(srcPath);
+  const tmp = join(root, `.publish-${relativeName}.tmp`);
+  writeFileSync(tmp, fixed);
+  cpSync(tmp, join(root, relativeName), { force: true });
+  cpSync(tmp, join(target, relativeName), { force: true });
+  rmSync(tmp, { force: true });
+};
+
+publishHtml('index.html', builtHtml);
 
 const dist404 = join(dist, '404.html');
 if (existsSync(dist404)) {
-  const html404 = toTimewebHtml(dist404);
-  writeFileSync(join(root, '404.html'), html404);
-  writeFileSync(join(target, '404.html'), html404);
+  publishHtml('404.html', dist404);
 }
 
 rmSync(join(root, 'assets'), { recursive: true, force: true });
@@ -49,4 +55,10 @@ for (const extra of ['font-comparison.html', 'color-comparison.html']) {
   const from = join(dist, extra);
   if (existsSync(from)) cpSync(from, join(root, extra));
 }
+
+const htaccess = join(dist, '.htaccess');
+if (existsSync(htaccess)) {
+  cpSync(htaccess, join(root, '.htaccess'));
+}
+
 console.log('Published: root index.html, assets/, site/');

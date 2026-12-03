@@ -4,8 +4,6 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Briefcase, ChevronDown, Home, LayoutGrid, Mail, School, Users } from 'lucide-react';
 import { nav } from '../data/content';
 import { lockPageScroll } from '../lib/scrollLock';
-import { scrollApi } from '../lib/scrollApi';
-
 const navIcons = {
   portrait: Home,
   education: School,
@@ -25,7 +23,6 @@ export function Header({ progress, activeSection, onHomeSectionSelect }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const menuRef = useRef(null);
-  const pendingHomeSectionRef = useRef(null);
 
   const activeItem =
     nav.find((n) => n.id === activeSection) ||
@@ -60,20 +57,10 @@ export function Header({ progress, activeSection, onHomeSectionSelect }) {
     };
   }, [menuOpen]);
 
-  /** Прокрутка после снятия scroll-lock с открытого меню. */
-  useEffect(() => {
-    if (menuOpen || location.pathname !== '/') return undefined;
-    const sectionId = pendingHomeSectionRef.current;
-    if (!sectionId) return undefined;
-    pendingHomeSectionRef.current = null;
-    const id = window.setTimeout(() => scrollApi.scrollToSectionId(sectionId), 48);
-    return () => window.clearTimeout(id);
-  }, [menuOpen, location.pathname, location.hash]);
-
   const goHomeSection = (item) => {
     const sectionId = item.homeSection;
     if (!sectionId) return;
-    pendingHomeSectionRef.current = sectionId;
+    document.body.dataset.pendingScrollSection = sectionId;
     onHomeSectionSelect?.(item.id);
     setMenuOpen(false);
 

@@ -17,6 +17,7 @@ export function lockPageScroll() {
   html.style.overflow = 'hidden';
 
   return () => {
+    const pendingSection = body.dataset.pendingScrollSection;
     const restoreY = Number(body.dataset.scrollLockY || 0);
     delete body.dataset.scrollLockY;
     body.style.position = '';
@@ -26,8 +27,15 @@ export function lockPageScroll() {
     body.style.width = '';
     html.style.overflow = '';
 
-    window.scrollTo(0, restoreY);
     scrollApi.lenis?.start();
+
+    if (pendingSection) {
+      delete body.dataset.pendingScrollSection;
+      window.setTimeout(() => scrollApi.scrollToSectionId(pendingSection), 0);
+      return;
+    }
+
+    window.scrollTo(0, restoreY);
     scrollApi.lenis?.scrollTo(restoreY, { immediate: true, force: true });
   };
 }
