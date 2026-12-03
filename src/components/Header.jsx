@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Briefcase, ChevronDown, Home, LayoutGrid, Mail, School, Users } from 'lucide-react';
 import { nav } from '../data/content';
 import { lockPageScroll } from '../lib/scrollLock';
+import { scrollApi } from '../lib/scrollApi';
 
 const navIcons = {
   portrait: Home,
@@ -21,8 +22,9 @@ const navHints = {
   contact: 'Почта и адрес',
 };
 
-export function Header({ progress, activeSection }) {
+export function Header({ progress, activeSection, onHomeSectionSelect }) {
   const location = useLocation();
+  const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const menuRef = useRef(null);
@@ -60,6 +62,21 @@ export function Header({ progress, activeSection }) {
       window.removeEventListener('pointerdown', onPointerDown);
     };
   }, [menuOpen]);
+
+  const goHomeSection = (item) => {
+    const sectionId = item.homeSection;
+    if (!sectionId) return;
+    setMenuOpen(false);
+    onHomeSectionSelect?.(sectionId);
+
+    if (location.pathname !== '/') {
+      navigate({ pathname: '/', hash: sectionId });
+      return;
+    }
+
+    navigate({ pathname: '/', hash: sectionId });
+    scrollApi.scrollToSectionId(sectionId);
+  };
 
   return (
     <header
@@ -162,16 +179,15 @@ export function Header({ progress, activeSection }) {
                             {inner}
                           </Link>
                         ) : (
-                          <Link
-                            to={{ pathname: '/', hash: item.homeHash }}
+                          <button
+                            type="button"
                             role="option"
                             aria-selected={on}
-                            onClick={() => setMenuOpen(false)}
-                            className={linkClass}
-                            state={{ from: location.pathname }}
+                            onClick={() => goHomeSection(item)}
+                            className={`${linkClass} w-full`}
                           >
                             {inner}
-                          </Link>
+                          </button>
                         )}
                       </motion.li>
                     );

@@ -27,16 +27,12 @@ function AppShell() {
   useMagnetic();
 
   useEffect(() => {
-    if (location.pathname !== '/' || !location.hash) {
+    if (location.pathname !== '/') {
       scrollApi.scrollToTop();
       return;
     }
-    const id = location.hash.slice(1);
-    requestAnimationFrame(() => {
-      const el = document.getElementById(id);
-      if (el) scrollApi.scrollTo(el);
-      else scrollApi.scrollToTop();
-    });
+    if (!location.hash) return;
+    scrollApi.scrollToSectionId(location.hash.slice(1));
   }, [location.pathname, location.hash]);
 
   useEffect(() => {
@@ -59,7 +55,11 @@ function AppShell() {
         К содержанию
       </a>
 
-      <Header progress={progress} activeSection={headerSection} />
+      <Header
+        progress={progress}
+        activeSection={headerSection}
+        onHomeSectionSelect={setActiveSection}
+      />
       <ScrollControls progress={progress} />
 
       <Routes>

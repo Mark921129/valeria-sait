@@ -648,11 +648,11 @@ export const educationGallery = [
 export const galleryItems = [...classroomGallery];
 
 export const nav = [
-  { id: 'portrait', label: 'Обо мне', homeHash: '#portrait' },
-  { id: 'education', label: 'Образование', homeHash: '#education' },
+  { id: 'portrait', label: 'Обо мне', homeSection: 'portrait' },
+  { id: 'education', label: 'Образование', homeSection: 'education' },
   { id: 'portfolio', label: 'Портфолио', path: '/portfolio' },
-  { id: 'students', label: 'Грамоты учеников', homeHash: '#students' },
-  { id: 'contact', label: 'Контакты', homeHash: '#contact' },
+  { id: 'students', label: 'Грамоты учеников', homeSection: 'students' },
+  { id: 'contact', label: 'Контакты', homeSection: 'contact' },
 ];
 
 export const skillTopics = [

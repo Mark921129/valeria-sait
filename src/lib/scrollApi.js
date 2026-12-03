@@ -29,4 +29,13 @@ export const scrollApi = {
     }
     window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
   },
+
+  scrollToSectionId(sectionId) {
+    if (!sectionId) return;
+    const run = () => {
+      const el = document.getElementById(sectionId);
+      if (el) this.scrollTo(el);
+    };
+    requestAnimationFrame(() => requestAnimationFrame(run));
+  },
 };
