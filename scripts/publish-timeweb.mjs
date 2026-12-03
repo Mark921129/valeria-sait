@@ -49,6 +49,17 @@ if (existsSync(dist404)) {
 rmSync(join(root, 'assets'), { recursive: true, force: true });
 cpSync(join(dist, 'assets'), join(root, 'assets'), { recursive: true });
 
+const uploadsSrc = join(root, 'public', 'assets', 'uploads');
+const uploadsDest = join(root, 'assets', 'uploads');
+if (existsSync(uploadsSrc)) {
+  cpSync(uploadsSrc, uploadsDest, { recursive: true });
+}
+const siteUploads = join(target, 'assets', 'uploads');
+if (existsSync(uploadsSrc)) {
+  mkdirSync(join(target, 'assets'), { recursive: true });
+  cpSync(uploadsSrc, siteUploads, { recursive: true });
+}
+
 writeFileSync(join(root, '.timeweb-static'), 'Prebuilt static; root index.html is production.\n');
 
 for (const extra of ['font-comparison.html', 'color-comparison.html']) {
@@ -59,6 +70,16 @@ for (const extra of ['font-comparison.html', 'color-comparison.html']) {
 const htaccess = join(dist, '.htaccess');
 if (existsSync(htaccess)) {
   cpSync(htaccess, join(root, '.htaccess'));
+  cpSync(htaccess, join(target, '.htaccess'));
+}
+
+const indexJs = readFileSync(join(root, 'index.html'), 'utf8').match(/src="(\/assets\/[^"]+\.js)"/);
+if (indexJs) {
+  const jsPath = join(root, ...indexJs[1].replace(/^\//, '').split('/'));
+  if (!existsSync(jsPath)) {
+    console.error(`Missing bundle: ${indexJs[1]}`);
+    process.exit(1);
+  }
 }
 
 console.log('Published: root index.html, assets/, site/');

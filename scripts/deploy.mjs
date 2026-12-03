@@ -24,6 +24,7 @@ run('npm run build:timeweb', { env: { ...process.env, VITE_BASE_PATH: '/' } });
 
 console.log('\n2/4 Publish → index.html, assets/, site/');
 run('npm run publish:timeweb');
+run('node scripts/verify-static.mjs');
 
 for (const file of ['index.html', 'site/index.html', 'site/index.dev.html']) {
   const path = join(root, file);
@@ -49,12 +50,11 @@ process.env.GIT_EDITOR = 'true';
 try {
   run('git pull --rebase origin main');
 } catch {
-  console.error('Rebase failed — fix index.html (новейший assets/index.dev-*.js), затем:');
-  console.error('  npm run publish:timeweb');
-  console.error('  git add index.html site/index.html site/index.dev.html');
-  console.error('  git rebase --continue');
-  console.error('  git push origin main');
-  process.exit(1);
+  console.error('Rebase conflict — пересобираем статику...');
+  run('npm run publish:timeweb', { env: { ...process.env, VITE_BASE_PATH: '/' } });
+  run('node scripts/verify-static.mjs');
+  run('git add index.html 404.html .htaccess assets site');
+  run('git rebase --continue');
 }
 
 run('npm run publish:timeweb');
