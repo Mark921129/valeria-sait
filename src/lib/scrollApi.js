@@ -1,8 +1,8 @@
 /** Shared Lenis instance for programmatic scroll (anchors, scroll controls). */
 export const scrollApi = {
   lenis: null,
-  /** Смещение не нужно: `scroll-padding-top` на `html` + Lenis `anchors`. */
-  headerOffset: 0,
+  /** Совпадает с `scroll-padding-top` на `html` (фиксированная шапка). */
+  headerOffset: -76,
 
   scrollTo(target, options = {}) {
     const opts = { offset: this.headerOffset, force: true, ...options };
@@ -34,7 +34,8 @@ export const scrollApi = {
     if (!sectionId) return;
     const run = () => {
       const el = document.getElementById(sectionId);
-      if (el) this.scrollTo(el);
+      if (!el) return;
+      this.scrollTo(el, { offset: this.headerOffset });
     };
     requestAnimationFrame(() => requestAnimationFrame(run));
   },
