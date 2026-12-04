@@ -1,5 +1,6 @@
 const base = import.meta.env.BASE_URL;
 const u = (name) => `${base}assets/uploads/${name}`;
+const DIPLOMA_JPG = 'diploma-bachelor-minin-2022.jpg?v=2';
 
 export const careerSince = 2022;
 export const careerYears = new Date().getFullYear() - careerSince;
@@ -17,7 +18,7 @@ export const educationProfile = [
     place: 'Мининский университет (Нижний Новгород)',
     detail:
       '44.03.05 Педагогическое образование (два профиля подготовки) · квалификация «Бакалавр» · 06.07.2022 · Гайдыш В.В.',
-    href: u('diploma-bachelor-minin-2022.jpg'),
+    href: u(DIPLOMA_JPG),
     pdf: u('diploma-bachelor-minin-2022.pdf'),
   },
   {
@@ -32,7 +33,7 @@ export const bachelorEducation = {
   level: 'Бакалавриат',
   place: 'ФГБОУ ВО «Нижегородский государственный педагогический университет им. К. Минина»',
   detail: 'Педагогическое образование (два профиля) · 06.07.2022',
-  href: u('diploma-bachelor-minin-2022.jpg'),
+  href: u(DIPLOMA_JPG),
 };
 
 /** @type {{ title: string, assigned: string, href?: string } | null} */
@@ -529,7 +530,7 @@ export const documents = [
     group: 'education',
     title: 'Диплом бакалавра — скан (JPG)',
     topic: 'Диплом · 2022',
-    href: u('diploma-bachelor-minin-2022.jpg'),
+    href: u(DIPLOMA_JPG),
     format: 'JPG',
   },
   {
@@ -745,8 +746,8 @@ export const dpoGallery = [
 export const educationGallery = [
   {
     title: 'Диплом бакалавра',
-    href: u('diploma-bachelor-minin-2022.jpg'),
-    thumb: u('diploma-bachelor-minin-2022.jpg'),
+    href: u(DIPLOMA_JPG),
+    thumb: u(DIPLOMA_JPG),
     layout: 'landscape',
     cardClassName: 'mx-auto w-full max-w-2xl',
   },
