@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { GraduationCap, Languages, Sparkles } from 'lucide-react';
 import {
   careerSince,
   careerYears,
@@ -36,7 +35,7 @@ export function HomePage({ onSectionChange }) {
 
   return (
     <main id="main" className="relative min-w-0 max-w-full">
-      <section id="top" className="relative pt-24 pb-10 md:pt-28 md:pb-12">
+      <section id="top" className="relative pt-24 pb-4 md:pt-28 md:pb-6">
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <Reveal>
             <p className="eyebrow mb-4">Личное портфолио · языки и культура</p>
@@ -65,31 +64,7 @@ export function HomePage({ onSectionChange }) {
         </div>
       </section>
 
-      <section className="section-y mx-auto max-w-6xl px-5 md:px-8" aria-label="Ключевые факты">
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:grid-rows-2">
-          <Reveal className="bento-cell col-span-2 row-span-2">
-            <Languages className="mb-4 text-jade" size={28} strokeWidth={1.5} />
-            <h2 className="font-display text-2xl font-semibold">Два языка — одна сцена</h2>
-            <p className="mt-3 text-mist">Коммуникативный подход, проекты EN + 中文, межкультурные праздники и Speaking Club.</p>
-          </Reveal>
-          <Reveal className="bento-cell" delay={0.05}>
-            <p className="eyebrow">С {careerSince} г.</p>
-            <p className="mt-2 font-display text-3xl font-bold text-gold">{careerYears}</p>
-            <p className="text-sm text-mist">{careerYears === 1 ? 'год' : careerYears < 5 ? 'года' : 'лет'} в профессии</p>
-          </Reveal>
-          <Reveal className="bento-cell" delay={0.1}>
-            <GraduationCap className="text-vermilion" size={24} />
-            <p className="mt-3 font-display text-lg">МАОУ СОШ № 20</p>
-          </Reveal>
-          <Reveal className="bento-cell col-span-2" delay={0.12}>
-            <Sparkles className="text-gold" size={22} />
-            <p className="mt-3 font-mono text-xs uppercase tracking-widest text-mist">Фокус</p>
-            <p className="font-display text-xl">Олимпиады · мониторинг · мотивация к речи</p>
-          </Reveal>
-        </div>
-      </section>
-
-      <section id="portrait" className="section-y border-t border-slate-300/40">
+      <section id="portrait" className="border-t border-slate-300/40 py-6 md:py-8">
         <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-6 px-5 md:grid-cols-2 md:gap-8 md:px-8">
           <Reveal>
             <div className="glass-panel mx-auto max-w-md overflow-hidden md:mx-0">
@@ -121,7 +96,7 @@ export function HomePage({ onSectionChange }) {
         </div>
       </section>
 
-      <section id="education" className="section-y border-t border-slate-300/40">
+      <section id="education" className="border-t border-slate-300/40 py-6 md:py-8">
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <Reveal>
             <p className="eyebrow">Образование</p>
@@ -137,7 +112,7 @@ export function HomePage({ onSectionChange }) {
                   </div>
                 ))}
               </dl>
-              <div className="mt-6 max-w-md">
+              <div className="mt-4 mx-auto max-w-2xl">
                 <GalleryGrid items={educationGallery} columns="grid-cols-1" />
               </div>
             </div>

@@ -44,8 +44,12 @@ export function PortfolioChapterBody({ slug, onOpenProject }) {
     case 'dpo':
       return (
         <>
-          <GalleryGrid items={dpoGallery} columns="grid-cols-1 sm:grid-cols-2 lg:grid-cols-3" />
-          <div className="mt-6">
+          <GalleryGrid
+            items={dpoGallery}
+            columns="grid-cols-1 sm:grid-cols-2"
+            containerClassName="mx-auto w-full max-w-3xl justify-items-center sm:max-w-4xl"
+          />
+          <div className="mx-auto mt-4 max-w-3xl sm:max-w-4xl">
             <DocumentList items={dpoDocuments} compact />
           </div>
         </>
@@ -70,7 +74,7 @@ function OverviewBody() {
             </div>
           ))}
         </dl>
-        <div className="mt-4 max-w-md">
+        <div className="mt-4 mx-auto max-w-2xl">
           <GalleryGrid items={educationGallery} columns="grid-cols-1" />
         </div>
       </section>
@@ -154,7 +158,7 @@ function CopiesBody() {
           <section key={group.title} className="mb-10 border-t border-slate-300/40 pt-8 first:border-t-0 first:pt-0">
             <h3 className="font-display text-xl font-semibold">{group.title}</h3>
             {isEducation && (
-              <div className="mt-3 max-w-md">
+              <div className="mt-3 mx-auto max-w-2xl">
                 <GalleryGrid items={educationGallery} columns="grid-cols-1" />
               </div>
             )}

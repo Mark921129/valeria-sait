@@ -3,14 +3,14 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, ZoomIn } from 'lucide-react';
 import { Reveal } from './Reveal';
 
-export function GalleryGrid({ items, columns = 'grid-cols-2 lg:grid-cols-3' }) {
+export function GalleryGrid({ items, columns = 'grid-cols-2 lg:grid-cols-3', containerClassName = '' }) {
   const [lightbox, setLightbox] = useState(null);
 
   if (!items?.length) return null;
 
   return (
     <>
-      <div className={`grid gap-3 ${columns}`}>
+      <div className={`grid gap-3 ${columns} ${containerClassName}`.trim()}>
         {items.map((item, i) => (
           <Reveal key={item.title} delay={i * 0.04}>
             <button
@@ -18,7 +18,7 @@ export function GalleryGrid({ items, columns = 'grid-cols-2 lg:grid-cols-3' }) {
               onClick={() => setLightbox(item)}
               className={`group glass-panel-hover w-full overflow-hidden text-left ${
                 item.captionBelow ? 'flex flex-col' : 'relative'
-              }`}
+              } ${item.cardClassName || ''}`}
             >
               <span
                 className={`relative block w-full overflow-hidden ${

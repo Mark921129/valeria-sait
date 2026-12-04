@@ -708,6 +708,7 @@ export const dpoDocuments = documents.filter((d) => d.group === 'dpo');
 const dpoGalleryPortrait = {
   layout: 'portrait',
   captionBelow: true,
+  cardClassName: 'mx-auto w-full max-w-[16.75rem]',
 };
 
 export const dpoGallery = [
@@ -746,6 +747,8 @@ export const educationGallery = [
     title: 'Диплом бакалавра',
     href: u('diploma-bachelor-minin-2022.jpg'),
     thumb: u('diploma-bachelor-minin-2022.jpg'),
+    layout: 'landscape',
+    cardClassName: 'mx-auto w-full max-w-2xl',
   },
 ];
 
