@@ -16,30 +16,48 @@ export function GalleryGrid({ items, columns = 'grid-cols-2 lg:grid-cols-3' }) {
             <button
               type="button"
               onClick={() => setLightbox(item)}
-              className={`group glass-panel-hover relative w-full overflow-hidden text-left ${
-                item.layout === 'portrait' ? 'aspect-[3/4]' : 'aspect-[4/3]'
+              className={`group glass-panel-hover w-full overflow-hidden text-left ${
+                item.captionBelow ? 'flex flex-col' : 'relative'
               }`}
             >
-              {item.thumb ? (
-                <img
-                  src={item.thumb}
-                  alt=""
-                  className={`absolute inset-0 h-full w-full transition duration-500 group-hover:scale-105 ${
-                    item.layout === 'portrait' ? 'object-contain bg-ink/40 p-1' : 'object-cover'
-                  }`}
-                  loading="lazy"
-                  decoding="async"
-                />
-              ) : (
-                <div className="absolute inset-0 flex items-center justify-center bg-jade/10 font-mono text-xs text-mist">
-                  PDF
-                </div>
+              <span
+                className={`relative block w-full overflow-hidden ${
+                  item.layout === 'portrait' ? 'aspect-[3/4]' : 'aspect-[4/3]'
+                }`}
+              >
+                {item.thumb ? (
+                  <img
+                    src={item.thumb}
+                    alt=""
+                    className={`absolute inset-0 h-full w-full transition duration-500 group-hover:scale-105 ${
+                      item.layout === 'portrait' ? 'object-contain bg-ink/40 p-1' : 'object-cover'
+                    }`}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ) : (
+                  <span className="absolute inset-0 flex items-center justify-center bg-jade/10 font-mono text-xs text-mist">
+                    PDF
+                  </span>
+                )}
+                {!item.captionBelow && (
+                  <>
+                    <span className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/20 to-transparent" />
+                    <span className="absolute inset-x-0 bottom-0 p-4">
+                      <span className="font-display text-sm leading-snug">{item.title}</span>
+                    </span>
+                  </>
+                )}
+                <ZoomIn className="absolute right-3 top-3 opacity-0 transition group-hover:opacity-100" size={18} />
+              </span>
+              {item.captionBelow && (
+                <span className="border-t border-slate-300/30 bg-ink/60 px-3 py-3">
+                  <span className="font-display text-sm leading-snug text-parchment">{item.title}</span>
+                  {item.tag ? (
+                    <span className="mt-1 block font-mono text-xs text-mist">{item.tag}</span>
+                  ) : null}
+                </span>
               )}
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/20 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-4">
-                <p className="font-display text-sm leading-snug">{item.title}</p>
-              </div>
-              <ZoomIn className="absolute right-3 top-3 opacity-0 transition group-hover:opacity-100" size={18} />
             </button>
           </Reveal>
         ))}

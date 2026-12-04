@@ -166,6 +166,36 @@ export const studentAchievements = [
     name: 'Пономарёв Григорий Петрович',
     cardTitle: 'Пономарёв Григорий — Junior Jack',
   },
+  {
+    src: u('student-olympiad-danilenko-8a-school-2022.jpg'),
+    name: 'Даниленко Татьяна Андреевна',
+    cardTitle: 'Даниленко Татьяна — олимпиада (школьный этап)',
+  },
+  {
+    src: u('student-olympiad-shramko-5b-winner-2022.jpg'),
+    name: 'Шрамко Георгий Андреевич',
+    cardTitle: 'Шрамко Георгий — победитель олимпиады',
+  },
+  {
+    src: u('student-olympiad-urusov-5b-prizer-2022.jpg'),
+    name: 'Урусов Артём Андреевич',
+    cardTitle: 'Урусов Артём — призёр олимпиады',
+  },
+  {
+    src: u('student-olympiad-danilenko-municipal-2023.jpg'),
+    name: 'Даниленко Татьяна Андреевна',
+    cardTitle: 'Даниленко Татьяна — муниципальный этап',
+  },
+  {
+    src: u('student-project-china-5b-2023.jpg'),
+    name: '5 «Б» класс',
+    cardTitle: 'Проект «Путешествие в Китай»',
+  },
+  {
+    src: u('student-uchi-ru-urusov-2023.jpg'),
+    name: 'Урусов Артём Андреевич',
+    cardTitle: 'Урусов Артём — олимпиада Учи.ру',
+  },
 ];
 
 /** @deprecated use studentAchievements */
@@ -228,6 +258,36 @@ export const teacherCertGallery = [
     title: 'Фестиваль СТиЭМ',
     href: u('cert-stiem.pdf'),
     thumb: u('cert-stiem-preview.jpg'),
+  },
+  {
+    title: '«Рыжий Кот» — олимпиада по английскому (5 класс)',
+    href: u('cert-ryzhiy-kot-english-5-2022.jpg'),
+    thumb: u('cert-ryzhiy-kot-english-5-2022.jpg'),
+  },
+  {
+    title: '«Рыжий Кот» — «Долго сказка сказывается...»',
+    href: u('cert-ryzhiy-kot-skazka-winner-2022.jpg'),
+    thumb: u('cert-ryzhiy-kot-skazka-winner-2022.jpg'),
+  },
+  {
+    title: '«Осенняя симфония» — подготовка победителей',
+    href: u('cert-ryzhiy-kot-autumn-winner-2022.jpg'),
+    thumb: u('cert-ryzhiy-kot-autumn-winner-2022.jpg'),
+  },
+  {
+    title: '«Осенняя симфония» — подготовка участников',
+    href: u('cert-ryzhiy-kot-autumn-participant-2022.jpg'),
+    thumb: u('cert-ryzhiy-kot-autumn-participant-2022.jpg'),
+  },
+  {
+    title: '«Твори! Участвуй! Побеждай!» — классный руководитель',
+    href: u('cert-tvp-urusov-craft-winner-2023.jpg'),
+    thumb: u('cert-tvp-urusov-craft-winner-2023.jpg'),
+  },
+  {
+    title: 'Грамота — 8 Марта (2023)',
+    href: u('gramota-dubrovina-8march-2023.jpg'),
+    thumb: u('gramota-dubrovina-8march-2023.jpg'),
   },
 ];
 
@@ -508,11 +568,46 @@ export const documents = [
     format: 'JPG',
   },
   {
-    group: 'dpo',
-    title: 'Сертификат — игропрактика «Pro-функциональность»',
-    topic: 'ПК · 2025',
-    href: u('dubrovina-portfolio.pdf'),
+    group: 'bundle',
+    title: 'Копии документов — сборник PDF (КОПИЯ ВЕРНА)',
+    topic: 'Архив · 2023',
+    href: u('kopiya-verna-2023.pdf'),
     format: 'PDF',
+  },
+  {
+    group: 'certs',
+    title: 'Сертификат — «Рыжий Кот», олимпиада по английскому (5 класс)',
+    topic: 'Сертификат · 2022',
+    href: u('cert-ryzhiy-kot-english-5-2022.jpg'),
+    format: 'JPG',
+  },
+  {
+    group: 'certs',
+    title: 'Сертификат — «Долго сказка сказывается...» (подготовка победителей)',
+    topic: 'Сертификат · 2022',
+    href: u('cert-ryzhiy-kot-skazka-winner-2022.jpg'),
+    format: 'JPG',
+  },
+  {
+    group: 'certs',
+    title: 'Сертификат — «Осенняя симфония» (подготовка победителей)',
+    topic: 'Сертификат · 2022',
+    href: u('cert-ryzhiy-kot-autumn-winner-2022.jpg'),
+    format: 'JPG',
+  },
+  {
+    group: 'certs',
+    title: 'Сертификат — «Осенняя симфония» (подготовка участников)',
+    topic: 'Сертификат · 2022',
+    href: u('cert-ryzhiy-kot-autumn-participant-2022.jpg'),
+    format: 'JPG',
+  },
+  {
+    group: 'certs',
+    title: 'Диплом — «Твори! Участвуй! Побеждай!» (классный руководитель)',
+    topic: 'Сертификат · 2023',
+    href: u('cert-tvp-urusov-craft-winner-2023.jpg'),
+    format: 'JPG',
   },
   {
     group: 'certs',
@@ -533,6 +628,13 @@ export const documents = [
     title: 'Благодарность — «А ну-ка, девочки!» (классный руководитель)',
     topic: 'Грамота',
     href: u('blagodarnost-anuka-6a-dubrovina-2026.jpg'),
+    format: 'JPG',
+  },
+  {
+    group: 'gramoty',
+    title: 'Грамота — за профессиональный труд (8 Марта, 2023)',
+    topic: 'Грамота · Южно-Курильск',
+    href: u('gramota-dubrovina-8march-2023.jpg'),
     format: 'JPG',
   },
   {
@@ -603,36 +705,39 @@ export const teacherCertDocuments = documents.filter((d) => d.group === 'certs' 
 
 export const dpoDocuments = documents.filter((d) => d.group === 'dpo');
 
+const dpoGalleryPortrait = {
+  layout: 'portrait',
+  captionBelow: true,
+};
+
 export const dpoGallery = [
   {
     title: 'Удостоверение о ПК — ОВЗ (36 ч.)',
     tag: 'ИРО Сахалинской области · 2026',
     href: u('pk-ovz-udostoverenie-dubrovina-2026.jpg'),
     thumb: u('pk-ovz-udostoverenie-dubrovina-2026.jpg'),
+    ...dpoGalleryPortrait,
   },
   {
     title: 'Удостоверение — первая помощь (36 ч.)',
     tag: 'Центр инновационного образования · 2022',
     href: u('pk-first-aid-36h-2022.jpg'),
     thumb: u('pk-first-aid-36h-2022.jpg'),
+    ...dpoGalleryPortrait,
   },
   {
     title: 'Удостоверение — ФГОС ООО (72 ч.)',
     tag: 'ОЦ «Каменный город» · 2023',
     href: u('pk-fgos-72h-kamenniy-gorod-2023.jpg'),
     thumb: u('pk-fgos-72h-kamenniy-gorod-2023.jpg'),
+    ...dpoGalleryPortrait,
   },
   {
     title: 'Удостоверение — переход на ФОП (16 ч.)',
     tag: 'ОЦ «Каменный город» · 2023',
     href: u('pk-fgos-transition-16h-2023.jpg'),
     thumb: u('pk-fgos-transition-16h-2023.jpg'),
-  },
-  {
-    title: 'Сертификат — игропрактика «Pro-функциональность»',
-    tag: 'Депобразования · 2025',
-    href: u('dubrovina-portfolio.pdf'),
-    thumb: u('dubrovina-cert-thumb.jpg'),
+    ...dpoGalleryPortrait,
   },
 ];
 
