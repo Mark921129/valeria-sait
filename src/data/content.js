@@ -706,10 +706,11 @@ export const teacherCertDocuments = documents.filter((d) => d.group === 'certs' 
 
 export const dpoDocuments = documents.filter((d) => d.group === 'dpo');
 
-const dpoGalleryPortrait = {
-  layout: 'portrait',
+const dpoGalleryCard = {
+  layout: 'landscape',
   captionBelow: true,
-  cardClassName: 'mx-auto w-full max-w-[16.75rem]',
+  fit: 'contain',
+  cardClassName: 'mx-auto w-full max-w-[23rem]',
 };
 
 export const dpoGallery = [
@@ -718,28 +719,28 @@ export const dpoGallery = [
     tag: 'ИРО Сахалинской области · 2026',
     href: u('pk-ovz-udostoverenie-dubrovina-2026.jpg'),
     thumb: u('pk-ovz-udostoverenie-dubrovina-2026.jpg'),
-    ...dpoGalleryPortrait,
+    ...dpoGalleryCard,
   },
   {
     title: 'Удостоверение — первая помощь (36 ч.)',
     tag: 'Центр инновационного образования · 2022',
     href: u('pk-first-aid-36h-2022.jpg'),
     thumb: u('pk-first-aid-36h-2022.jpg'),
-    ...dpoGalleryPortrait,
+    ...dpoGalleryCard,
   },
   {
     title: 'Удостоверение — ФГОС ООО (72 ч.)',
     tag: 'ОЦ «Каменный город» · 2023',
     href: u('pk-fgos-72h-kamenniy-gorod-2023.jpg'),
     thumb: u('pk-fgos-72h-kamenniy-gorod-2023.jpg'),
-    ...dpoGalleryPortrait,
+    ...dpoGalleryCard,
   },
   {
     title: 'Удостоверение — переход на ФОП (16 ч.)',
     tag: 'ОЦ «Каменный город» · 2023',
     href: u('pk-fgos-transition-16h-2023.jpg'),
     thumb: u('pk-fgos-transition-16h-2023.jpg'),
-    ...dpoGalleryPortrait,
+    ...dpoGalleryCard,
   },
 ];
 
@@ -749,6 +750,7 @@ export const educationGallery = [
     href: u(DIPLOMA_JPG),
     thumb: u(DIPLOMA_JPG),
     layout: 'landscape',
+    fit: 'contain',
     cardClassName: 'mx-auto w-full max-w-2xl',
   },
 ];

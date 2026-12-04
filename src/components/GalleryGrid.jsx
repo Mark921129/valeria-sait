@@ -11,7 +11,10 @@ export function GalleryGrid({ items, columns = 'grid-cols-2 lg:grid-cols-3', con
   return (
     <>
       <div className={`grid gap-3 ${columns} ${containerClassName}`.trim()}>
-        {items.map((item, i) => (
+        {items.map((item, i) => {
+          // Document scans should fit fully inside cards to avoid cropping on any screen size.
+          const fitContain = item.fit === 'contain' || item.layout === 'portrait';
+          return (
           <Reveal key={item.title} delay={i * 0.04}>
             <button
               type="button"
@@ -30,7 +33,7 @@ export function GalleryGrid({ items, columns = 'grid-cols-2 lg:grid-cols-3', con
                     src={item.thumb}
                     alt=""
                     className={`absolute inset-0 h-full w-full transition duration-500 group-hover:scale-105 ${
-                      item.layout === 'portrait' ? 'object-contain bg-ink/40 p-1' : 'object-cover'
+                      fitContain ? 'object-contain bg-ink/40 p-1' : 'object-cover'
                     }`}
                     loading="lazy"
                     decoding="async"
@@ -60,7 +63,8 @@ export function GalleryGrid({ items, columns = 'grid-cols-2 lg:grid-cols-3', con
               )}
             </button>
           </Reveal>
-        ))}
+          );
+        })}
       </div>
 
       <AnimatePresence>
