@@ -37,8 +37,8 @@ export function HomePage({ onSectionChange }) {
   return (
     <main id="main" className="relative min-w-0 max-w-full">
       <section id="top" className="relative pt-24 pb-10 md:pt-28 md:pb-12">
-        <div className="mx-auto grid max-w-6xl grid-cols-12 gap-5 px-5 md:px-8 lg:items-center">
-          <Reveal className="col-span-12 lg:col-span-7">
+        <div className="mx-auto max-w-6xl px-5 md:px-8">
+          <Reveal>
             <p className="eyebrow mb-4">Личное портфолио · языки и культура</p>
             <h1 className="font-display text-5xl font-semibold leading-[1.05] tracking-tight lg:text-[4.25rem]">
               Учитель{' '}
@@ -60,21 +60,6 @@ export function HomePage({ onSectionChange }) {
               <a className="btn-ghost" href="#students">
                 Достижения учеников
               </a>
-            </div>
-          </Reveal>
-          <Reveal className="col-span-12 lg:col-span-5" delay={0.08}>
-            <div className="glass-panel overflow-hidden p-2">
-              <motion.img
-                src={asset('assets/tutor-hero-sm.jpg')}
-                alt="Валерия — учитель иностранных языков"
-                className="aspect-[4/5] w-full rounded-xl object-cover"
-                whileHover={{ scale: 1.03 }}
-                transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-                loading="eager"
-                fetchPriority="high"
-                width={1280}
-                height={960}
-              />
             </div>
           </Reveal>
         </div>
